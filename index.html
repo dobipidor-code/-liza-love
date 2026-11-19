@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Лізи ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:radial-gradient(circle at top,#32132e,#090914 70%);
+ color:white;font-family:Georgia,serif;text-align:center;
+ display:flex;align-items:center;justify-content:center;padding:25px;
+ overflow-x:hidden;
+}
+main{max-width:440px;width:100%;padding:25px 15px}
+.heart{font-size:65px;animation:pulse 1.5s infinite}
+h1{color:#ffb5d5;font-size:32px}
+p{font-size:19px;line-height:1.8;color:#f6dce9}
+button{
+ border:1px solid #ff9ec9;background:#a52c69;color:white;
+ padding:16px 27px;border-radius:40px;font-size:18px;
+ margin-top:20px;cursor:pointer;
+}
+.hidden{display:none}
+.card{
+ background:#ffffff0c;border:1px solid #ffffff30;
+ border-radius:22px;padding:25px;margin-top:20px;
+}
+#final{font-size:24px;color:#ffb5d5}
+.star{position:fixed;color:#ffb5d5;animation:fall 6s linear infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes fall{from{transform:translateY(-30px);opacity:1}to{transform:translateY(100vh);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<div class="heart">💌</div>
+<h1>Лізо, це для тебе ❤️</h1>
+<p>Я хочу тобі дещо сказати...</p>
+<button onclick="openLetter()">Натисни сюди ❤️</button>
+</section>
+
+<section id="letter" class="hidden">
+<div class="card">
+<div class="heart">❤️</div>
+<h1>Моя Лізо...</h1>
+<p>
+Я не знаю, чи існують ідеальні слова, щоб описати,
+наскільки ти для мене важлива.
+</p>
+<p>
+Серед мільйонів людей є одна, яка займає
+особливе місце в моєму серці. І це ти.
+</p>
+<p>
+Твоя усмішка, твій голос, твій сміх і навіть
+маленькі дрібниці, які ти робиш, роблять
+мої дні особливими.
+</p>
+<p>
+Дякую тобі за ніжність, турботу, підтримку
+і тепло, яке ти мені даруєш.
+</p>
+<p>
+Я хочу ставати кращим, робити тебе щасливою
+і берегти те, що між нами є.
+</p>
+<p>
+Я не обіцяю, що все завжди буде ідеально,
+але обіцяю цінувати тебе і працювати над собою.
+</p>
+<p id="final">Я шалено сильно тебе люблю, Лізо! ❤️</p>
+<div class="heart">💗</div>
+<p>Назавжди твій BesS ❤️</p>
+</div>
+</section>
+</main>
+
+<script>
+function openLetter(){
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('letter').classList.remove('hidden');
+ for(let i=0;i<25;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.textContent='♥';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*5+'s';
+  s.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(s);
+ }
+}
+</script>
+</body>
+</html>
