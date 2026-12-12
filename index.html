@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -7,7 +6,13 @@
 <title>Для тебе, моя Киця ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
 
 body {
   margin: 0;
@@ -82,7 +87,9 @@ input {
   font-size: 16px;
 }
 
-input::placeholder { color: #d99abd; }
+input::placeholder {
+  color: #d99abd;
+}
 
 button {
   cursor: pointer;
@@ -130,7 +137,9 @@ button {
   font-size: 16px;
 }
 
-#reasons { margin-top: 25px; }
+#reasons {
+  margin-top: 25px;
+}
 
 .section-description {
   color: #ffd5ee;
@@ -192,8 +201,15 @@ button {
   animation: appear .35s ease;
 }
 
-#reasonDisplay h3 { color: #ff8bd5; }
-#reasonText { color: #ffe0f3; line-height: 1.8; font-size: 17px; }
+#reasonDisplay h3 {
+  color: #ff8bd5;
+}
+
+#reasonText {
+  color: #ffe0f3;
+  line-height: 1.8;
+  font-size: 17px;
+}
 
 .close-button {
   margin-top: 15px;
@@ -216,7 +232,8 @@ button {
   text-shadow: 0 0 12px #ff1493;
 }
 
-.surprise-main, .surprise-options button {
+.surprise-main,
+.surprise-options button {
   display: block;
   width: 100%;
   max-width: 320px;
@@ -251,7 +268,9 @@ button {
   animation: surpriseAppear .6s ease;
 }
 
-.dessert-card h3 { color: #ff8bd5; }
+.dessert-card h3 {
+  color: #ff8bd5;
+}
 
 .dessert-card p {
   color: #ffc1e2;
@@ -283,8 +302,14 @@ button {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-  .reason-card { min-height: 70px; }
-  h1 { font-size: 25px; }
+
+  .reason-card {
+    min-height: 70px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -308,6 +333,7 @@ button {
 
 <section class="card">
   <h1>Для тебе, моя Киця ❤️</h1>
+
   <p class="hint">
     Тут на тебе чекає маленький лист.<br>
     Введи пароль, щоб відкрити його ✨
@@ -317,6 +343,7 @@ button {
     <input id="password" type="password"
       placeholder="Як ти мене ніжно називаєш?"
       autocomplete="off" required>
+
     <button class="main-button" type="submit">
       Відкрити лист ❤️
     </button>
@@ -326,48 +353,64 @@ button {
 
   <section id="letter">
     <h2>Лізо, це для тебе ❤️</h2>
+
     <p>Я хочу, щоб ти знала дещо дуже важливе...</p>
+
     <p>Я неймовірно щасливий, що ти є в моєму житті. Твоя усмішка, твій сміх і твій голос — це те, що здатне зробити мій день особливим.</p>
+
     <p>Дякую тобі за твою ніжність, тепло, підтримку і за всі наші моменти разом. Я хочу ставати кращим, чути тебе, розуміти і робити все, щоб ти почувалася щасливою.</p>
+
     <p>Навіть якщо іноді ми сперечаємося, ти залишаєшся для мене дуже дорогою людиною. Я не хочу втрачати те прекрасне, що є між нами.</p>
+
     <p>Я дуже сильно тебе люблю, моя Киця ❤️</p>
   </section>
 </section>
 
 <section id="reasons" class="card">
   <h2>100 причин, чому я тебе люблю ❤️</h2>
+
   <p class="section-description">
     Кожне сердечко приховує одну причину.<br>
     Натискай і відкривай їх по черзі, моя Киця ❤️
   </p>
-  <div class="progress" id="progress">Відкрито: 0 із 100 ❤️</div>
+
+  <div class="progress" id="progress">
+    Відкрито: 0 із 100 ❤️
+  </div>
+
   <div class="reasons-grid" id="reasonsGrid"></div>
 
   <div id="reasonDisplay">
     <h3 id="reasonTitle"></h3>
     <p id="reasonText"></p>
-    <button class="close-button" id="closeReason">Закрити ❤️</button>
+    <button class="close-button" id="closeReason">
+      Закрити ❤️
+    </button>
   </div>
 </section>
 
 <!-- СЮРПРИЗ -->
+
 <section id="surprise" class="card surprise-section">
   <h2>Сюрприз для тебе, киць ❤️</h2>
 
-  <button class="surprise-main" onclick="openSurprise()">
+  <button type="button" class="surprise-main" onclick="openSurprise()">
     Сюрприз для тебе, киць 💗
   </button>
 
-  <div id="surpriseOptions" hidden>
-    <button onclick="showDessert()"На Губки💋</button>
-    <button onclick="showDessert()"В Ротик 🥰</button>
-    <button onclick="showDessert()"На Попочку 😍</button>
+  <div id="surpriseOptions" class="surprise-options" hidden>
+    <button type="button" onclick="showDessert()">Варіант 1 💋</button>
+    <button type="button" onclick="showDessert()">Варіант 2 🥰</button>
+    <button type="button" onclick="showDessert()">Варіант 3 😍</button>
   </div>
 
   <div id="dessertCard" class="dessert-card" hidden>
     <div class="dessert-heart">❤️</div>
     <h3>А ось і сюрприз!</h3>
-    <p>Я уже жду тебе в ЛС з приємним десертом, кинеш цей смайл "😋" якщо хочеш десерту😘</p>
+    <p>
+      Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋
+      Надішли цей смайлик, якщо хочеш його отримати 😘
+    </p>
   </div>
 </section>
 
@@ -383,14 +426,22 @@ const surpriseSection = document.getElementById("surprise");
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
+
   const password = passwordInput.value.trim().toLowerCase();
 
   if (password === "котік" || password === "коть") {
     message.textContent = "Правильно, моя Киця ❤️";
     form.style.display = "none";
+
     letter.style.display = "block";
     reasonsSection.style.display = "block";
     surpriseSection.style.display = "block";
+
+    surpriseSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
   } else {
     message.textContent = "Спробуй ще раз, моя Киця ❤️";
   }
@@ -505,25 +556,36 @@ const display = document.getElementById("reasonDisplay");
 const reasonTitle = document.getElementById("reasonTitle");
 const reasonText = document.getElementById("reasonText");
 const closeReason = document.getElementById("closeReason");
+
 const opened = new Set();
 
 reasons.forEach((reason, index) => {
   const number = index + 1;
   const button = document.createElement("button");
+
   button.type = "button";
   button.className = "reason-card";
-  button.innerHTML = '<span class="reason-number">' + number +
+
+  button.innerHTML =
+    '<span class="reason-number">' + number +
     '</span><span class="reason-heart">♡</span>';
 
   button.addEventListener("click", () => {
     reasonTitle.textContent = "Причина №" + number + " ❤️";
     reasonText.textContent = reason;
     display.style.display = "block";
+
     opened.add(number);
     button.classList.add("opened");
     button.querySelector(".reason-heart").textContent = "♥";
-    progress.textContent = "Відкрито: " + opened.size + " із 100 ❤️";
-    display.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+    progress.textContent =
+      "Відкрито: " + opened.size + " із 100 ❤️";
+
+    display.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
   });
 
   grid.appendChild(button);
@@ -536,10 +598,16 @@ closeReason.addEventListener("click", () => {
 function openSurprise() {
   document.getElementById("surpriseOptions").hidden = false;
   document.getElementById("dessertCard").hidden = true;
+
+  document.getElementById("surpriseOptions").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function showDessert() {
   document.getElementById("dessertCard").hidden = false;
+
   document.getElementById("dessertCard").scrollIntoView({
     behavior: "smooth",
     block: "center"
