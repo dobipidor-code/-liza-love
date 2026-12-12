@@ -175,6 +175,29 @@ button{cursor:pointer;font-family:inherit}
   font-size:17px;
 }
 
+/* КОНВЕРТИК №11 */
+.reason-card.secret-envelope{
+  background:linear-gradient(145deg,#690044,#31002f);
+  border:1px solid #ff9bd8;
+  box-shadow:0 0 15px #ff1493;
+  animation:envelopeGlow 2s infinite ease-in-out;
+}
+
+.secret-envelope .reason-number{
+  font-size:13px;
+  color:#ffd5ee;
+}
+
+.secret-envelope .reason-heart{
+  font-size:25px;
+  margin-top:3px;
+}
+
+@keyframes envelopeGlow{
+  0%,100%{box-shadow:0 0 10px #ff1493}
+  50%{box-shadow:0 0 25px #ff69b4,0 0 35px #ff1493}
+}
+
 /* ЛИСТІВКА НА ВЕСЬ ЕКРАН */
 #reasonDisplay{
   display:none;
@@ -229,6 +252,220 @@ button{cursor:pointer;font-family:inherit}
 }
 
 .close-button:active{transform:scale(.9)}
+
+/* СЕКРЕТНИЙ КОТИК */
+#catGame{
+  width:100%;
+  max-width:450px;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:catEntrance .65s cubic-bezier(.2,1.5,.5,1);
+}
+
+@keyframes catEntrance{
+  from{opacity:0;transform:scale(.2) translateY(100px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.cat-speech{
+  position:relative;
+  max-width:340px;
+  padding:17px 20px;
+  margin-bottom:20px;
+  border:2px solid #ff8bd5;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fff0fa,#ffd5ee);
+  color:#79004c;
+  font-size:18px;
+  font-weight:bold;
+  line-height:1.5;
+  box-shadow:0 0 25px #ff1493;
+  animation:speechFloat 2s infinite ease-in-out;
+}
+
+.cat-speech:after{
+  content:"";
+  position:absolute;
+  bottom:-13px;
+  left:50%;
+  width:22px;
+  height:22px;
+  background:#ffd5ee;
+  border-right:2px solid #ff8bd5;
+  border-bottom:2px solid #ff8bd5;
+  transform:translateX(-50%) rotate(45deg);
+}
+
+@keyframes speechFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+.cat-character{
+  position:relative;
+  width:210px;
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:catBounce 1.8s infinite ease-in-out;
+  filter:drop-shadow(0 0 20px #ff1493);
+}
+
+@keyframes catBounce{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-12px) rotate(2deg)}
+}
+
+.cat-face{
+  font-size:125px;
+  line-height:1;
+  position:relative;
+  z-index:1;
+}
+
+.cat-hat{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%) rotate(-8deg);
+  z-index:2;
+  font-size:55px;
+}
+
+.cat-toy{
+  position:absolute;
+  right:-3px;
+  top:85px;
+  z-index:3;
+  font-size:43px;
+  transform:rotate(-25deg);
+}
+
+.cat-cuffs{
+  position:absolute;
+  left:0;
+  bottom:17px;
+  z-index:3;
+  font-size:38px;
+  transform:rotate(-15deg);
+}
+
+.cat-badge{
+  position:absolute;
+  top:83px;
+  left:27px;
+  z-index:3;
+  font-size:25px;
+}
+
+.cat-caption{
+  margin:8px 0 20px;
+  color:#ffc1e2;
+  font-size:15px;
+}
+
+.cat-actions{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  min-height:100px;
+  max-width:360px;
+  margin-top:5px;
+}
+
+.cat-choice{
+  min-width:135px;
+  padding:15px 18px;
+  border:1px solid #ff8bd5;
+  border-radius:16px;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  box-shadow:0 0 18px #ff1493;
+  transition:transform .15s ease;
+}
+
+.cat-choice:active{transform:scale(.94)}
+
+#yesButton{
+  background:linear-gradient(135deg,#ff1493,#c000ff);
+  z-index:2;
+}
+
+#noButton{
+  background:linear-gradient(135deg,#4b1648,#26002c);
+  z-index:3;
+}
+
+#catFinal{
+  display:none;
+  color:#ffe0f3;
+  font-size:23px;
+  font-weight:bold;
+  line-height:1.6;
+  text-shadow:0 0 15px #ff00aa;
+  margin:15px 0;
+  animation:finalAppear .7s ease;
+}
+
+@keyframes finalAppear{
+  from{opacity:0;transform:scale(.5)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ПОЦІЛУНОК */
+.kiss{
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:100001;
+  pointer-events:none;
+  font-size:100px;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.1) rotate(-25deg);
+}
+
+.kiss.fly{
+  animation:kissFly 1.8s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes kissFly{
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.1) rotate(-25deg);
+  }
+  25%{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1.5) rotate(15deg);
+  }
+  65%{
+    opacity:1;
+    transform:translate(-50%,-100%) scale(1.2) rotate(-10deg);
+  }
+  100%{
+    opacity:0;
+    transform:translate(-50%,-180%) scale(.6) rotate(20deg);
+  }
+}
+
+.kiss-heart{
+  position:fixed;
+  z-index:100000;
+  pointer-events:none;
+  font-size:25px;
+  animation:heartBurst 1.5s ease-out forwards;
+}
+
+@keyframes heartBurst{
+  0%{opacity:1;transform:translate(0,0) scale(.4)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}
+}
 
 #surprise{margin-top:25px}
 
@@ -306,6 +543,8 @@ button{cursor:pointer;font-family:inherit}
   }
   .reason-card{min-height:70px}
   h1{font-size:25px}
+  .cat-choice{min-width:120px;padding:14px 12px}
+  .cat-character{transform:scale(.9)}
 }
 </style>
 </head>
@@ -401,12 +640,53 @@ onclick="openSurprise()">
 
 </main>
 
-<!-- ЛИСТІВКА ТЕПЕР ПОЗА ОСНОВНИМ КОНТЕЙНЕРОМ -->
+<!-- ЛИСТІВКА НА ВЕСЬ ЕКРАН -->
 <div id="reasonDisplay">
-<h3 id="reasonTitle"></h3>
-<p id="reasonText"></p>
-<button class="close-button" id="closeReason">❤️</button>
+
+  <div id="normalReason">
+    <h3 id="reasonTitle"></h3>
+    <p id="reasonText"></p>
+  </div>
+
+  <!-- СЕКРЕТНА АНІМАЦІЯ КОТИКА ДЛЯ КАРТКИ №11 -->
+  <div id="catGame">
+
+    <div class="cat-speech">
+      «Зафіксував прекрасну посмішку і наймиліше личко, Кицюня ❤️»
+    </div>
+
+    <div class="cat-character">
+      <div class="cat-hat">👮</div>
+      <div class="cat-face">🐱</div>
+      <div class="cat-toy">🔫</div>
+      <div class="cat-cuffs">⛓️</div>
+      <div class="cat-badge">⭐</div>
+    </div>
+
+    <div class="cat-caption">
+      Поліцейський котик проводить перевірку 😼
+    </div>
+
+    <div class="cat-actions" id="catActions">
+      <button type="button" class="cat-choice" id="yesButton">
+        Це я ❤️
+      </button>
+
+      <button type="button" class="cat-choice" id="noButton">
+        Це не я 🙈
+      </button>
+    </div>
+
+    <div id="catFinal">
+      Так і знав! Спіймав свою Кицюню ❤️
+    </div>
+
+  </div>
+
+  <button class="close-button" id="closeReason">❤️</button>
 </div>
+
+<div class="kiss" id="kiss">💋</div>
 
 <script>
 const form=document.getElementById("passwordForm");
@@ -565,11 +845,20 @@ const reasonTitle=document.getElementById("reasonTitle");
 const reasonText=document.getElementById("reasonText");
 const closeReason=document.getElementById("closeReason");
 
+const normalReason=document.getElementById("normalReason");
+const catGame=document.getElementById("catGame");
+const noButton=document.getElementById("noButton");
+const yesButton=document.getElementById("yesButton");
+const catFinal=document.getElementById("catFinal");
+const catActions=document.getElementById("catActions");
+const kiss=document.getElementById("kiss");
+
 const opened=new Set();
 
 let currentCard=null;
 let currentNumber=null;
 let currentScrollPosition=0;
+let specialAccepted=false;
 
 /* Початковий лічильник */
 progress.textContent="Прочитано: 0 із 100 ❤️";
@@ -582,19 +871,25 @@ reasons.forEach((reason,index)=>{
   button.type="button";
   button.className="reason-card";
 
-  button.innerHTML=
-    '<span class="reason-number">'+number+
-    '</span><span class="reason-heart">♡</span>';
+  if(number===11){
+    button.classList.add("secret-envelope");
+    button.innerHTML=
+      '<span class="reason-number">11 · Секрет</span>'+
+      '<span class="reason-heart">💌</span>';
+    button.setAttribute("aria-label","Відкрити секретний конвертик");
+  }else{
+    button.innerHTML=
+      '<span class="reason-number">'+number+
+      '</span><span class="reason-heart">♡</span>';
+  }
 
   button.addEventListener("click",()=>{
     currentCard=button;
     currentNumber=number;
+    specialAccepted=false;
 
     /* Запам'ятовуємо позицію сторінки */
     currentScrollPosition=window.scrollY;
-
-    reasonTitle.textContent="Причина №"+number+" ❤️";
-    reasonText.textContent=reason;
 
     button.blur();
 
@@ -603,25 +898,107 @@ reasons.forEach((reason,index)=>{
     document.body.style.top="-"+currentScrollPosition+"px";
     document.body.style.width="100%";
 
-    /* Відкриваємо листівку без прокручування */
+    if(number===11){
+      /* Відкриваємо секретного котика */
+      normalReason.style.display="none";
+      catGame.style.display="flex";
+      catFinal.style.display="none";
+      catActions.style.display="flex";
+      noButton.style.display="block";
+      noButton.style.position="relative";
+      noButton.style.left="0";
+      noButton.style.top="0";
+      closeReason.style.display="none";
+    }else{
+      /* Звичайна причина */
+      normalReason.style.display="block";
+      catGame.style.display="none";
+      reasonTitle.textContent="Причина №"+number+" ❤️";
+      reasonText.textContent=reason;
+      closeReason.style.display="block";
+    }
+
     display.style.display="flex";
   });
 
   grid.appendChild(button);
 });
 
+/* Кнопка «Це не я» тікає від пальця */
+function moveNoButton(){
+  if(specialAccepted)return;
+
+  const area=catActions;
+  const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
+  const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
+
+  const x=Math.random()*maxX;
+  const y=Math.random()*maxY;
+
+  noButton.style.position="absolute";
+  noButton.style.left=x+"px";
+  noButton.style.top=y+"px";
+}
+
+noButton.addEventListener("pointerenter",moveNoButton);
+noButton.addEventListener("pointerdown",(event)=>{
+  event.preventDefault();
+  moveNoButton();
+});
+noButton.addEventListener("click",(event)=>{
+  event.preventDefault();
+  moveNoButton();
+});
+
+/* Поцілунок і фінал після натискання «Це я» */
+yesButton.addEventListener("click",()=>{
+  if(specialAccepted)return;
+
+  specialAccepted=true;
+
+  noButton.style.display="none";
+  yesButton.style.display="none";
+
+  /* Запускаємо великий поцілунок */
+  kiss.classList.remove("fly");
+  void kiss.offsetWidth;
+  kiss.classList.add("fly");
+
+  /* Розлітаються сердечка */
+  for(let i=0;i<22;i++){
+    const heart=document.createElement("span");
+    heart.className="kiss-heart";
+    heart.textContent=["❤️","💕","💗","💖","💘"][i%5];
+
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.setProperty("--dx",(Math.random()*360-180)+"px");
+    heart.style.setProperty("--dy",(Math.random()*420-210)+"px");
+
+    display.appendChild(heart);
+    setTimeout(()=>heart.remove(),1600);
+  }
+
+  setTimeout(()=>{
+    catFinal.style.display="block";
+    closeReason.style.display="block";
+  },850);
+});
+
 /* Закриття листівки сердечком */
 closeReason.addEventListener("click",()=>{
   if(currentCard && currentNumber!==null){
 
-    /* Додаємо до прочитаних тільки один раз */
-    opened.add(currentNumber);
+    /* Секретна картка зараховується тільки після «Це я» */
+    if(currentNumber!==11 || specialAccepted){
+      opened.add(currentNumber);
 
-    currentCard.classList.add("opened");
-    currentCard.querySelector(".reason-heart").textContent="♥";
+      currentCard.classList.add("opened");
+      currentCard.querySelector(".reason-heart").textContent="♥";
 
-    progress.textContent=
-      "Прочитано: "+opened.size+" із 100 ❤️";
+      progress.textContent=
+        "Прочитано: "+opened.size+" із 100 ❤️";
+    }
   }
 
   display.style.display="none";
@@ -636,12 +1013,27 @@ closeReason.addEventListener("click",()=>{
 
   currentCard=null;
   currentNumber=null;
+  specialAccepted=false;
+
+  kiss.classList.remove("fly");
 });
 
 /* Закриття клавішею Escape */
 document.addEventListener("keydown",(event)=>{
   if(event.key==="Escape" && display.style.display==="flex"){
-    closeReason.click();
+    display.style.display="none";
+
+    document.body.style.position="";
+    document.body.style.top="";
+    document.body.style.width="";
+
+    window.scrollTo(0,currentScrollPosition);
+
+    currentCard=null;
+    currentNumber=null;
+    specialAccepted=false;
+
+    kiss.classList.remove("fly");
   }
 });
 
