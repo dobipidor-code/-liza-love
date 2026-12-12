@@ -524,5 +524,96 @@ closeReason.addEventListener("click", () => {
 });
 </script>
 
+<!-- СЮРПРИЗ ДЛЯ КИЦІ -->
+<section id="surprise" class="surprise-section">
+  <h2>Сюрприз для тебе, киць ❤️</h2>
+
+  <button class="surprise-main" onclick="openSurprise()">
+    Сюрприз для тебе, киць 💗
+  </button>
+
+  <div id="surpriseOptions" class="surprise-options" hidden>
+    <button onclick="showDessert()"на Губки💋</button>
+    <button onclick="showDessert()"в ротик 🥰</button>
+    <button onclick="showDessert()"на попочку😍</button>
+  </div>
+
+  <div id="dessertCard" class="dessert-card" hidden>
+    <div class="dessert-heart">❤️</div>
+    <h3>А ось і сюрприз!</h3>
+    <p>Я уже жду тебе в ЛС з приємним десертом 😋</p>
+  </div>
+</section>
+
+<style>
+.surprise-section {
+  text-align: center;
+  padding: 35px 15px;
+  color: white;
+}
+
+.surprise-section h2 {
+  color: #ff80c8;
+  text-shadow: 0 0 12px #ff1493;
+}
+
+.surprise-main,
+.surprise-options button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 15px auto;
+  padding: 15px;
+  border: 1px solid #ff69b4;
+  border-radius: 18px;
+  background: #210d20;
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 0 15px #ff1493;
+  cursor: pointer;
+}
+
+.dessert-card {
+  max-width: 340px;
+  margin: 25px auto;
+  padding: 25px;
+  border: 1px solid #ff69b4;
+  border-radius: 22px;
+  background: #210d20;
+  box-shadow: 0 0 25px #ff1493;
+  animation: surpriseAppear .6s ease;
+}
+
+.dessert-card p {
+  color: #ffc1e2;
+  font-size: 18px;
+}
+
+.dessert-heart {
+  font-size: 45px;
+  animation: heartBeat 1s infinite;
+}
+
+@keyframes surpriseAppear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartBeat {
+  50% { transform: scale(1.2); }
+}
+</style>
+
+<script>
+function openSurprise() {
+  document.getElementById("surpriseOptions").hidden = false;
+  document.getElementById("dessertCard").hidden = true;
+}
+
+function showDessert() {
+  document.getElementById("dessertCard").hidden = false;
+}
+</script>
+
 </body>
 </html>
