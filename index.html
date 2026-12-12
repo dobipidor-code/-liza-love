@@ -7,7 +7,6 @@
 
 <style>
 * { box-sizing: border-box; }
-
 [hidden] { display: none !important; }
 
 body {
@@ -110,6 +109,9 @@ button {
 
 #letter, #reasons, #surprise {
   display: none;
+}
+
+#letter.show, #reasons.show, #surprise.show {
   animation: appear 1s ease;
 }
 
@@ -210,8 +212,6 @@ button {
   color: white;
   font-size: 15px;
 }
-
-/* СЮРПРИЗ */
 
 #surprise { margin-top: 25px; }
 
@@ -365,8 +365,6 @@ button {
   </div>
 </section>
 
-<!-- СЮРПРИЗ -->
-
 <section id="surprise" class="card surprise-section">
   <h2>Сюрприз для тебе, киць ❤️</h2>
 
@@ -375,9 +373,9 @@ button {
   </button>
 
   <div id="surpriseOptions" class="surprise-options" hidden>
-    <button type="button" onclick="showDessert()"> губки 💋</button>
-    <button type="button" onclick="showDessert()"> ротик 🥰</button>
-    <button type="button" onclick="showDessert()"> попочка 😍</button>
+    <button type="button" onclick="showDessert()">губки 💋</button>
+    <button type="button" onclick="showDessert()">ротік 🥰</button>
+    <button type="button" onclick="showDessert()">попка 😍</button>
   </div>
 
   <div id="dessertCard" class="dessert-card" hidden>
@@ -406,6 +404,10 @@ form.addEventListener("submit", function(event) {
   const password = passwordInput.value.trim().toLowerCase();
 
   if (password === "котік" || password === "коть") {
+
+    // Прибираємо фокус із поля, щоб Safari закрив клавіатуру
+    passwordInput.blur();
+
     message.textContent = "Правильно, моя Киця ❤️";
     form.style.display = "none";
 
@@ -413,6 +415,18 @@ form.addEventListener("submit", function(event) {
     reasonsSection.style.display = "block";
     surpriseSection.style.display = "block";
 
+    letter.classList.add("show");
+    reasonsSection.classList.add("show");
+    surpriseSection.classList.add("show");
+
+    // Повертаємо сторінку нагору після закриття клавіатури
+    setTimeout(function() {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, 300);
+
+    setTimeout(function() {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, 700);
 
   } else {
     message.textContent = "Спробуй ще раз, моя Киця ❤️";
