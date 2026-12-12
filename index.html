@@ -333,12 +333,16 @@ let currentNumber=null;
 let currentScrollPosition=0;
 let specialAccepted=false;
 
-progress.textContent="Прочитано: 0 із 100 ❤️";
+/* ПЕРЕВІРКА КІЛЬКОСТІ ПРИЧИН */
+if(reasons.length!==100){
+  console.error("Увага: у списку має бути 100 причин. Зараз:",reasons.length);
+}
 
-/* СТВОРЮЄМО ВСІ КАРТКИ */
+/* СТВОРЮЄМО КАРТКИ */
 reasons.forEach((reason,index)=>{
   const number=index+1;
   const button=document.createElement("button");
+
   button.type="button";
   button.className="reason-card";
   button.dataset.number=String(number);
@@ -346,34 +350,33 @@ reasons.forEach((reason,index)=>{
   if(number===11){
     button.classList.add("secret-envelope");
     button.innerHTML='<span class="reason-number">11 · Секрет</span><span class="reason-heart">💌</span>';
-    button.setAttribute("aria-label","Відкрити секретний конвертик");
+    button.setAttribute("aria-label","Відкрити секретного котика");
   }else{
     button.innerHTML='<span class="reason-number">'+number+'</span><span class="reason-heart">♡</span>';
   }
 
+  button.addEventListener("click",function(){
+    if(number===11){
+      openSecretCat(button);
+    }else{
+      openNormalReason(number,button);
+    }
+  });
+
   grid.appendChild(button);
 });
 
-/* ЄДИНИЙ ОБРОБНИК ДЛЯ КАРТОК */
-grid.addEventListener("click",(event)=>{
-  const button=event.target.closest(".reason-card");
-  if(!button || !grid.contains(button))return;
-
-  const number=Number(button.dataset.number);
-  if(!Number.isInteger(number) || number<1 || number>reasons.length)return;
-
+/* ЗАГАЛЬНА ПІДГОТОВКА ВІКНА */
+function prepareReasonWindow(button,number){
   currentCard=button;
   currentNumber=number;
   specialAccepted=false;
   currentScrollPosition=window.scrollY;
 
-  button.blur();
-
   document.body.style.position="fixed";
   document.body.style.top="-"+currentScrollPosition+"px";
   document.body.style.width="100%";
 
-  /* ПОВНЕ СКИДАННЯ ПОПЕРЕДНЬОГО ВІДОБРАЖЕННЯ */
   normalReason.style.display="none";
   catGame.style.display="none";
   catFinal.style.display="none";
@@ -385,24 +388,33 @@ grid.addEventListener("click",(event)=>{
   noButton.style.position="relative";
   noButton.style.left="0";
   noButton.style.top="0";
+}
 
-  if(number===11){
-    /* №11: ЗАМІСТЬ ПРИЧИНИ ВІДКРИВАЄТЬСЯ КОТИК */
-    reasonTitle.textContent="";
-    reasonText.textContent="";
-    normalReason.style.display="none";
-    catGame.style.display="flex";
-    catActions.style.display="flex";
-  }else{
-    /* ІНШІ КАРТКИ: ЗВИЧАЙНІ ПРИЧИНИ */
-    reasonTitle.textContent="Причина №"+number+" ❤️";
-    reasonText.textContent=reasons[number-1];
-    normalReason.style.display="block";
-    closeReason.style.display="block";
-  }
+/* ЗВИЧАЙНІ ПРИЧИНИ */
+function openNormalReason(number,button){
+  prepareReasonWindow(button,number);
+
+  reasonTitle.textContent="Причина №"+number+" ❤️";
+  reasonText.textContent=reasons[number-1];
+
+  normalReason.style.display="block";
+  closeReason.style.display="block";
+  display.style.display="flex";
+}
+
+/* ОКРЕМА ФУНКЦІЯ СЕКРЕТНОЇ КАРТКИ №11 */
+function openSecretCat(button){
+  prepareReasonWindow(button,11);
+
+  reasonTitle.textContent="";
+  reasonText.textContent="";
+
+  normalReason.style.display="none";
+  catGame.style.display="flex";
+  catActions.style.display="flex";
 
   display.style.display="flex";
-});
+}
 
 /* КНОПКА «ЦЕ НЕ Я» ТІКАЄ */
 function moveNoButton(){
@@ -420,17 +432,17 @@ function moveNoButton(){
 }
 
 noButton.addEventListener("pointerenter",moveNoButton);
-noButton.addEventListener("pointerdown",(event)=>{
+noButton.addEventListener("pointerdown",function(event){
   event.preventDefault();
   moveNoButton();
 });
-noButton.addEventListener("click",(event)=>{
+noButton.addEventListener("click",function(event){
   event.preventDefault();
   moveNoButton();
 });
 
 /* КНОПКА «ЦЕ Я» */
-yesButton.addEventListener("click",()=>{
+yesButton.addEventListener("click",function(){
   if(specialAccepted)return;
   specialAccepted=true;
 
@@ -453,13 +465,13 @@ yesButton.addEventListener("click",()=>{
     setTimeout(()=>heart.remove(),1600);
   }
 
-  setTimeout(()=>{
+  setTimeout(function(){
     catFinal.style.display="block";
     closeReason.style.display="block";
   },850);
 });
 
-/* ЗАКРИТТЯ ЛИСТІВКИ */
+/* ЗАКРИТТЯ КАРТКИ */
 function closeCurrentReason(){
   if(currentCard && currentNumber!==null){
     if(currentNumber!==11 || specialAccepted){
@@ -471,21 +483,23 @@ function closeCurrentReason(){
   }
 
   display.style.display="none";
+
   document.body.style.position="";
   document.body.style.top="";
   document.body.style.width="";
+
   window.scrollTo(0,currentScrollPosition);
 
   currentCard=null;
   currentNumber=null;
   specialAccepted=false;
+
   kiss.classList.remove("fly");
 }
 
 closeReason.addEventListener("click",closeCurrentReason);
 
-/* ЗАКРИТТЯ КЛАВІШЕЮ ESCAPE */
-document.addEventListener("keydown",(event)=>{
+document.addEventListener("keydown",function(event){
   if(event.key==="Escape" && display.style.display==="flex"){
     closeCurrentReason();
   }
