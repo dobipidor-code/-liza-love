@@ -180,9 +180,10 @@ button{cursor:pointer;font-family:inherit}
   display:none;
   position:fixed;
   inset:0;
-  z-index:9999;
+  z-index:99999;
   width:100%;
   height:100%;
+  height:100dvh;
   margin:0;
   padding:30px 22px;
   padding-top:max(30px,env(safe-area-inset-top));
@@ -196,6 +197,7 @@ button{cursor:pointer;font-family:inherit}
   justify-content:center;
   align-items:center;
   overflow-y:auto;
+  overscroll-behavior:contain;
   animation:appear .35s ease;
 }
 
@@ -215,6 +217,7 @@ button{cursor:pointer;font-family:inherit}
 .close-button{
   width:75px;
   height:75px;
+  flex-shrink:0;
   margin-top:35px;
   border:1px solid #ff69b4;
   border-radius:50%;
@@ -366,12 +369,6 @@ autocomplete="off" required>
 </div>
 
 <div class="reasons-grid" id="reasonsGrid"></div>
-
-<div id="reasonDisplay">
-<h3 id="reasonTitle"></h3>
-<p id="reasonText"></p>
-<button class="close-button" id="closeReason">❤️</button>
-</div>
 </section>
 
 <section id="surprise" class="card surprise-section">
@@ -403,6 +400,13 @@ onclick="openSurprise()">
 </section>
 
 </main>
+
+<!-- ЛИСТІВКА ТЕПЕР ПОЗА ОСНОВНИМ КОНТЕЙНЕРОМ -->
+<div id="reasonDisplay">
+<h3 id="reasonTitle"></h3>
+<p id="reasonText"></p>
+<button class="close-button" id="closeReason">❤️</button>
+</div>
 
 <script>
 const form=document.getElementById("passwordForm");
@@ -565,6 +569,7 @@ const opened=new Set();
 
 let currentCard=null;
 let currentNumber=null;
+let currentScrollPosition=0;
 
 /* Початковий лічильник */
 progress.textContent="Прочитано: 0 із 100 ❤️";
@@ -585,13 +590,21 @@ reasons.forEach((reason,index)=>{
     currentCard=button;
     currentNumber=number;
 
+    /* Запам'ятовуємо позицію сторінки */
+    currentScrollPosition=window.scrollY;
+
     reasonTitle.textContent="Причина №"+number+" ❤️";
     reasonText.textContent=reason;
 
-    display.style.display="flex";
+    button.blur();
 
-    /* Забороняємо прокручувати сторінку позаду листівки */
-    document.body.style.overflow="hidden";
+    /* Фіксуємо сторінку на місці */
+    document.body.style.position="fixed";
+    document.body.style.top="-"+currentScrollPosition+"px";
+    document.body.style.width="100%";
+
+    /* Відкриваємо листівку без прокручування */
+    display.style.display="flex";
   });
 
   grid.appendChild(button);
@@ -605,7 +618,6 @@ closeReason.addEventListener("click",()=>{
     opened.add(currentNumber);
 
     currentCard.classList.add("opened");
-
     currentCard.querySelector(".reason-heart").textContent="♥";
 
     progress.textContent=
@@ -613,7 +625,14 @@ closeReason.addEventListener("click",()=>{
   }
 
   display.style.display="none";
-  document.body.style.overflow="";
+
+  /* Відновлюємо звичайне прокручування */
+  document.body.style.position="";
+  document.body.style.top="";
+  document.body.style.width="";
+
+  /* Повертаємося точно на попереднє місце */
+  window.scrollTo(0,currentScrollPosition);
 
   currentCard=null;
   currentNumber=null;
