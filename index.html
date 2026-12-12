@@ -1,225 +1,188 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09040b">
-  <title>Для тебе, моя Киця ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебе, моя Киця ❤️</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
-      display: grid;
-      place-items: center;
-      color: #fff5fb;
-      background:
-        radial-gradient(ellipse at 50% 40%, #54123e 0%, transparent 48%),
-        radial-gradient(ellipse at 15% 85%, #29102b 0%, transparent 45%),
-        #09040b;
-      font-family: Georgia, "Times New Roman", serif;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at center, #30001e 0%, #10000c 45%, #000 100%);
+}
 
-    .card {
-      width: min(100%, 520px);
-      padding: 34px 26px;
-      text-align: center;
-      border: 1px solid rgba(255, 98, 200, 0.55);
-      border-radius: 28px;
-      background: rgba(18, 8, 20, 0.88);
-      box-shadow:
-        0 0 20px rgba(255, 65, 190, 0.38),
-        0 0 75px rgba(255, 35, 170, 0.16);
-    }
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 
-    .roses {
-      margin-bottom: 8px;
-      font-size: 30px;
-      letter-spacing: 8px;
-      filter: drop-shadow(0 0 9px #ff46aa);
-    }
+.heart {
+  position: absolute;
+  color: #ff39b8;
+  opacity: 0.65;
+  text-shadow: 0 0 10px #ff00aa, 0 0 25px #ff00aa;
+  animation: float 7s infinite ease-in-out;
+}
 
-    .cat {
-      margin: 8px 0;
-      font-size: clamp(76px, 20vw, 112px);
-      line-height: 1.2;
-      filter: drop-shadow(0 0 18px #ff62c8);
-      animation: float 3s ease-in-out infinite;
-    }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-35px) scale(1.2); }
+}
 
-    h1 {
-      margin: 12px 0 10px;
-      color: #ffd0ed;
-      font-size: clamp(27px, 7vw, 39px);
-      text-shadow: 0 0 14px rgba(255, 75, 190, 0.8);
-    }
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 24px;
+  text-align: center;
+  border: 1px solid #ff45b8;
+  border-radius: 25px;
+  background: rgba(20, 0, 15, 0.88);
+  box-shadow: 0 0 20px #ff00aa, 0 0 55px rgba(255, 0, 170, 0.3);
+}
 
-    .hint {
-      margin: 0 auto 22px;
-      color: #e9c9df;
-      font-size: 16px;
-      line-height: 1.6;
-    }
+h1 {
+  color: #ff8bd5;
+  font-size: 29px;
+  text-shadow: 0 0 15px #ff00aa;
+  margin-bottom: 20px;
+}
 
-    form {
-      display: grid;
-      gap: 12px;
-    }
+.hint {
+  color: #ffd5ee;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1px solid rgba(255, 145, 215, 0.6);
-      border-radius: 14px;
-      outline: none;
-      color: white;
-      background: rgba(255, 255, 255, 0.06);
-      font: 16px Arial, sans-serif;
-      text-align: center;
-    }
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ff45b8;
+  border-radius: 12px;
+  outline: none;
+  background: #16000f;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  box-shadow: 0 0 12px rgba(255, 0, 170, 0.25);
+}
 
-    input::placeholder {
-      color: #c9a8bd;
-    }
+input::placeholder {
+  color: #d99abd;
+}
 
-    input:focus {
-      border-color: #ff62c8;
-      box-shadow: 0 0 14px rgba(255, 98, 200, 0.4);
-    }
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff1493, #c000ff);
+  box-shadow: 0 0 20px #ff00aa;
+  cursor: pointer;
+}
 
-    button {
-      padding: 14px 18px;
-      border: 0;
-      border-radius: 14px;
-      color: #300a28;
-      background: linear-gradient(135deg, #ff9bdd, #ff55bd);
-      box-shadow: 0 0 20px rgba(255, 70, 190, 0.35);
-      cursor: pointer;
-      font: bold 17px Arial, sans-serif;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+button:active {
+  transform: scale(0.97);
+}
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 28px rgba(255, 70, 190, 0.6);
-    }
+.message {
+  color: #ff9bd8;
+  margin-top: 18px;
+  min-height: 20px;
+}
 
-    #message {
-      min-height: 24px;
-      margin: 14px 0 0;
-      color: #ffafd9;
-      font: 14px Arial, sans-serif;
-    }
-
-    .letter {
-      display: none;
-      margin-top: 20px;
-      padding: 22px;
-      border: 1px solid rgba(255, 145, 215, 0.35);
-      border-radius: 18px;
-      color: #fff0f8;
-      background: rgba(255, 98, 200, 0.08);
-      font-size: 17px;
-      line-height: 1.75;
-      text-align: left;
-    }
-
-    .letter.visible {
-      display: block;
-      animation: appear 0.5s ease both;
-    }
-
-    .sign {
-      margin: 18px 0 0;
-      color: #ffd0ed;
-      text-align: right;
-      font-style: italic;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+#letter {
+  display: none;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #ff45b8;
+  color: #ffe0f3;
+  line-height: 1.7;
+}
+</style>
 </head>
 
 <body>
-  <main class="card">
-    <div class="roses" aria-hidden="true">🌹 🌹 🌹</div>
-    <div class="cat" aria-hidden="true">👑🐱</div>
 
-    <h1>Для тебе, моя Киця ❤️</h1>
+<div class="hearts">
+  <span class="heart" style="left:5%;top:10%;font-size:25px;">♥</span>
+  <span class="heart" style="left:18%;top:75%;font-size:35px;">♥</span>
+  <span class="heart" style="left:30%;top:20%;font-size:20px;">♥</span>
+  <span class="heart" style="left:45%;top:85%;font-size:30px;">♥</span>
+  <span class="heart" style="left:60%;top:12%;font-size:28px;">♥</span>
+  <span class="heart" style="left:75%;top:70%;font-size:24px;">♥</span>
+  <span class="heart" style="left:90%;top:25%;font-size:35px;">♥</span>
+  <span class="heart" style="left:12%;top:45%;font-size:18px;">♥</span>
+  <span class="heart" style="left:85%;top:88%;font-size:20px;">♥</span>
+  <span class="heart" style="left:50%;top:5%;font-size:18px;">♥</span>
+</div>
 
-    <p class="hint">
-      Тут на тебе чекає маленький лист.<br>
-      Введи пароль, щоб відкрити його ✨
-    </p>
+<main class="card">
+  <h1>Для тебе, моя Киця ❤️</h1>
 
-    <form id="letterForm">
-      <input
-        id="password"
-        type="password"
-        placeholder="Введи пароль"
-        aria-label="Пароль до листа"
-        autocomplete="off"
-        required
-      >
-      <button type="submit">Відкрити лист</button>
-    </form>
+  <p class="hint">
+    Тут на тебе чекає маленький лист.<br>
+    Введи пароль, щоб відкрити його ✨
+  </p>
 
-    <p id="message" role="status" aria-live="polite"></p>
+  <form id="passwordForm">
+    <input
+      id="password"
+      type="password"
+      placeholder="Як ти мене ніжно називаєш?"
+      autocomplete="off"
+    >
 
-    <section class="letter" id="letter" aria-live="polite">
-      <p>Моя люба Кицю!</p>
-      <p>
-        Просто хочу нагадати, яка ти особлива. Нехай у твоєму житті буде
-        якомога більше ніжності, усмішок і приємних моментів — таких же
-        теплих, як ти сама.
-      </p>
-      <p>Обіймаю міцно й надсилаю тобі ці троянди 🌹</p>
-      <p class="sign">З любов’ю ❤️</p>
-    </section>
-  </main>
+    <button type="submit">Відкрити лист ❤️</button>
+  </form>
 
-  <script>
-    const form = document.getElementById("letterForm");
-    const passwordInput = document.getElementById("password");
-    const message = document.getElementById("message");
-    const letter = document.getElementById("letter");
+  <div class="message" id="message"></div>
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+  <section id="letter">
+    <h2>Лізо, це для тебе ❤️</h2>
+    <p>Я хочу тобі дещо сказати...</p>
+  </section>
+</main>
 
-      const password = passwordInput.value.trim().toLocaleLowerCase("uk");
-      const validPasswords = ["котік", "коть"];
+<script>
+const form = document.getElementById("passwordForm");
+const passwordInput = document.getElementById("password");
+const message = document.getElementById("message");
+const letter = document.getElementById("letter");
 
-      if (validPasswords.includes(password)) {
-        letter.classList.add("visible");
-        message.textContent = "Пароль правильний — лист відкрито 💖";
-        passwordInput.value = "";
-      } else {
-        letter.classList.remove("visible");
-        message.textContent = "Не той пароль. Спробуй ще раз, моя Кицю 💗";
-        passwordInput.focus();
-      }
-    });
-  </script>
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const password = passwordInput.value.trim().toLowerCase();
+
+  if (password === "котік" || password === "коть") {
+    message.textContent = "Правильно, моя Киця ❤️";
+    letter.style.display = "block";
+    form.style.display = "none";
+  } else {
+    message.textContent = "Спробуй ще раз, моя Киця ❤️";
+  }
+});
+</script>
+
 </body>
 </html>
