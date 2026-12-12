@@ -16,11 +16,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
   font-family: Arial, sans-serif;
   color: white;
   background:
     radial-gradient(circle at center, #30001e 0%, #10000c 45%, #000 100%);
+  padding: 25px 0;
 }
 
 .hearts {
@@ -47,13 +48,15 @@ body {
   position: relative;
   z-index: 2;
   width: 90%;
-  max-width: 420px;
+  max-width: 440px;
+  margin: auto;
   padding: 35px 24px;
   text-align: center;
   border: 1px solid #ff45b8;
   border-radius: 25px;
-  background: rgba(20, 0, 15, 0.88);
-  box-shadow: 0 0 20px #ff00aa, 0 0 55px rgba(255, 0, 170, 0.3);
+  background: rgba(20, 0, 15, 0.90);
+  box-shadow: 0 0 20px #ff00aa,
+              0 0 55px rgba(255, 0, 170, 0.3);
 }
 
 h1 {
@@ -116,7 +119,30 @@ button:active {
   padding-top: 20px;
   border-top: 1px solid #ff45b8;
   color: #ffe0f3;
-  line-height: 1.7;
+  line-height: 1.8;
+  animation: appear 1s ease;
+}
+
+#letter h2 {
+  color: #ff8bd5;
+  text-shadow: 0 0 12px #ff00aa;
+  margin-bottom: 22px;
+}
+
+#letter p {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
 </head>
@@ -137,6 +163,7 @@ button:active {
 </div>
 
 <main class="card">
+
   <h1>Для тебе, моя Киця ❤️</h1>
 
   <p class="hint">
@@ -150,6 +177,7 @@ button:active {
       type="password"
       placeholder="Як ти мене ніжно називаєш?"
       autocomplete="off"
+      required
     >
 
     <button type="submit">Відкрити лист ❤️</button>
@@ -159,8 +187,35 @@ button:active {
 
   <section id="letter">
     <h2>Лізо, це для тебе ❤️</h2>
-    <p>Я хочу тобі дещо сказати...</p>
+
+    <p>
+      Я хочу, щоб ти знала дещо дуже важливе...
+    </p>
+
+    <p>
+      Я неймовірно щасливий, що ти є в моєму житті.
+      Твоя усмішка, твій сміх і твій голос — це те,
+      що здатне зробити мій день особливим.
+    </p>
+
+    <p>
+      Дякую тобі за твою ніжність, тепло, підтримку
+      і за всі наші моменти разом.
+      Я хочу ставати кращим, чути тебе, розуміти
+      і робити все, щоб ти почувалася щасливою.
+    </p>
+
+    <p>
+      Навіть якщо іноді ми сперечаємося,
+      ти залишаєшся для мене дуже дорогою людиною.
+      Я не хочу втрачати те прекрасне, що є між нами.
+    </p>
+
+    <p>
+      Я дуже сильно тебе люблю, моя Киця ❤️
+    </p>
   </section>
+
 </main>
 
 <script>
