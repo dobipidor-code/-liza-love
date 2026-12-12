@@ -4,56 +4,311 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для тебе, моя Киця ❤️</title>
+
 <style>
 *{box-sizing:border-box}
 html{overflow-anchor:none;scroll-behavior:auto}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;padding:25px 0 50px;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle at center,#30001e,#10000c 55%,#000);overflow-x:hidden;overflow-anchor:none}
-.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.heart-bg{position:absolute;color:#ff39b8;opacity:.55;text-shadow:0 0 10px #ff00aa,0 0 25px #ff00aa;animation:float 7s infinite ease-in-out}
-@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-35px) scale(1.2)}}
-.container{position:relative;z-index:1;width:92%;max-width:700px;margin:0 auto}
-.card{padding:30px 22px;text-align:center;border:1px solid #ff45b8;border-radius:25px;background:rgba(20,0,15,.93);box-shadow:0 0 20px #ff00aa,0 0 55px rgba(255,0,170,.25);margin-bottom:25px}
-h1{color:#ff8bd5;font-size:29px;text-shadow:0 0 15px #ff00aa}
-.hint{color:#ffd5ee;line-height:1.7;margin:20px 0}
-input{width:100%;padding:15px;border:1px solid #ff45b8;border-radius:12px;outline:none;background:#16000f;color:white;text-align:center;font-size:16px}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:25px 0 50px;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:radial-gradient(circle at center,#30001e,#10000c 55%,#000);
+  overflow-x:hidden;
+  overflow-anchor:none;
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.heart-bg{
+  position:absolute;
+  color:#ff39b8;
+  opacity:.55;
+  text-shadow:0 0 10px #ff00aa,0 0 25px #ff00aa;
+  animation:float 7s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-35px) scale(1.2)}
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:92%;
+  max-width:700px;
+  margin:0 auto;
+}
+
+.card{
+  padding:30px 22px;
+  text-align:center;
+  border:1px solid #ff45b8;
+  border-radius:25px;
+  background:rgba(20,0,15,.93);
+  box-shadow:0 0 20px #ff00aa,0 0 55px rgba(255,0,170,.25);
+  margin-bottom:25px;
+}
+
+h1{
+  color:#ff8bd5;
+  font-size:29px;
+  text-shadow:0 0 15px #ff00aa;
+}
+
+.hint{
+  color:#ffd5ee;
+  line-height:1.7;
+  margin:20px 0;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #ff45b8;
+  border-radius:12px;
+  outline:none;
+  background:#16000f;
+  color:white;
+  text-align:center;
+  font-size:16px;
+}
+
 input::placeholder{color:#d99abd}
 button{cursor:pointer;font-family:inherit}
-.main-button{width:100%;margin-top:18px;padding:15px;border:none;border-radius:12px;color:white;font-size:17px;font-weight:bold;background:linear-gradient(90deg,#ff1493,#c000ff);box-shadow:0 0 20px #ff00aa}
+
+.main-button{
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#ff1493,#c000ff);
+  box-shadow:0 0 20px #ff00aa;
+}
+
 .message{color:#ff9bd8;margin-top:18px}
-#letter,#reasons,#surprise{display:none;overflow-anchor:none}
-#letter.show,#reasons.show,#surprise.show{animation:appear 1s ease}
-#letter{margin-top:25px;padding-top:20px;border-top:1px solid #ff45b8;color:#ffe0f3;line-height:1.8}
-#letter h2,#reasons h2{color:#ff8bd5;text-shadow:0 0 12px #ff00aa}
+
+#letter,#reasons,#surprise{
+  display:none;
+  overflow-anchor:none;
+}
+
+#letter.show,#reasons.show,#surprise.show{
+  animation:appear 1s ease;
+}
+
+#letter{
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid #ff45b8;
+  color:#ffe0f3;
+  line-height:1.8;
+}
+
+#letter h2,#reasons h2{
+  color:#ff8bd5;
+  text-shadow:0 0 12px #ff00aa;
+}
+
 #letter p{margin-bottom:20px;font-size:16px}
 #reasons{margin-top:25px}
-.section-description{color:#ffd5ee;line-height:1.6;text-align:center;margin-bottom:22px}
-.progress{color:#ffb3df;text-align:center;margin-bottom:20px;font-size:14px}
-.reasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.reason-card{min-height:76px;padding:10px 5px;border:1px solid #ff45b8;border-radius:13px;background:rgba(35,0,27,.92);color:#ff9bd8;box-shadow:0 0 10px rgba(255,0,170,.25);transition:.25s ease}
-.reason-card.opened{background:linear-gradient(145deg,#8d075c,#430052);color:white}
-.reason-number{display:block;font-size:18px;font-weight:bold}
-.reason-heart{display:block;margin-top:5px;font-size:17px}
-#reasonDisplay{display:none;margin-top:22px;padding:25px 20px;border:1px solid #ff45b8;border-radius:18px;background:rgba(45,0,34,.95);box-shadow:0 0 22px rgba(255,0,170,.4);text-align:center;animation:appear .35s ease}
-#reasonDisplay h3{color:#ff8bd5}
-#reasonText{color:#ffe0f3;line-height:1.8;font-size:17px}
-.close-button{margin-top:15px;padding:11px 25px;border:1px solid #ff45b8;border-radius:12px;background:transparent;color:white;font-size:15px}
+
+.section-description{
+  color:#ffd5ee;
+  line-height:1.6;
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.progress{
+  color:#ffb3df;
+  text-align:center;
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.reasons-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.reason-card{
+  min-height:76px;
+  padding:10px 5px;
+  border:1px solid #ff45b8;
+  border-radius:13px;
+  background:rgba(35,0,27,.92);
+  color:#ff9bd8;
+  box-shadow:0 0 10px rgba(255,0,170,.25);
+  transition:.25s ease;
+}
+
+.reason-card.opened{
+  background:linear-gradient(145deg,#8d075c,#430052);
+  color:white;
+}
+
+.reason-number{
+  display:block;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.reason-heart{
+  display:block;
+  margin-top:5px;
+  font-size:17px;
+}
+
+/* ЛИСТІВКА НА ВЕСЬ ЕКРАН */
+#reasonDisplay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:30px 22px;
+  padding-top:max(30px,env(safe-area-inset-top));
+  padding-bottom:max(30px,env(safe-area-inset-bottom));
+  border:none;
+  border-radius:0;
+  background:radial-gradient(circle at center,#45002f,#160010 65%,#000);
+  box-shadow:none;
+  text-align:center;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow-y:auto;
+  animation:appear .35s ease;
+}
+
+#reasonDisplay h3{
+  color:#ff8bd5;
+  font-size:25px;
+  text-shadow:0 0 12px #ff00aa;
+}
+
+#reasonText{
+  color:#ffe0f3;
+  line-height:1.8;
+  font-size:19px;
+  max-width:600px;
+}
+
+.close-button{
+  width:75px;
+  height:75px;
+  margin-top:35px;
+  border:1px solid #ff69b4;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ff1493,#a000c8);
+  color:white;
+  font-size:30px;
+  box-shadow:0 0 25px #ff00aa;
+  transition:.2s ease;
+}
+
+.close-button:active{transform:scale(.9)}
+
 #surprise{margin-top:25px}
-.surprise-section h2{color:#ff80c8;text-shadow:0 0 12px #ff1493}
-.surprise-main,.surprise-options button{display:block;width:100%;max-width:320px;margin:15px auto;padding:15px;border:1px solid #ff69b4;border-radius:18px;background:#210d20;color:white;font-size:17px;box-shadow:0 0 15px #ff1493}
-.surprise-main{background:linear-gradient(90deg,#ff1493,#c000ff);font-weight:bold}
-.surprise-options button:active,.surprise-main:active{transform:scale(.97)}
-.dessert-card{max-width:340px;margin:25px auto 0;padding:25px;border:1px solid #ff69b4;border-radius:22px;background:#210d20;box-shadow:0 0 25px #ff1493;animation:surpriseAppear .6s ease}
+
+.surprise-section h2{
+  color:#ff80c8;
+  text-shadow:0 0 12px #ff1493;
+}
+
+.surprise-main,.surprise-options button{
+  display:block;
+  width:100%;
+  max-width:320px;
+  margin:15px auto;
+  padding:15px;
+  border:1px solid #ff69b4;
+  border-radius:18px;
+  background:#210d20;
+  color:white;
+  font-size:17px;
+  box-shadow:0 0 15px #ff1493;
+}
+
+.surprise-main{
+  background:linear-gradient(90deg,#ff1493,#c000ff);
+  font-weight:bold;
+}
+
+.surprise-options button:active,
+.surprise-main:active{
+  transform:scale(.97);
+}
+
+.dessert-card{
+  max-width:340px;
+  margin:25px auto 0;
+  padding:25px;
+  border:1px solid #ff69b4;
+  border-radius:22px;
+  background:#210d20;
+  box-shadow:0 0 25px #ff1493;
+  animation:surpriseAppear .6s ease;
+}
+
 .dessert-card h3{color:#ff8bd5}
-.dessert-card p{color:#ffc1e2;font-size:18px;line-height:1.6}
-.dessert-heart{font-size:45px;animation:heartBeat 1s infinite}
-@keyframes surpriseAppear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-@keyframes heartBeat{50%{transform:scale(1.2)}}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:420px){.reasons-grid{grid-template-columns:repeat(3,1fr);gap:8px}.reason-card{min-height:70px}h1{font-size:25px}}
+
+.dessert-card p{
+  color:#ffc1e2;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.dessert-heart{
+  font-size:45px;
+  animation:heartBeat 1s infinite;
+}
+
+@keyframes surpriseAppear{
+  from{opacity:0;transform:scale(.7)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes heartBeat{
+  50%{transform:scale(1.2)}
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:420px){
+  .reasons-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .reason-card{min-height:70px}
+  h1{font-size:25px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="hearts">
 <span class="heart-bg" style="left:5%;top:10%;font-size:25px">♥</span>
 <span class="heart-bg" style="left:18%;top:75%;font-size:35px">♥</span>
@@ -66,15 +321,28 @@ button{cursor:pointer;font-family:inherit}
 <span class="heart-bg" style="left:85%;top:88%;font-size:20px">♥</span>
 <span class="heart-bg" style="left:50%;top:5%;font-size:18px">♥</span>
 </div>
+
 <main class="container">
+
 <section class="card">
 <h1>Для тебе, моя Киця ❤️</h1>
-<p class="hint">Тут на тебе чекає маленький лист.<br>Введи пароль, щоб відкрити його ✨</p>
+
+<p class="hint">
+Тут на тебе чекає маленький лист.<br>
+Введи пароль, щоб відкрити його ✨
+</p>
+
 <form id="passwordForm">
-<input id="password" type="password" placeholder="Як ти мене ніжно називаєш?" autocomplete="off" required>
-<button class="main-button" type="submit">Відкрити лист ❤️</button>
+<input id="password" type="password"
+placeholder="Як ти мене ніжно називаєш?"
+autocomplete="off" required>
+<button class="main-button" type="submit">
+Відкрити лист ❤️
+</button>
 </form>
+
 <div class="message" id="message"></div>
+
 <section id="letter">
 <h2>Лізо, це для тебе ❤️</h2>
 <p>Я хочу, щоб ти знала дещо дуже важливе...</p>
@@ -84,32 +352,58 @@ button{cursor:pointer;font-family:inherit}
 <p>Я дуже сильно тебе люблю, моя Киця ❤️</p>
 </section>
 </section>
+
 <section id="reasons" class="card">
 <h2>100 причин, чому я тебе люблю ❤️</h2>
-<p class="section-description">Кожне сердечко приховує одну причину.<br>Натискай і відкривай їх по черзі, моя Киця ❤️</p>
-<div class="progress" id="progress">Відкрито: 0 із 100 ❤️</div>
+
+<p class="section-description">
+Кожне сердечко приховує одну причину.<br>
+Натискай і відкривай їх по черзі, моя Киця ❤️
+</p>
+
+<div class="progress" id="progress">
+Прочитано: 0 із 100 ❤️
+</div>
+
 <div class="reasons-grid" id="reasonsGrid"></div>
+
 <div id="reasonDisplay">
 <h3 id="reasonTitle"></h3>
 <p id="reasonText"></p>
-<button class="close-button" id="closeReason">Закрити ❤️</button>
+<button class="close-button" id="closeReason">❤️</button>
 </div>
 </section>
+
 <section id="surprise" class="card surprise-section">
 <h2>Сюрприз для тебе, киць ❤️</h2>
-<button type="button" class="surprise-main" onclick="openSurprise()">Сюрприз для тебе, киць 💗</button>
+
+<button type="button" class="surprise-main"
+onclick="openSurprise()">
+Сюрприз для тебе, киць 💗
+</button>
+
 <div id="surpriseOptions" class="surprise-options" hidden>
+
+<!-- (МОЖНА ВИДАЛИТИ ЦЕЙ ВАРІАНТ) -->
 <button type="button" onclick="showDessert()">Губки 💋</button>
+
+<!-- (МОЖНА ВИДАЛИТИ ЦЕЙ ВАРІАНТ) -->
 <button type="button" onclick="showDessert()">Ротик 🥰</button>
+
+<!-- (МОЖНА ВИДАЛИТИ ЦЕЙ ВАРІАНТ) -->
 <button type="button" onclick="showDessert()">попка 😍</button>
+
 </div>
+
 <div id="dessertCard" class="dessert-card" hidden>
 <div class="dessert-heart">❤️</div>
 <h3>А ось і сюрприз!</h3>
 <p>Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘</p>
 </div>
 </section>
+
 </main>
+
 <script>
 const form=document.getElementById("passwordForm");
 const passwordInput=document.getElementById("password");
@@ -118,7 +412,7 @@ const letter=document.getElementById("letter");
 const reasonsSection=document.getElementById("reasons");
 const surpriseSection=document.getElementById("surprise");
 
-/* Виправлення прокручування Safari після введення пароля */
+/* Повернення сторінки нагору після введення пароля */
 function returnToTop(){
   window.scrollTo(0,0);
   document.documentElement.scrollTop=0;
@@ -127,6 +421,7 @@ function returnToTop(){
 
 form.addEventListener("submit",function(event){
   event.preventDefault();
+
   const password=passwordInput.value.trim().toLowerCase();
 
   if(password==="котік"||password==="коть"){
@@ -142,14 +437,15 @@ form.addEventListener("submit",function(event){
     reasonsSection.classList.add("show");
     surpriseSection.classList.add("show");
 
-    /* Повертаємо сторінку нагору після того, як Safari закриє клавіатуру */
     requestAnimationFrame(()=>{
       returnToTop();
       requestAnimationFrame(returnToTop);
     });
+
     [100,300,600,1000,1500].forEach(delay=>{
       setTimeout(returnToTop,delay);
     });
+
   }else{
     message.textContent="Спробуй ще раз, моя Киця ❤️";
   }
@@ -264,43 +560,90 @@ const display=document.getElementById("reasonDisplay");
 const reasonTitle=document.getElementById("reasonTitle");
 const reasonText=document.getElementById("reasonText");
 const closeReason=document.getElementById("closeReason");
+
 const opened=new Set();
 
+let currentCard=null;
+let currentNumber=null;
+
+/* Початковий лічильник */
+progress.textContent="Прочитано: 0 із 100 ❤️";
+
+/* Створення карток */
 reasons.forEach((reason,index)=>{
   const number=index+1;
   const button=document.createElement("button");
+
   button.type="button";
   button.className="reason-card";
-  button.innerHTML='<span class="reason-number">'+number+'</span><span class="reason-heart">♡</span>';
+
+  button.innerHTML=
+    '<span class="reason-number">'+number+
+    '</span><span class="reason-heart">♡</span>';
 
   button.addEventListener("click",()=>{
+    currentCard=button;
+    currentNumber=number;
+
     reasonTitle.textContent="Причина №"+number+" ❤️";
     reasonText.textContent=reason;
-    display.style.display="block";
-    opened.add(number);
-    button.classList.add("opened");
-    button.querySelector(".reason-heart").textContent="♥";
-    progress.textContent="Відкрито: "+opened.size+" із 100 ❤️";
-    display.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+    display.style.display="flex";
+
+    /* Забороняємо прокручувати сторінку позаду листівки */
+    document.body.style.overflow="hidden";
   });
 
   grid.appendChild(button);
 });
 
+/* Закриття листівки сердечком */
 closeReason.addEventListener("click",()=>{
+  if(currentCard && currentNumber!==null){
+
+    /* Додаємо до прочитаних тільки один раз */
+    opened.add(currentNumber);
+
+    currentCard.classList.add("opened");
+
+    currentCard.querySelector(".reason-heart").textContent="♥";
+
+    progress.textContent=
+      "Прочитано: "+opened.size+" із 100 ❤️";
+  }
+
   display.style.display="none";
+  document.body.style.overflow="";
+
+  currentCard=null;
+  currentNumber=null;
 });
 
+/* Закриття клавішею Escape */
+document.addEventListener("keydown",(event)=>{
+  if(event.key==="Escape" && display.style.display==="flex"){
+    closeReason.click();
+  }
+});
+
+/* Сюрприз */
 function openSurprise(){
   document.getElementById("surpriseOptions").hidden=false;
   document.getElementById("dessertCard").hidden=true;
-  document.getElementById("surpriseOptions").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("surpriseOptions").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 
 function showDessert(){
   document.getElementById("dessertCard").hidden=false;
-  document.getElementById("dessertCard").scrollIntoView({behavior:"smooth",block:"center"});
+  document.getElementById("dessertCard").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 </script>
+
 </body>
 </html>
