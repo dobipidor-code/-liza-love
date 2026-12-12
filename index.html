@@ -13,15 +13,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
+  padding: 25px 0 50px;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(circle at center, #30001e 0%, #10000c 45%, #000 100%);
-  padding: 25px 0;
+  background: radial-gradient(circle at center, #30001e, #10000c 55%, #000);
+  overflow-x: hidden;
 }
 
 .hearts {
@@ -29,47 +25,50 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  z-index: 0;
 }
 
-.heart {
+.heart-bg {
   position: absolute;
   color: #ff39b8;
-  opacity: 0.65;
+  opacity: .55;
   text-shadow: 0 0 10px #ff00aa, 0 0 25px #ff00aa;
   animation: float 7s infinite ease-in-out;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) scale(1); }
+  0%,100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-35px) scale(1.2); }
 }
 
-.card {
+.container {
   position: relative;
-  z-index: 2;
-  width: 90%;
-  max-width: 440px;
-  margin: auto;
-  padding: 35px 24px;
+  z-index: 1;
+  width: 92%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 30px 22px;
   text-align: center;
   border: 1px solid #ff45b8;
   border-radius: 25px;
-  background: rgba(20, 0, 15, 0.90);
+  background: rgba(20,0,15,.93);
   box-shadow: 0 0 20px #ff00aa,
-              0 0 55px rgba(255, 0, 170, 0.3);
+              0 0 55px rgba(255,0,170,.25);
 }
 
 h1 {
   color: #ff8bd5;
   font-size: 29px;
   text-shadow: 0 0 15px #ff00aa;
-  margin-bottom: 20px;
 }
 
 .hint {
   color: #ffd5ee;
-  line-height: 1.6;
-  margin-bottom: 25px;
+  line-height: 1.7;
+  margin: 20px 0;
 }
 
 input {
@@ -82,7 +81,6 @@ input {
   color: white;
   text-align: center;
   font-size: 16px;
-  box-shadow: 0 0 12px rgba(255, 0, 170, 0.25);
 }
 
 input::placeholder {
@@ -90,6 +88,11 @@ input::placeholder {
 }
 
 button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.main-button {
   width: 100%;
   margin-top: 18px;
   padding: 15px;
@@ -98,19 +101,17 @@ button {
   color: white;
   font-size: 17px;
   font-weight: bold;
-  background: linear-gradient(90deg, #ff1493, #c000ff);
+  background: linear-gradient(90deg,#ff1493,#c000ff);
   box-shadow: 0 0 20px #ff00aa;
-  cursor: pointer;
 }
 
-button:active {
-  transform: scale(0.97);
+.main-button:active {
+  transform: scale(.97);
 }
 
 .message {
   color: #ff9bd8;
   margin-top: 18px;
-  min-height: 20px;
 }
 
 #letter {
@@ -123,15 +124,107 @@ button:active {
   animation: appear 1s ease;
 }
 
-#letter h2 {
+#letter h2,
+#reasons h2 {
   color: #ff8bd5;
   text-shadow: 0 0 12px #ff00aa;
-  margin-bottom: 22px;
 }
 
 #letter p {
   margin-bottom: 20px;
   font-size: 16px;
+}
+
+#reasons {
+  display: none;
+  margin-top: 35px;
+  animation: appear 1s ease;
+}
+
+.section-description {
+  color: #ffd5ee;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.progress {
+  color: #ffb3df;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.reason-card {
+  min-height: 76px;
+  padding: 10px 5px;
+  border: 1px solid #ff45b8;
+  border-radius: 13px;
+  background: rgba(35,0,27,.92);
+  color: #ff9bd8;
+  box-shadow: 0 0 10px rgba(255,0,170,.25);
+  transition: .25s ease;
+}
+
+.reason-card:active {
+  transform: scale(.95);
+}
+
+.reason-card.opened {
+  background: linear-gradient(145deg,#8d075c,#430052);
+  box-shadow: 0 0 17px #ff00aa;
+  color: white;
+}
+
+.reason-number {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.reason-heart {
+  display: block;
+  margin-top: 5px;
+  font-size: 17px;
+}
+
+#reasonDisplay {
+  display: none;
+  margin-top: 22px;
+  padding: 25px 20px;
+  border: 1px solid #ff45b8;
+  border-radius: 18px;
+  background: rgba(45,0,34,.95);
+  box-shadow: 0 0 22px rgba(255,0,170,.4);
+  text-align: center;
+  animation: appear .35s ease;
+}
+
+#reasonDisplay h3 {
+  color: #ff8bd5;
+  margin-top: 0;
+}
+
+#reasonText {
+  color: #ffe0f3;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.close-button {
+  margin-top: 15px;
+  padding: 11px 25px;
+  border: 1px solid #ff45b8;
+  border-radius: 12px;
+  background: transparent;
+  color: white;
+  font-size: 15px;
 }
 
 @keyframes appear {
@@ -144,76 +237,119 @@ button:active {
     transform: translateY(0);
   }
 }
+
+@media (max-width: 420px) {
+  .reasons-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .reason-card {
+    min-height: 70px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <div class="hearts">
-  <span class="heart" style="left:5%;top:10%;font-size:25px;">♥</span>
-  <span class="heart" style="left:18%;top:75%;font-size:35px;">♥</span>
-  <span class="heart" style="left:30%;top:20%;font-size:20px;">♥</span>
-  <span class="heart" style="left:45%;top:85%;font-size:30px;">♥</span>
-  <span class="heart" style="left:60%;top:12%;font-size:28px;">♥</span>
-  <span class="heart" style="left:75%;top:70%;font-size:24px;">♥</span>
-  <span class="heart" style="left:90%;top:25%;font-size:35px;">♥</span>
-  <span class="heart" style="left:12%;top:45%;font-size:18px;">♥</span>
-  <span class="heart" style="left:85%;top:88%;font-size:20px;">♥</span>
-  <span class="heart" style="left:50%;top:5%;font-size:18px;">♥</span>
+  <span class="heart-bg" style="left:5%;top:10%;font-size:25px;">♥</span>
+  <span class="heart-bg" style="left:18%;top:75%;font-size:35px;">♥</span>
+  <span class="heart-bg" style="left:30%;top:20%;font-size:20px;">♥</span>
+  <span class="heart-bg" style="left:45%;top:85%;font-size:30px;">♥</span>
+  <span class="heart-bg" style="left:60%;top:12%;font-size:28px;">♥</span>
+  <span class="heart-bg" style="left:75%;top:70%;font-size:24px;">♥</span>
+  <span class="heart-bg" style="left:90%;top:25%;font-size:35px;">♥</span>
+  <span class="heart-bg" style="left:12%;top:45%;font-size:18px;">♥</span>
+  <span class="heart-bg" style="left:85%;top:88%;font-size:20px;">♥</span>
+  <span class="heart-bg" style="left:50%;top:5%;font-size:18px;">♥</span>
 </div>
 
-<main class="card">
+<main class="container">
 
-  <h1>Для тебе, моя Киця ❤️</h1>
+  <section class="card">
 
-  <p class="hint">
-    Тут на тебе чекає маленький лист.<br>
-    Введи пароль, щоб відкрити його ✨
-  </p>
+    <h1>Для тебе, моя Киця ❤️</h1>
 
-  <form id="passwordForm">
-    <input
-      id="password"
-      type="password"
-      placeholder="Як ти мене ніжно називаєш?"
-      autocomplete="off"
-      required
-    >
-
-    <button type="submit">Відкрити лист ❤️</button>
-  </form>
-
-  <div class="message" id="message"></div>
-
-  <section id="letter">
-    <h2>Сонце❤️, це для тебе ❤️</h2>
-
-    <p>
-      Я хочу, щоб ти знала дещо дуже важливе...
+    <p class="hint">
+      Тут на тебе чекає маленький лист.<br>
+      Введи пароль, щоб відкрити його ✨
     </p>
 
-    <p>
-      Я неймовірно щасливий, що ти є в моєму житті.
-      Твоя усмішка, твій сміх і твій голос — це те,
-      що здатне зробити мій день особливим.
+    <form id="passwordForm">
+      <input
+        id="password"
+        type="password"
+        placeholder="Як ти мене ніжно називаєш?"
+        autocomplete="off"
+        required
+      >
+      <button class="main-button" type="submit">
+        Відкрити лист ❤️
+      </button>
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <section id="letter">
+      <h2>Лізо, це для тебе ❤️</h2>
+
+      <p>Я хочу, щоб ти знала дещо дуже важливе...</p>
+
+      <p>
+        Я неймовірно щасливий, що ти є в моєму житті.
+        Твоя усмішка, твій сміх і твій голос — це те,
+        що здатне зробити мій день особливим.
+      </p>
+
+      <p>
+        Дякую тобі за твою ніжність, тепло, підтримку
+        і за всі наші моменти разом.
+        Я хочу ставати кращим, чути тебе, розуміти
+        і робити все, щоб ти почувалася щасливою.
+      </p>
+
+      <p>
+        Навіть якщо іноді ми сперечаємося,
+        ти залишаєшся для мене дуже дорогою людиною.
+        Я не хочу втрачати те прекрасне, що є між нами.
+      </p>
+
+      <p>
+        Я дуже сильно тебе люблю, моя Киця ❤️
+      </p>
+    </section>
+
+  </section>
+
+  <section id="reasons" class="card">
+
+    <h2>100 причин, чому я тебе люблю ❤️</h2>
+
+    <p class="section-description">
+      Кожне сердечко приховує одну причину.<br>
+      Натискай і відкривай їх по черзі, моя Киця ❤️
     </p>
 
-    <p>
-      Дякую тобі за твою ніжність, тепло, підтримку
-      і за всі наші моменти разом.
-      Я хочу ставати кращим, чути тебе, розуміти
-      і робити все, щоб ти почувалася щасливою.
-    </p>
+    <div class="progress" id="progress">
+      Відкрито: 0 із 100 ❤️
+    </div>
 
-    <p>
-      Навіть якщо іноді ми сперечаємося,
-      ти залишаєшся для мене дуже дорогою людиною.
-      Я не хочу втрачати те прекрасне, що є між нами.
-    </p>
+    <div class="reasons-grid" id="reasonsGrid"></div>
 
-    <p>
-      Я дуже сильно тебе люблю, моя Киця ❤️
-    </p>
+    <div id="reasonDisplay">
+      <h3 id="reasonTitle"></h3>
+      <p id="reasonText"></p>
+      <button class="close-button" id="closeReason">
+        Закрити ❤️
+      </button>
+    </div>
+
   </section>
 
 </main>
@@ -223,6 +359,7 @@ const form = document.getElementById("passwordForm");
 const passwordInput = document.getElementById("password");
 const message = document.getElementById("message");
 const letter = document.getElementById("letter");
+const reasonsSection = document.getElementById("reasons");
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -231,11 +368,159 @@ form.addEventListener("submit", function(event) {
 
   if (password === "котік" || password === "коть") {
     message.textContent = "Правильно, моя Киця ❤️";
-    letter.style.display = "block";
     form.style.display = "none";
+    letter.style.display = "block";
+    reasonsSection.style.display = "block";
   } else {
     message.textContent = "Спробуй ще раз, моя Киця ❤️";
   }
+});
+
+const reasons = [
+"Тому що поруч із тобою я знову відчуваю, що живу.",
+"Ти запалила в мені іскру, яка згасла дуже давно.",
+"Ти повернула мені бажання радіти навіть дрібницям.",
+"З тобою я знову вірю в щось прекрасне.",
+"Заради тебе я навчився змінюватися. Не тому, що ти вимагала цього, а тому, що сам захотів стати кращим.",
+"Ти показала мені, що змінюватися — не означає втрачати себе.",
+"Твоя усмішка здатна змінити мій настрій.",
+"Мені подобається твій голос, навіть коли ти говориш про звичайні речі.",
+"Твій сміх — один із найприємніших звуків для мене.",
+"Ти особлива для мене не через якісь ідеали, а просто тому, що ти — це ти.",
+"Я обрав тебе не випадково, моє серце відчуло щось особливе.",
+"Ти зробила звичайні дні особливими.",
+"Мені дорогі навіть наші найменші спогади.",
+"Я хочу створювати з тобою ще тисячі нових моментів.",
+"Твоє щастя стало для мене по-справжньому важливим.",
+"Тому що ти можеш підняти мені настрій своєю усмішкою навіть тоді, коли в мене його зовсім немає.",
+"Я люблю твою ніжність.",
+"Мені подобається, коли ти проявляєш турботу без особливого приводу.",
+"Ти вмієш зробити мій день кращим одним повідомленням.",
+"Я люблю наші розмови, навіть якщо вони тривають годинами.",
+"Мені подобається чекати на твої повідомлення.",
+"Я обожнюю, коли ти називаєш мене тим самим ніжним словом, яке є тільки між нами.",
+"Мені подобається, коли ти говориш зі мною по-своєму.",
+"Я люблю твою щирість.",
+"Мені подобається твоя увага до дрібниць.",
+"Ти можеш бути смішною, серйозною, ніжною — і в кожному настрої ти мені дорога.",
+"Мені подобається, що з тобою не потрібно вигадувати теми для розмов.",
+"Я люблю твої маленькі звички.",
+"Мені подобається, як від тебе звучить будь-яке ніжне звертання до мене ❤️",
+"Ти стала людиною, про яку я згадую протягом дня.",
+"Ти даєш мені відчуття, що я комусь справді потрібен.",
+"Я можу бути з тобою справжнім.",
+"Мені хочеться ділитися з тобою всім, що відбувається.",
+"Ти навчила мене цінувати присутність іншої людини.",
+"Я хочу чути не тільки твої радісні історії, а й те, що тебе турбує.",
+"Мені важливо розуміти тебе, а не просто чути.",
+"Я хочу бути людиною, якій ти можеш довіряти.",
+"Ти надихаєш мене не зупинятися.",
+"Мені подобається думати про наше майбутнє.",
+"Я хочу, щоб у нашого «ми» було продовження.",
+"Ти стала частиною моїх найтепліших думок.",
+"Мені хочеться робити для тебе приємні несподіванки.",
+"Я люблю бачити, коли ти щаслива.",
+"Мені хочеться пишатися тобою і твоїми успіхами.",
+"Твої переживання для мене не дрібниці.",
+"Я хочу вчитися краще розуміти твої почуття.",
+"Мені важливо, щоб ти знала, наскільки ти цінна.",
+"Ти зробила слово «кохання» для мене особливим.",
+"Я не хочу сприймати тебе як щось належне.",
+"Я хочу щодня показувати, що ти мені дорога.",
+"Твоя усмішка залишає слід у моїх думках.",
+"Мені подобається твоя манера спілкування.",
+"Я люблю твої несподівані жарти.",
+"Мені подобається, коли ти ділишся зі мною своїми думками.",
+"Ти вмієш дивувати мене.",
+"Мені цікаво дізнаватися про тебе щось нове.",
+"Я люблю твою неповторність.",
+"Мені подобається, коли ми можемо просто побути разом.",
+"Ти робиш відстань менш відчутною своїми повідомленнями.",
+"Я люблю наші спільні жарти, які зрозумілі тільки нам.",
+"Мені подобається згадувати наші перші розмови.",
+"Ти подарувала мені спогади, до яких хочеться повертатися.",
+"Я люблю, коли ти розповідаєш мені про свій день.",
+"Мені подобається, що навіть мовчання з тобою не здається незручним.",
+"Ти надихаєш мене чекати на наші зустрічі, адже кожна з них для мене особлива. ❤️",
+"Я хочу бачити твої щасливі очі.",
+"Мені подобається, коли ти довіряєш мені свої секрети.",
+"Ти показала мені, наскільки важливою може бути одна людина.",
+"Я люблю те відчуття, яке з'являється, коли бачу твоє ім'я на екрані.",
+"Ти стала моєю особливою людиною.",
+"Я хочу зустрічати з тобою нові світанки.",
+"Хочу разом із тобою створювати історії, які ми згадуватимемо роками.",
+"Хочу святкувати з тобою маленькі перемоги.",
+"Хочу підтримувати тебе в здійсненні твоїх мрій.",
+"Хочу бачити, як ти досягаєш того, чого прагнеш.",
+"Хочу разом відкривати нові місця.",
+"Хочу мати ще більше наших фотографій і спогадів.",
+"Хочу, щоб у нас були власні маленькі традиції.",
+"Хочу сміятися з тобою навіть через багато років.",
+"Хочу бути поруч не лише в хороші дні.",
+"Хочу разом долати труднощі.",
+"Хочу навчитися ще краще тебе розуміти.",
+"Хочу, щоб у нашому житті було більше приводів для радості.",
+"Хочу бачити, як здійснюються твої бажання.",
+"Хочу, щоб наша історія мала ще багато красивих сторінок.",
+"Тому що іноді від одного твого повідомлення в мене з'являються зовсім не скромні думки про тебе. 😈",
+"Тому що мені хочеться цілувати тебе так довго, щоб ми обоє забули, про що говорили. ❤️",
+"Ти не мусиш бути ідеальною, щоб я тебе любив.",
+"Я ціную тебе навіть у ті моменти, коли ти сама собою незадоволена.",
+"Я хочу приймати тебе справжню.",
+"Мені важливо не перемагати в суперечках, а знаходити з тобою розуміння.",
+"Навіть після непорозумінь я хочу знаходити шлях одне до одного.",
+"Тому що навіть якби мені довелося прожити наше знайомство ще раз, я б знову шукав саме тебе серед мільйонів людей.",
+"Тому що я не просто хочу бути частиною твого сьогодні — я мрію бути поруч у всіх твоїх завтрашніх днях.",
+"Тому що якби ти хоча б на мить побачила себе моїми очима, то зрозуміла б, наскільки неймовірною ти є для мене.",
+"Тому що я хочу бути тим, хто триматиме тебе за руку не лише тоді, коли все добре, а й тоді, коли весь світ здаватиметься непростим.",
+"Тому що серед усіх випадковостей мого життя знайомство з тобою стало тією, за яку я вдячний найбільше.",
+"Тому що я не мрію про ідеальне життя. Я мрію про наше життя — зі сміхом, обіймами, маленькими сварками, примиреннями та тисячами спільних спогадів.",
+"Тому що якби мені дали можливість загадати лише одне бажання, я б не просив нічого для себе. Я б попросив, щоб у тебе завжди були причини посміхатися, щоб твої очі світилися від щастя і щоб ти ніколи не сумнівалася в тому, наскільки сильно ти кохана.",
+"Тому що це ти, Кицю. І я шалено тебе люблю. ❤️"
+];
+
+const grid = document.getElementById("reasonsGrid");
+const progress = document.getElementById("progress");
+const display = document.getElementById("reasonDisplay");
+const reasonTitle = document.getElementById("reasonTitle");
+const reasonText = document.getElementById("reasonText");
+const closeReason = document.getElementById("closeReason");
+
+const opened = new Set();
+
+reasons.forEach((reason, index) => {
+  const number = index + 1;
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "reason-card";
+  button.innerHTML =
+    '<span class="reason-number">' + number +
+    '</span><span class="reason-heart">♡</span>';
+
+  button.addEventListener("click", () => {
+    reasonTitle.textContent = "Причина №" + number + " ❤️";
+    reasonText.textContent = reason;
+    display.style.display = "block";
+
+    opened.add(number);
+    button.classList.add("opened");
+    button.querySelector(".reason-heart").textContent = "♥";
+
+    progress.textContent =
+      "Відкрито: " + opened.size + " із 100 ❤️";
+
+    display.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  });
+
+  grid.appendChild(button);
+});
+
+closeReason.addEventListener("click", () => {
+  display.style.display = "none";
 });
 </script>
 
