@@ -1,96 +1,225 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Для Лізи ❤️</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:radial-gradient(circle at top,#32132e,#090914 70%);
- color:white;font-family:Georgia,serif;text-align:center;
- display:flex;align-items:center;justify-content:center;padding:25px;
- overflow-x:hidden;
-}
-main{max-width:440px;width:100%;padding:25px 15px}
-.heart{font-size:65px;animation:pulse 1.5s infinite}
-h1{color:#ffb5d5;font-size:32px}
-p{font-size:19px;line-height:1.8;color:#f6dce9}
-button{
- border:1px solid #ff9ec9;background:#a52c69;color:white;
- padding:16px 27px;border-radius:40px;font-size:18px;
- margin-top:20px;cursor:pointer;
-}
-.hidden{display:none}
-.card{
- background:#ffffff0c;border:1px solid #ffffff30;
- border-radius:22px;padding:25px;margin-top:20px;
-}
-#final{font-size:24px;color:#ffb5d5}
-.star{position:fixed;color:#ffb5d5;animation:fall 6s linear infinite;pointer-events:none}
-@keyframes pulse{50%{transform:scale(1.15)}}
-@keyframes fall{from{transform:translateY(-30px);opacity:1}to{transform:translateY(100vh);opacity:0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09040b">
+  <title>Для тебе, моя Киця ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      color: #fff5fb;
+      background:
+        radial-gradient(ellipse at 50% 40%, #54123e 0%, transparent 48%),
+        radial-gradient(ellipse at 15% 85%, #29102b 0%, transparent 45%),
+        #09040b;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      padding: 34px 26px;
+      text-align: center;
+      border: 1px solid rgba(255, 98, 200, 0.55);
+      border-radius: 28px;
+      background: rgba(18, 8, 20, 0.88);
+      box-shadow:
+        0 0 20px rgba(255, 65, 190, 0.38),
+        0 0 75px rgba(255, 35, 170, 0.16);
+    }
+
+    .roses {
+      margin-bottom: 8px;
+      font-size: 30px;
+      letter-spacing: 8px;
+      filter: drop-shadow(0 0 9px #ff46aa);
+    }
+
+    .cat {
+      margin: 8px 0;
+      font-size: clamp(76px, 20vw, 112px);
+      line-height: 1.2;
+      filter: drop-shadow(0 0 18px #ff62c8);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 12px 0 10px;
+      color: #ffd0ed;
+      font-size: clamp(27px, 7vw, 39px);
+      text-shadow: 0 0 14px rgba(255, 75, 190, 0.8);
+    }
+
+    .hint {
+      margin: 0 auto 22px;
+      color: #e9c9df;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 145, 215, 0.6);
+      border-radius: 14px;
+      outline: none;
+      color: white;
+      background: rgba(255, 255, 255, 0.06);
+      font: 16px Arial, sans-serif;
+      text-align: center;
+    }
+
+    input::placeholder {
+      color: #c9a8bd;
+    }
+
+    input:focus {
+      border-color: #ff62c8;
+      box-shadow: 0 0 14px rgba(255, 98, 200, 0.4);
+    }
+
+    button {
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      color: #300a28;
+      background: linear-gradient(135deg, #ff9bdd, #ff55bd);
+      box-shadow: 0 0 20px rgba(255, 70, 190, 0.35);
+      cursor: pointer;
+      font: bold 17px Arial, sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(255, 70, 190, 0.6);
+    }
+
+    #message {
+      min-height: 24px;
+      margin: 14px 0 0;
+      color: #ffafd9;
+      font: 14px Arial, sans-serif;
+    }
+
+    .letter {
+      display: none;
+      margin-top: 20px;
+      padding: 22px;
+      border: 1px solid rgba(255, 145, 215, 0.35);
+      border-radius: 18px;
+      color: #fff0f8;
+      background: rgba(255, 98, 200, 0.08);
+      font-size: 17px;
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .letter.visible {
+      display: block;
+      animation: appear 0.5s ease both;
+    }
+
+    .sign {
+      margin: 18px 0 0;
+      color: #ffd0ed;
+      text-align: right;
+      font-style: italic;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<section id="start">
-<div class="heart">💌</div>
-<h1>Лізо, це для тебе ❤️</h1>
-<p>Я хочу тобі дещо сказати...</p>
-<button onclick="openLetter()">Натисни сюди ❤️</button>
-</section>
+  <main class="card">
+    <div class="roses" aria-hidden="true">🌹 🌹 🌹</div>
+    <div class="cat" aria-hidden="true">👑🐱</div>
 
-<section id="letter" class="hidden">
-<div class="card">
-<div class="heart">❤️</div>
-<h1>Моя Лізо...</h1>
-<p>
-Я не знаю, чи існують ідеальні слова, щоб описати,
-наскільки ти для мене важлива.
-</p>
-<p>
-Серед мільйонів людей є одна, яка займає
-особливе місце в моєму серці. І це ти.
-</p>
-<p>
-Твоя усмішка, твій голос, твій сміх і навіть
-маленькі дрібниці, які ти робиш, роблять
-мої дні особливими.
-</p>
-<p>
-Дякую тобі за ніжність, турботу, підтримку
-і тепло, яке ти мені даруєш.
-</p>
-<p>
-Я хочу ставати кращим, робити тебе щасливою
-і берегти те, що між нами є.
-</p>
-<p>
-Я не обіцяю, що все завжди буде ідеально,
-але обіцяю цінувати тебе і працювати над собою.
-</p>
-<p id="final">Я шалено сильно тебе люблю, Лізо! ❤️</p>
-<div class="heart">💗</div>
-<p>Назавжди твій BesS ❤️</p>
-</div>
-</section>
-</main>
+    <h1>Для тебе, моя Киця ❤️</h1>
 
-<script>
-function openLetter(){
- document.getElementById('start').classList.add('hidden');
- document.getElementById('letter').classList.remove('hidden');
- for(let i=0;i<25;i++){
-  let s=document.createElement('div');
-  s.className='star';
-  s.textContent='♥';
-  s.style.left=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*5+'s';
-  s.style.animationDuration=(4+Math.random()*4)+'s';
-  document.body.appendChild(s);
- }
-}
-</script>
+    <p class="hint">
+      Тут на тебе чекає маленький лист.<br>
+      Введи пароль, щоб відкрити його ✨
+    </p>
+
+    <form id="letterForm">
+      <input
+        id="password"
+        type="password"
+        placeholder="Введи пароль"
+        aria-label="Пароль до листа"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Відкрити лист</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section class="letter" id="letter" aria-live="polite">
+      <p>Моя люба Кицю!</p>
+      <p>
+        Просто хочу нагадати, яка ти особлива. Нехай у твоєму житті буде
+        якомога більше ніжності, усмішок і приємних моментів — таких же
+        теплих, як ти сама.
+      </p>
+      <p>Обіймаю міцно й надсилаю тобі ці троянди 🌹</p>
+      <p class="sign">З любов’ю ❤️</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("letterForm");
+    const passwordInput = document.getElementById("password");
+    const message = document.getElementById("message");
+    const letter = document.getElementById("letter");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const password = passwordInput.value.trim().toLocaleLowerCase("uk");
+      const validPasswords = ["котік", "коть"];
+
+      if (validPasswords.includes(password)) {
+        letter.classList.add("visible");
+        message.textContent = "Пароль правильний — лист відкрито 💖";
+        passwordInput.value = "";
+      } else {
+        letter.classList.remove("visible");
+        message.textContent = "Не той пароль. Спробуй ще раз, моя Кицю 💗";
+        passwordInput.focus();
+      }
+    });
+  </script>
 </body>
 </html>
