@@ -74,8 +74,8 @@ button{cursor:pointer;font-family:inherit}
 .surprise-main{background:linear-gradient(90deg,#ff1493,#c000ff);font-weight:bold}
 .surprise-options button:active,.surprise-main:active{transform:scale(.97)}
 
-/* ФІНАЛ */
-#finalStage{display:none;position:fixed;inset:0;z-index:200000;background:#000;align-items:center;justify-content:center;overflow-x:hidden;overflow-y:auto;padding:22px 12px}
+/* ФІНАЛЬНА АНІМАЦІЯ */
+#finalStage{display:none;position:fixed;inset:0;z-index:200000;background:#000;align-items:center;justify-content:center;overflow:hidden;padding:22px 12px}
 #surpriseText{position:absolute;z-index:10;width:90%;max-width:650px;padding:22px;text-align:center;color:#ffe0f3;font-size:22px;line-height:1.6;text-shadow:0 0 15px #ff1493;opacity:0;transform:scale(.9);transition:opacity .6s ease,transform .6s ease}
 #surpriseText.visible{opacity:1;transform:scale(1)}
 #finalNotice{position:absolute;z-index:5;padding:20px 35px;border:1px solid #ff69b4;border-radius:20px;background:#210018;color:#fff;font-size:30px;font-weight:bold;box-shadow:0 0 30px #ff1493;opacity:0;transform:scale(.5);transition:opacity .5s,transform .5s}
@@ -85,7 +85,7 @@ button{cursor:pointer;font-family:inherit}
 @keyframes pubgShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(5px,-4px) rotate(1deg)}50%{transform:translate(-5px,4px) rotate(-1deg)}75%{transform:translate(4px,5px) rotate(1deg)}100%{transform:translate(-4px,-5px) rotate(-1deg)}}
 #cubeLayer{display:none;position:absolute;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(15,1fr);pointer-events:none;overflow:visible}
 .final-cube{min-width:0;min-height:0;background-repeat:no-repeat;opacity:1;transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease}
-#lizaScene{display:none;position:relative;z-index:3;width:100%;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 8px}
+#lizaScene{display:none;position:relative;z-index:3;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 8px;overflow-y:auto}
 #lizaPuzzle{display:grid;overflow:hidden;flex-shrink:0;max-width:92vw;max-height:65vh}
 .liza-piece{min-width:0;min-height:0;background-repeat:no-repeat;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s ease,transform .45s ease}
 .liza-piece.assembled{opacity:1;transform:translateY(0) scale(1)}
@@ -98,6 +98,7 @@ button{cursor:pointer;font-family:inherit}
 #proposalNo{background:linear-gradient(135deg,#4b1648,#26002c)}
 #proposalResult{display:none;color:#ffe0f3;font-size:24px;font-weight:bold;text-align:center;line-height:1.5;text-shadow:0 0 15px #ff00aa;animation:finalAppear .8s ease}
 #finalKiss{display:none;font-size:70px;animation:finalAppear .7s ease}
+#loadingError{display:none;position:absolute;z-index:20;max-width:90%;padding:22px;text-align:center;color:#ffe0f3;font-size:18px;line-height:1.6;background:#210018;border:1px solid #ff69b4;border-radius:18px}
 @keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){
  .reasons-grid{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -157,9 +158,9 @@ button{cursor:pointer;font-family:inherit}
 <h2>Сюрприз для тебе, киць ❤️</h2>
 <button type="button" class="surprise-main" onclick="openSurprise()">Сюрприз для тебе, киць 💗</button>
 <div id="surpriseOptions" class="surprise-options" hidden>
-<button type="button" onclick="showDessert()">Губки 🥵</button>
-<button type="button" onclick="showDessert()">Ротик 💋</button>
-<button type="button" onclick="showDessert()">Попка 😍</button>
+<button type="button" onclick="showDessert()">Обійми 🤗</button>
+<button type="button" onclick="showDessert()">Сюрприз 🎁</button>
+<button type="button" onclick="showDessert()">Теплі слова ❤️</button>
 </div>
 </section>
 </main>
@@ -193,7 +194,7 @@ button{cursor:pointer;font-family:inherit}
 <div id="finalStage">
 <div id="surpriseText">Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘</div>
 <div id="finalNotice">Зажди❤️</div>
-<img id="pubgPhoto" src="IMG_1029.jpeg" alt="Наш спільний момент у PUBG">
+<img id="pubgPhoto" alt="Наш спільний момент у PUBG">
 <div id="cubeLayer"></div>
 
 <div id="lizaScene">
@@ -207,6 +208,7 @@ button{cursor:pointer;font-family:inherit}
 <div id="finalKiss">💋</div>
 <div id="proposalResult">Кохаю тебе маленьке Чудо❤️</div>
 </div>
+<div id="loadingError"></div>
 </div>
 
 <script>
@@ -427,27 +429,7 @@ function openSecretCat(button){
  display.style.display="flex";
 }
 
-function moveNoButton(){
- if(specialAccepted||display.style.display!=="flex")return;
- const area=catActions;
- const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
- const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
- noButton.style.position="absolute";
- noButton.style.left=Math.random()*maxX+"px";
- noButton.style.top=Math.random()*maxY+"px";
-}
-
-noButton.addEventListener("pointerenter",moveNoButton);
-noButton.addEventListener("pointerdown",function(event){
- event.preventDefault();
- moveNoButton();
-});
-noButton.addEventListener("click",function(event){
- event.preventDefault();
- moveNoButton();
-});
-
-yesButton.addEventListener("click",function(){
+function yesCatAnswer(){
  if(specialAccepted)return;
  specialAccepted=true;
  noButton.style.display="none";
@@ -470,6 +452,17 @@ yesButton.addEventListener("click",function(){
   catFinal.style.display="block";
   closeReason.style.display="block";
  },850);
+}
+
+yesButton.addEventListener("click",yesCatAnswer);
+
+noButton.addEventListener("click",function(){
+ specialAccepted=true;
+ noButton.style.display="none";
+ yesButton.style.display="none";
+ catFinal.textContent="Добре, залишимо це секретом ❤️";
+ catFinal.style.display="block";
+ closeReason.style.display="block";
 });
 
 function closeCurrentReason(){
@@ -503,11 +496,20 @@ function openSurprise(){
  document.getElementById("surpriseOptions").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-/* ФІНАЛЬНА АНІМАЦІЯ */
+/* ФІНАЛЬНА АНІМАЦІЯ — ВИПРАВЛЕНЕ ЗАВАНТАЖЕННЯ ФОТО */
 let finalStarted=false;
 let noMoves=0;
 
-function showDessert(){
+function loadPhoto(src){
+ return new Promise((resolve,reject)=>{
+  const photo=new Image();
+  photo.onload=()=>resolve(photo);
+  photo.onerror=()=>reject(new Error("Не вдалося завантажити файл: "+src));
+  photo.src=src;
+ });
+}
+
+async function showDessert(){
  if(finalStarted)return;
  finalStarted=true;
 
@@ -521,9 +523,11 @@ function showDessert(){
  const finalMessage=document.getElementById("finalMessage");
  const question=document.getElementById("proposalQuestion");
  const buttons=document.getElementById("proposalButtons");
+ const loadingError=document.getElementById("loadingError");
 
  document.getElementById("surpriseOptions").hidden=true;
  stage.style.display="flex";
+ loadingError.style.display="none";
  surpriseText.classList.remove("visible");
  notice.classList.remove("show");
  pubg.classList.remove("shaking");
@@ -533,158 +537,167 @@ function showDessert(){
  lizaScene.style.display="none";
  puzzle.innerHTML="";
  finalMessage.classList.remove("visible");
+ finalMessage.style.display="block";
  question.style.display="none";
  buttons.style.display="none";
+ document.getElementById("finalKiss").style.display="none";
+ document.getElementById("proposalResult").style.display="none";
+
+ /* Чекаємо, поки ОБИДВА фото повністю завантажаться */
+ let pubgImage,lizaImage;
+ try{
+  [pubgImage,lizaImage]=await Promise.all([
+   loadPhoto("./IMG_1029.jpeg"),
+   loadPhoto("./IMG_1023.jpeg")
+  ]);
+ }catch(error){
+  loadingError.textContent="Не вдалося завантажити одне з фото. Перевір, чи файли IMG_1029.jpeg та IMG_1023.jpeg лежать поруч із index.html. ❤️";
+  loadingError.style.display="block";
+  finalStarted=false;
+  return;
+ }
+
+ pubg.src=pubgImage.src;
 
  surpriseText.textContent="Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
  requestAnimationFrame(()=>surpriseText.classList.add("visible"));
 
+ /* Через 2 секунди зникає перше повідомлення */
  setTimeout(()=>surpriseText.classList.remove("visible"),2000);
 
+ /* Напис «Зажди❤️» */
  setTimeout(()=>{
   notice.textContent="Зажди❤️";
   notice.classList.add("show");
  },2600);
 
+ /* Показ PUBG-фото */
  setTimeout(()=>{
   notice.classList.remove("show");
-  if(pubg.complete&&pubg.naturalWidth>0){
-   pubg.style.display="block";
-   pubg.classList.add("shaking");
-  }
+  pubg.style.display="block";
+  pubg.classList.add("shaking");
  },3900);
 
- /* PUBG розпадається на 300 кубиків */
+ /* PUBG-фото розпадається на 300 кубиків */
  setTimeout(()=>{
   pubg.classList.remove("shaking");
-  if(pubg.complete&&pubg.naturalWidth>0){
-   const rect=pubg.getBoundingClientRect();
-   const rows=15,cols=20;
-   cubes.innerHTML="";
-   cubes.style.width=rect.width+"px";
-   cubes.style.height=rect.height+"px";
-   cubes.style.left=rect.left+"px";
-   cubes.style.top=rect.top+"px";
-   cubes.style.gridTemplateColumns=`repeat(${cols},1fr)`;
-   cubes.style.gridTemplateRows=`repeat(${rows},1fr)`;
-   cubes.style.display="grid";
 
-   for(let row=0;row<rows;row++){
-    for(let col=0;col<cols;col++){
-     const cube=document.createElement("div");
-     cube.className="final-cube";
-     cube.style.backgroundImage="url('IMG_1029.jpeg')";
-     cube.style.backgroundSize=`${cols*100}% ${rows*100}%`;
-     cube.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
-     cubes.appendChild(cube);
-    }
+  const rect=pubg.getBoundingClientRect();
+  const rows=15,cols=20;
+
+  cubes.innerHTML="";
+  cubes.style.width=rect.width+"px";
+  cubes.style.height=rect.height+"px";
+  cubes.style.left=rect.left+"px";
+  cubes.style.top=rect.top+"px";
+  cubes.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  cubes.style.gridTemplateRows=`repeat(${rows},1fr)`;
+  cubes.style.display="grid";
+
+  for(let row=0;row<rows;row++){
+   for(let col=0;col<cols;col++){
+    const cube=document.createElement("div");
+    cube.className="final-cube";
+    cube.style.backgroundImage=`url("${pubgImage.src}")`;
+    cube.style.backgroundSize=`${cols*100}% ${rows*100}%`;
+    cube.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
+    cubes.appendChild(cube);
    }
-   pubg.style.display="none";
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    cubes.querySelectorAll(".final-cube").forEach(cube=>{
-     const x=(Math.random()-.5)*window.innerWidth*2;
-     const y=(Math.random()-.5)*window.innerHeight*2;
-     const rotation=Math.random()*1000-500;
-     cube.style.transform=`translate(${x}px,${y}px) rotate(${rotation}deg) scale(.15)`;
-     cube.style.opacity="0";
-    });
-   }));
-  }else{
-   console.warn("PUBG-фото не завантажилося. Перевір IMG_1029.jpeg");
   }
+
+  pubg.style.display="none";
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   cubes.querySelectorAll(".final-cube").forEach(cube=>{
+    const x=(Math.random()-.5)*window.innerWidth*2;
+    const y=(Math.random()-.5)*window.innerHeight*2;
+    const rotation=Math.random()*1000-500;
+    cube.style.transform=`translate(${x}px,${y}px) rotate(${rotation}deg) scale(.15)`;
+    cube.style.opacity="0";
+   });
+  }));
  },5100);
 
- /* Чорний екран */
+ /* Кубики зникають — починається повна темрява */
  setTimeout(()=>{
   cubes.style.display="none";
   cubes.innerHTML="";
   pubg.style.display="none";
  },6800);
 
- /* Рівно дві секунди темряви — потім пазл Лізи */
+ /* 6800–8800 мс: рівно 2 секунди чорного екрана */
  setTimeout(()=>{
   lizaScene.style.display="flex";
-  createLizaPuzzle();
+  createLizaPuzzle(lizaImage);
  },8800);
 
- function createLizaPuzzle(){
-  const photo=new Image();
-  photo.onload=function(){
-   const cols=10,rows=14;
-   const maxWidth=Math.min(window.innerWidth*.88,520);
-   const maxHeight=window.innerHeight*.57;
-   const ratio=photo.naturalWidth/photo.naturalHeight;
-   let width=maxWidth;
-   let height=width/ratio;
-   if(height>maxHeight){
-    height=maxHeight;
-    width=height*ratio;
+ /* Пазл із фото Лізи */
+ function createLizaPuzzle(photo){
+  const cols=10,rows=14;
+  const maxWidth=Math.min(window.innerWidth*.88,520);
+  const maxHeight=window.innerHeight*.57;
+  const ratio=photo.naturalWidth/photo.naturalHeight;
+
+  let width=maxWidth;
+  let height=width/ratio;
+
+  if(height>maxHeight){
+   height=maxHeight;
+   width=height*ratio;
+  }
+
+  puzzle.style.width=width+"px";
+  puzzle.style.height=height+"px";
+  puzzle.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  puzzle.style.gridTemplateRows=`repeat(${rows},1fr)`;
+  puzzle.style.aspectRatio=`${photo.naturalWidth}/${photo.naturalHeight}`;
+  puzzle.innerHTML="";
+
+  const pieces=[];
+
+  for(let row=0;row<rows;row++){
+   for(let col=0;col<cols;col++){
+    const piece=document.createElement("div");
+    piece.className="liza-piece";
+    piece.style.backgroundImage=`url("${photo.src}")`;
+    piece.style.backgroundSize=`${cols*100}% ${rows*100}%`;
+    piece.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
+    puzzle.appendChild(piece);
+    pieces.push({piece,row,col});
    }
+  }
 
-   puzzle.style.width=width+"px";
-   puzzle.style.height=height+"px";
-   puzzle.style.gridTemplateColumns=`repeat(${cols},1fr)`;
-   puzzle.style.gridTemplateRows=`repeat(${rows},1fr)`;
-   puzzle.style.aspectRatio=`${photo.naturalWidth}/${photo.naturalHeight}`;
-   puzzle.innerHTML="";
+  /* Складання знизу догори */
+  pieces.sort((a,b)=>b.row-a.row||a.col-b.col);
 
-   const pieces=[];
-   for(let row=0;row<rows;row++){
-    for(let col=0;col<cols;col++){
-     const piece=document.createElement("div");
-     piece.className="liza-piece";
-     piece.style.backgroundImage="url('IMG_1023.jpeg')";
-     piece.style.backgroundSize=`${cols*100}% ${rows*100}%`;
-     piece.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
-     puzzle.appendChild(piece);
-     pieces.push({piece,row,col});
-    }
-   }
+  pieces.forEach((item,index)=>{
+   setTimeout(()=>item.piece.classList.add("assembled"),index*18);
+  });
 
-   /* Складання знизу догори */
-   pieces.sort((a,b)=>b.row-a.row||a.col-b.col);
-   pieces.forEach((item,index)=>{
-    setTimeout(()=>item.piece.classList.add("assembled"),index*18);
-   });
+  const finishTime=pieces.length*18+600;
 
-   const finishTime=pieces.length*18+600;
-   setTimeout(()=>{
-    finalMessage.classList.add("visible");
-   },finishTime);
+  setTimeout(()=>{
+   finalMessage.classList.add("visible");
+  },finishTime);
 
-   setTimeout(()=>{
-    question.style.display="block";
-    buttons.style.display="flex";
-   },finishTime+1300);
-  };
-  photo.onerror=function(){
-   puzzle.innerHTML='<p style="color:#ffb3df;text-align:center">Не вдалося завантажити фото. Перевір назву IMG_1023.jpeg ❤️</p>';
-  };
-  photo.src="IMG_1023.jpeg";
+  setTimeout(()=>{
+   question.style.display="block";
+   buttons.style.display="flex";
+  },finishTime+1300);
  }
 
  /* Відповідь ТАК */
- document.getElementById("proposalYes").addEventListener("click",function(){
+ document.getElementById("proposalYes").onclick=function(){
   question.style.display="none";
   buttons.style.display="none";
   finalMessage.style.display="none";
   document.getElementById("finalKiss").style.display="block";
   document.getElementById("proposalResult").style.display="block";
   createFinalHearts();
- });
-
- /* Кнопка НІ може трохи пожартувати, але залишається доступною */
- const no=document.getElementById("proposalNo");
- noMoves=0;
- no.onpointerenter=function(){
-  if(noMoves<3){
-   noMoves++;
-   const dx=Math.random()*90-45;
-   const dy=Math.random()*35-17;
-   no.style.transform=`translate(${dx}px,${dy}px)`;
-  }
  };
- no.onclick=function(){
+
+ /* Відповідь НІ — без втечі кнопки */
+ document.getElementById("proposalNo").onclick=function(){
   buttons.style.display="none";
   question.textContent="Я поважаю твою відповідь ❤️";
   question.style.display="block";
@@ -693,6 +706,7 @@ function showDessert(){
 
 function createFinalHearts(){
  const stage=document.getElementById("finalStage");
+
  for(let i=0;i<28;i++){
   const heart=document.createElement("span");
   heart.className="kiss-heart";
