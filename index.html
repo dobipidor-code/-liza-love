@@ -442,7 +442,7 @@ button{cursor:pointer;font-family:inherit}
  <div id="lizaScene">
   <div id="lizaPuzzle"></div>
   <div id="finalMessage">Моє найпрекрасніше диво — це ти. ❤️</div>
-  <div id="proposalQuestion">Согласна бути моєю і тільки моєю? ❤️</div>
+  <div id="proposalQuestion">Чи готова ти бути моєю і тільки моєю?❤️</div>
 
   <div id="proposalButtons">
    <button type="button" class="proposal-button" id="proposalYes">ТАК ❤️</button>
@@ -703,11 +703,6 @@ function placeNoButtonAtStart(){
  noButton.style.pointerEvents="none";
 }
 
-/*
-  КНОПКА ВТІКАЄ ВІД ПАЛЬЦЯ.
-  Події слухає весь контейнер, а не сама кнопка.
-  Тому на iPhone дотик не губиться після переміщення кнопки.
-*/
 let lastEscapeTime=0;
 
 function escapeNoButton(event){
@@ -776,7 +771,6 @@ function escapeNoButton(event){
  noButton.style.transform="none";
 }
 
-/* Перевіряємо, чи палець або курсор наблизився до кнопки */
 function checkNoButtonProximity(event){
  if(specialAccepted || noButton.style.display==="none")return;
 
@@ -790,7 +784,6 @@ function checkNoButtonProximity(event){
  }
 }
 
-/* Дотик на iPhone */
 catActions.addEventListener("touchstart",function(event){
  const touch=event.touches[0];
  if(!touch)return;
@@ -802,7 +795,6 @@ catActions.addEventListener("touchstart",function(event){
  });
 },{passive:false});
 
-/* Рух пальця на iPhone */
 catActions.addEventListener("touchmove",function(event){
  const touch=event.touches[0];
  if(!touch)return;
@@ -814,7 +806,6 @@ catActions.addEventListener("touchmove",function(event){
  });
 },{passive:false});
 
-/* Миша та pointer-події */
 catActions.addEventListener("pointermove",checkNoButtonProximity);
 catActions.addEventListener("pointerdown",checkNoButtonProximity);
 
