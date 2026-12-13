@@ -240,13 +240,12 @@ button{cursor:pointer;font-family:inherit}
 }
 #cubeLayer{
  display:none;position:absolute;
- grid-template-columns:repeat(12,1fr);
- grid-template-rows:repeat(8,1fr);
- pointer-events:none
+ grid-template-columns:repeat(20,1fr);
+ grid-template-rows:repeat(15,1fr);
+ pointer-events:none;overflow:visible
 }
 .final-cube{
  min-width:0;min-height:0;
- background-image:url('pubg-final.jpeg');
  background-repeat:no-repeat;
  opacity:1;
  transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease
@@ -255,7 +254,7 @@ button{cursor:pointer;font-family:inherit}
  position:absolute;max-width:94vw;max-height:92vh;
  width:auto;height:auto;object-fit:contain;
  opacity:0;transition:opacity 4s ease;
- transform:none; /* Фото залишається в оригінальній орієнтації */
+ transform:none
 }
 #lizaPhoto.visible{opacity:1}
 #finalMessage{
@@ -340,9 +339,9 @@ autocomplete="off" required>
 Сюрприз для тебе, киць 💗
 </button>
 <div id="surpriseOptions" class="surprise-options" hidden>
-<button type="button" onclick="showDessert()">Губки 💋</button>
-<button type="button" onclick="showDessert()">Ротик 🥰</button>
-<button type="button" onclick="showDessert()">попка 😍</button>
+<button type="button" onclick="showDessert()">Губки 🥵</button>
+<button type="button" onclick="showDessert()">Ротік 💋</button>
+<button type="button" onclick="showDessert()">Попка 😍</button>
 </div>
 </section>
 </main>
@@ -713,6 +712,7 @@ function showDessert(){
  const finalMessage=document.getElementById("finalMessage");
 
  document.getElementById("surpriseOptions").hidden=true;
+
  stage.style.display="flex";
 
  surpriseText.classList.remove("visible");
@@ -724,47 +724,52 @@ function showDessert(){
  liza.classList.remove("visible");
  finalMessage.classList.remove("visible");
 
- function showPhotoError(){
+ /* 1. ПЕРШЕ ПОВІДОМЛЕННЯ — ВІДРАЗУ */
+ surpriseText.textContent=
+ "Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
+
+ requestAnimationFrame(()=>{
+  surpriseText.classList.add("visible");
+ });
+
+ /* 2. Через 2 секунди прибираємо повідомлення */
+ setTimeout(()=>{
   surpriseText.classList.remove("visible");
-  notice.textContent="Не вдалося завантажити фото PUBG 💗";
+ },2000);
+
+ /* 3. Показуємо «Зажди❤️» */
+ setTimeout(()=>{
+  notice.textContent="Зажди❤️";
   notice.classList.add("show");
- }
+ },2600);
 
- function startAnimation(){
-  /* 1. Спочатку показуємо повідомлення на 2 секунди */
-  requestAnimationFrame(()=>{
-   surpriseText.classList.add("visible");
-  });
+ /* 4. Показуємо PUBG */
+ setTimeout(()=>{
+  notice.classList.remove("show");
 
-  /* 2. Прибираємо повідомлення */
-  setTimeout(()=>{
-   surpriseText.classList.remove("visible");
-  },2000);
-
-  /* 3. Після зникнення повідомлення показуємо «Зажди❤️» */
-  setTimeout(()=>{
-   notice.classList.add("show");
-  },2600);
-
-  /* 4. Прибираємо напис і показуємо PUBG-фото */
-  setTimeout(()=>{
-   notice.classList.remove("show");
+  if(pubg.complete && pubg.naturalWidth>0){
    pubg.style.display="block";
    pubg.classList.add("shaking");
-  },3900);
+  }
+ },3900);
 
-  /* 5. PUBG-фото розпадається на маленькі кубики */
-  setTimeout(()=>{
-   pubg.classList.remove("shaking");
+ /* 5. Розпад PUBG-фото на 300 кубиків */
+ setTimeout(()=>{
+  pubg.classList.remove("shaking");
 
+  if(pubg.complete && pubg.naturalWidth>0){
    const rect=pubg.getBoundingClientRect();
-   const rows=8;
-   const cols=12;
 
+   const rows=15;
+   const cols=20;
+
+   cubes.innerHTML="";
    cubes.style.width=rect.width+"px";
    cubes.style.height=rect.height+"px";
    cubes.style.left=rect.left+"px";
    cubes.style.top=rect.top+"px";
+   cubes.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+   cubes.style.gridTemplateRows=`repeat(${rows},1fr)`;
    cubes.style.display="grid";
 
    for(let row=0;row<rows;row++){
@@ -772,9 +777,10 @@ function showDessert(){
      const cube=document.createElement("div");
      cube.className="final-cube";
 
-     cube.style.backgroundSize=(cols*100)+"% "+(rows*100)+"%";
+     cube.style.backgroundImage="url('pubg-final.jpeg')";
+     cube.style.backgroundSize=`${cols*100}% ${rows*100}%`;
      cube.style.backgroundPosition=
-      (col/(cols-1)*100)+"% "+(row/(rows-1)*100)+"%";
+      `${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
 
      cubes.appendChild(cube);
     }
@@ -790,49 +796,48 @@ function showDessert(){
       const rotation=Math.random()*1000-500;
 
       cube.style.transform=
-       "translate("+x+"px,"+y+"px) rotate("+rotation+"deg) scale(.15)";
+       `translate(${x}px,${y}px) rotate(${rotation}deg) scale(.15)`;
       cube.style.opacity="0";
      });
     });
    });
-  },5100);
+  }else{
+   console.warn("PUBG-фото не завантажилося. Анімація продовжується.");
+  }
+ },5100);
 
-  /* 6. Прибираємо кубики — починається повна темрява */
-  setTimeout(()=>{
-   cubes.style.display="none";
-   cubes.innerHTML="";
-   pubg.style.display="none";
-  },6800);
+ /* 6. Повністю чорний екран */
+ setTimeout(()=>{
+  cubes.style.display="none";
+  cubes.innerHTML="";
+  pubg.style.display="none";
+ },6800);
 
-  /* 7. Через 2 секунди темряви проявляється фото Лізи */
-  setTimeout(()=>{
-   if(!liza.complete||!liza.naturalWidth){
-    liza.onload=()=>liza.classList.add("visible");
-    liza.onerror=()=>{
-     notice.textContent="Фото Лізи не завантажилося ❤️";
-     notice.classList.add("show");
-    };
-   }else{
+ /* 7. Через 2 секунди темряви проявляється фото Лізи */
+ setTimeout(()=>{
+  if(liza.complete){
+   if(liza.naturalWidth>0){
     liza.classList.add("visible");
+   }else{
+    console.error("Не вдалося завантажити liza-final.jpeg");
    }
-  },8800);
+  }else{
+   liza.onload=()=>{
+    liza.onload=null;
+    liza.classList.add("visible");
+   };
 
-  /* 8. Фінальний напис */
-  setTimeout(()=>{
-   finalMessage.classList.add("visible");
-  },11900);
- }
+   liza.onerror=()=>{
+    liza.onerror=null;
+    console.error("Не вдалося завантажити liza-final.jpeg");
+   };
+  }
+ },8800);
 
- /* Чекаємо, поки PUBG-фото буде готове до показу */
- if(pubg.complete&&pubg.naturalWidth){
-  startAnimation();
- }else{
-  pubg.onload=()=>{
-   pubg.onload=null;
-   startAnimation();
-  };
-  pubg.onerror=showPhotoError;
- }
+ /* 8. Фінальний напис після проявлення фото */
+ setTimeout(()=>{
+  finalMessage.classList.add("visible");
+ },13200);
 }
 </script>
 
