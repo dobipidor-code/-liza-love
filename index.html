@@ -4,272 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для тебе, моя Киця ❤️</title>
-
 <style>
 *{box-sizing:border-box}
 html{overflow-anchor:none;scroll-behavior:auto}
 [hidden]{display:none!important}
-
-body{
- margin:0;min-height:100vh;padding:25px 0 50px;
- font-family:Arial,sans-serif;color:white;
- background:radial-gradient(circle at center,#30001e,#10000c 55%,#000);
- overflow-x:hidden;overflow-anchor:none
-}
+body{margin:0;min-height:100vh;padding:25px 0 50px;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle at center,#30001e,#10000c 55%,#000);overflow-x:hidden;overflow-anchor:none}
 .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.heart-bg{
- position:absolute;color:#ff39b8;opacity:.55;
- text-shadow:0 0 10px #ff00aa,0 0 25px #ff00aa;
- animation:float 7s infinite ease-in-out
-}
-@keyframes float{
- 0%,100%{transform:translateY(0) scale(1)}
- 50%{transform:translateY(-35px) scale(1.2)}
-}
+.heart-bg{position:absolute;color:#ff39b8;opacity:.55;text-shadow:0 0 10px #ff00aa,0 0 25px #ff00aa;animation:float 7s infinite ease-in-out}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-35px) scale(1.2)}}
 .container{position:relative;z-index:1;width:92%;max-width:700px;margin:0 auto}
-.card{
- padding:30px 22px;text-align:center;
- border:1px solid #ff45b8;border-radius:25px;
- background:rgba(20,0,15,.93);
- box-shadow:0 0 20px #ff00aa,0 0 55px rgba(255,0,170,.25);
- margin-bottom:25px
-}
+.card{padding:30px 22px;text-align:center;border:1px solid #ff45b8;border-radius:25px;background:rgba(20,0,15,.93);box-shadow:0 0 20px #ff00aa,0 0 55px rgba(255,0,170,.25);margin-bottom:25px}
 h1{color:#ff8bd5;font-size:29px;text-shadow:0 0 15px #ff00aa}
 .hint{color:#ffd5ee;line-height:1.7;margin:20px 0}
-input{
- width:100%;padding:15px;border:1px solid #ff45b8;
- border-radius:12px;outline:none;background:#16000f;
- color:white;text-align:center;font-size:16px
-}
+input{width:100%;padding:15px;border:1px solid #ff45b8;border-radius:12px;outline:none;background:#16000f;color:white;text-align:center;font-size:16px}
 input::placeholder{color:#d99abd}
 button{cursor:pointer;font-family:inherit}
-.main-button{
- width:100%;margin-top:18px;padding:15px;border:none;
- border-radius:12px;color:white;font-size:17px;font-weight:bold;
- background:linear-gradient(90deg,#ff1493,#c000ff);
- box-shadow:0 0 20px #ff00aa
-}
+.main-button{width:100%;margin-top:18px;padding:15px;border:none;border-radius:12px;color:white;font-size:17px;font-weight:bold;background:linear-gradient(90deg,#ff1493,#c000ff);box-shadow:0 0 20px #ff00aa}
 .message{color:#ff9bd8;margin-top:18px}
 #letter,#reasons,#surprise{display:none;overflow-anchor:none}
 #letter.show,#reasons.show,#surprise.show{animation:appear 1s ease}
-#letter{
- margin-top:25px;padding-top:20px;border-top:1px solid #ff45b8;
- color:#ffe0f3;line-height:1.8
-}
+#letter{margin-top:25px;padding-top:20px;border-top:1px solid #ff45b8;color:#ffe0f3;line-height:1.8}
 #letter h2,#reasons h2{color:#ff8bd5;text-shadow:0 0 12px #ff00aa}
 #letter p{margin-bottom:20px;font-size:16px}
 #reasons{margin-top:25px}
 .section-description{color:#ffd5ee;line-height:1.6;text-align:center;margin-bottom:22px}
 .progress{color:#ffb3df;text-align:center;margin-bottom:20px;font-size:14px}
 .reasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.reason-card{
- min-height:76px;padding:10px 5px;border:1px solid #ff45b8;
- border-radius:13px;background:rgba(35,0,27,.92);color:#ff9bd8;
- box-shadow:0 0 10px rgba(255,0,170,.25);transition:.25s ease
-}
+.reason-card{min-height:76px;padding:10px 5px;border:1px solid #ff45b8;border-radius:13px;background:rgba(35,0,27,.92);color:#ff9bd8;box-shadow:0 0 10px rgba(255,0,170,.25);transition:.25s ease}
 .reason-card.opened{background:linear-gradient(145deg,#8d075c,#430052);color:white}
 .reason-number{display:block;font-size:18px;font-weight:bold}
 .reason-heart{display:block;margin-top:5px;font-size:17px}
-.reason-card.secret-envelope{
- background:linear-gradient(145deg,#690044,#31002f);
- border:1px solid #ff9bd8;box-shadow:0 0 15px #ff1493;
- animation:envelopeGlow 2s infinite ease-in-out
-}
+.reason-card.secret-envelope{background:linear-gradient(145deg,#690044,#31002f);border:1px solid #ff9bd8;box-shadow:0 0 15px #ff1493;animation:envelopeGlow 2s infinite ease-in-out}
 .secret-envelope .reason-number{font-size:13px;color:#ffd5ee}
 .secret-envelope .reason-heart{font-size:25px;margin-top:3px}
-@keyframes envelopeGlow{
- 0%,100%{box-shadow:0 0 10px #ff1493}
- 50%{box-shadow:0 0 25px #ff69b4,0 0 35px #ff1493}
-}
-#reasonDisplay{
- display:none;position:fixed;inset:0;z-index:99999;
- width:100%;height:100dvh;margin:0;padding:30px 22px;
- padding-top:max(30px,env(safe-area-inset-top));
- padding-bottom:max(30px,env(safe-area-inset-bottom));
- border:none;border-radius:0;
- background:radial-gradient(circle at center,#45002f,#160010 65%,#000);
- box-shadow:none;text-align:center;flex-direction:column;
- justify-content:center;align-items:center;overflow-y:auto;
- overscroll-behavior:contain
-}
+@keyframes envelopeGlow{0%,100%{box-shadow:0 0 10px #ff1493}50%{box-shadow:0 0 25px #ff69b4,0 0 35px #ff1493}}
+#reasonDisplay{display:none;position:fixed;inset:0;z-index:99999;width:100%;height:100dvh;margin:0;padding:30px 22px;padding-top:max(30px,env(safe-area-inset-top));padding-bottom:max(30px,env(safe-area-inset-bottom));border:none;border-radius:0;background:radial-gradient(circle at center,#45002f,#160010 65%,#000);box-shadow:none;text-align:center;flex-direction:column;justify-content:center;align-items:center;overflow-y:auto;overscroll-behavior:contain}
 #reasonDisplay h3{color:#ff8bd5;font-size:25px;text-shadow:0 0 12px #ff00aa}
 #reasonText{color:#ffe0f3;line-height:1.8;font-size:19px;max-width:600px}
-.close-button{
- width:75px;height:75px;flex-shrink:0;margin-top:35px;
- border:1px solid #ff69b4;border-radius:50%;
- background:linear-gradient(145deg,#ff1493,#a000c8);
- color:white;font-size:30px;box-shadow:0 0 25px #ff00aa;
- transition:.2s ease
-}
+.close-button{width:75px;height:75px;flex-shrink:0;margin-top:35px;border:1px solid #ff69b4;border-radius:50%;background:linear-gradient(145deg,#ff1493,#a000c8);color:white;font-size:30px;box-shadow:0 0 25px #ff00aa;transition:.2s ease}
 .close-button:active{transform:scale(.9)}
-#catGame{
- width:100%;max-width:450px;display:none;
- flex-direction:column;align-items:center;justify-content:center;
- animation:catEntrance .65s cubic-bezier(.2,1.5,.5,1)
-}
-@keyframes catEntrance{
- from{opacity:0;transform:scale(.2) translateY(100px)}
- to{opacity:1;transform:scale(1) translateY(0)}
-}
-.cat-speech{
- position:relative;max-width:340px;padding:17px 20px;margin-bottom:20px;
- border:2px solid #ff8bd5;border-radius:22px;
- background:linear-gradient(145deg,#fff0fa,#ffd5ee);
- color:#79004c;font-size:18px;font-weight:bold;line-height:1.5;
- box-shadow:0 0 25px #ff1493;animation:speechFloat 2s infinite ease-in-out
-}
-.cat-speech:after{
- content:"";position:absolute;bottom:-13px;left:50%;
- width:22px;height:22px;background:#ffd5ee;
- border-right:2px solid #ff8bd5;border-bottom:2px solid #ff8bd5;
- transform:translateX(-50%) rotate(45deg)
-}
-@keyframes speechFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-5px)}
-}
-.cat-character{
- position:relative;width:210px;height:190px;display:flex;
- align-items:center;justify-content:center;
- animation:catBounce 1.8s infinite ease-in-out;
- filter:drop-shadow(0 0 20px #ff1493)
-}
-@keyframes catBounce{
- 0%,100%{transform:translateY(0) rotate(-2deg)}
- 50%{transform:translateY(-12px) rotate(2deg)}
-}
+#catGame{width:100%;max-width:450px;display:none;flex-direction:column;align-items:center;justify-content:center;animation:catEntrance .65s cubic-bezier(.2,1.5,.5,1)}
+@keyframes catEntrance{from{opacity:0;transform:scale(.2) translateY(100px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.cat-speech{position:relative;max-width:340px;padding:17px 20px;margin-bottom:20px;border:2px solid #ff8bd5;border-radius:22px;background:linear-gradient(145deg,#fff0fa,#ffd5ee);color:#79004c;font-size:18px;font-weight:bold;line-height:1.5;box-shadow:0 0 25px #ff1493;animation:speechFloat 2s infinite ease-in-out}
+.cat-speech:after{content:"";position:absolute;bottom:-13px;left:50%;width:22px;height:22px;background:#ffd5ee;border-right:2px solid #ff8bd5;border-bottom:2px solid #ff8bd5;transform:translateX(-50%) rotate(45deg)}
+@keyframes speechFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cat-character{position:relative;width:210px;height:190px;display:flex;align-items:center;justify-content:center;animation:catBounce 1.8s infinite ease-in-out;filter:drop-shadow(0 0 20px #ff1493)}
+@keyframes catBounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
 .cat-face{font-size:125px;line-height:1;position:relative;z-index:1}
 .cat-hat{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-8deg);z-index:2;font-size:55px}
 .cat-toy{position:absolute;right:-3px;top:85px;z-index:3;font-size:43px;transform:rotate(-25deg)}
 .cat-cuffs{position:absolute;left:0;bottom:17px;z-index:3;font-size:38px;transform:rotate(-15deg)}
 .cat-badge{position:absolute;top:83px;left:27px;z-index:3;font-size:25px}
 .cat-caption{margin:8px 0 20px;color:#ffc1e2;font-size:15px}
-.cat-actions{
- position:relative;display:flex;align-items:center;justify-content:center;
- gap:14px;width:100%;min-height:110px;max-width:360px;margin-top:5px
-}
-.cat-choice{
- min-width:135px;padding:15px 18px;border:1px solid #ff8bd5;
- border-radius:16px;color:white;font-size:17px;font-weight:bold;
- box-shadow:0 0 18px #ff1493;transition:transform .15s ease
-}
+.cat-actions{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:110px;max-width:360px;margin-top:5px}
+.cat-choice{min-width:135px;padding:15px 18px;border:1px solid #ff8bd5;border-radius:16px;color:white;font-size:17px;font-weight:bold;box-shadow:0 0 18px #ff1493;transition:transform .15s ease}
 .cat-choice:active{transform:scale(.94)}
 #yesButton{background:linear-gradient(135deg,#ff1493,#c000ff);z-index:2}
 #noButton{background:linear-gradient(135deg,#4b1648,#26002c);z-index:3}
-#catFinal{
- display:none;color:#ffe0f3;font-size:23px;font-weight:bold;
- line-height:1.6;text-shadow:0 0 15px #ff00aa;
- margin:15px 0;animation:finalAppear .7s ease
-}
-@keyframes finalAppear{
- from{opacity:0;transform:scale(.5)}
- to{opacity:1;transform:scale(1)}
-}
-.kiss{
- position:fixed;left:50%;top:50%;z-index:100001;
- pointer-events:none;font-size:100px;opacity:0;
- transform:translate(-50%,-50%) scale(.1) rotate(-25deg)
-}
+#catFinal{display:none;color:#ffe0f3;font-size:23px;font-weight:bold;line-height:1.6;text-shadow:0 0 15px #ff00aa;margin:15px 0;animation:finalAppear .7s ease}
+@keyframes finalAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.kiss{position:fixed;left:50%;top:50%;z-index:100001;pointer-events:none;font-size:100px;opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-25deg)}
 .kiss.fly{animation:kissFly 1.8s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes kissFly{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-25deg)}
- 25%{opacity:1;transform:translate(-50%,-50%) scale(1.5) rotate(15deg)}
- 65%{opacity:1;transform:translate(-50%,-100%) scale(1.2) rotate(-10deg)}
- 100%{opacity:0;transform:translate(-50%,-180%) scale(.6) rotate(20deg)}
-}
-.kiss-heart{
- position:fixed;z-index:100000;pointer-events:none;
- font-size:25px;animation:heartBurst 1.5s ease-out forwards
-}
-@keyframes heartBurst{
- 0%{opacity:1;transform:translate(0,0) scale(.4)}
- 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}
-}
-
-/* СЮРПРИЗ */
+@keyframes kissFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-25deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.5) rotate(15deg)}65%{opacity:1;transform:translate(-50%,-100%) scale(1.2) rotate(-10deg)}100%{opacity:0;transform:translate(-50%,-180%) scale(.6) rotate(20deg)}}
+.kiss-heart{position:fixed;z-index:100000;pointer-events:none;font-size:25px;animation:heartBurst 1.5s ease-out forwards}
+@keyframes heartBurst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
 #surprise{margin-top:25px}
 .surprise-section h2{color:#ff80c8;text-shadow:0 0 12px #ff1493}
-.surprise-main,.surprise-options button{
- display:block;width:100%;max-width:320px;margin:15px auto;
- padding:15px;border:1px solid #ff69b4;border-radius:18px;
- background:#210d20;color:white;font-size:17px;
- box-shadow:0 0 15px #ff1493
-}
-.surprise-main{
- background:linear-gradient(90deg,#ff1493,#c000ff);
- font-weight:bold
-}
+.surprise-main,.surprise-options button{display:block;width:100%;max-width:320px;margin:15px auto;padding:15px;border:1px solid #ff69b4;border-radius:18px;background:#210d20;color:white;font-size:17px;box-shadow:0 0 15px #ff1493}
+.surprise-main{background:linear-gradient(90deg,#ff1493,#c000ff);font-weight:bold}
 .surprise-options button:active,.surprise-main:active{transform:scale(.97)}
 
 /* ФІНАЛ */
-#finalStage{
- display:none;position:fixed;inset:0;z-index:200000;
- background:#000;align-items:center;justify-content:center;
- overflow:hidden
-}
-#surpriseText{
- position:absolute;z-index:10;
- width:90%;max-width:650px;
- padding:22px;text-align:center;
- color:#ffe0f3;font-size:22px;line-height:1.6;
- text-shadow:0 0 15px #ff1493;
- opacity:0;transform:scale(.9);
- transition:opacity .6s ease,transform .6s ease
-}
+#finalStage{display:none;position:fixed;inset:0;z-index:200000;background:#000;align-items:center;justify-content:center;overflow-x:hidden;overflow-y:auto;padding:22px 12px}
+#surpriseText{position:absolute;z-index:10;width:90%;max-width:650px;padding:22px;text-align:center;color:#ffe0f3;font-size:22px;line-height:1.6;text-shadow:0 0 15px #ff1493;opacity:0;transform:scale(.9);transition:opacity .6s ease,transform .6s ease}
 #surpriseText.visible{opacity:1;transform:scale(1)}
-
-#finalNotice{
- position:absolute;z-index:5;padding:20px 35px;
- border:1px solid #ff69b4;border-radius:20px;
- background:#210018;color:#fff;font-size:30px;font-weight:bold;
- box-shadow:0 0 30px #ff1493;opacity:0;transform:scale(.5);
- transition:opacity .5s,transform .5s
-}
+#finalNotice{position:absolute;z-index:5;padding:20px 35px;border:1px solid #ff69b4;border-radius:20px;background:#210018;color:#fff;font-size:30px;font-weight:bold;box-shadow:0 0 30px #ff1493;opacity:0;transform:scale(.5);transition:opacity .5s,transform .5s}
 #finalNotice.show{opacity:1;transform:scale(1)}
-#pubgPhoto{
- display:none;width:88vw;max-width:850px;
- max-height:80vh;object-fit:contain;border-radius:8px
-}
+#pubgPhoto{display:none;width:88vw;max-width:850px;max-height:80vh;object-fit:contain;border-radius:8px}
 #pubgPhoto.shaking{display:block;animation:pubgShake .09s infinite}
-@keyframes pubgShake{
- 0%{transform:translate(0,0) rotate(0)}
- 25%{transform:translate(5px,-4px) rotate(1deg)}
- 50%{transform:translate(-5px,4px) rotate(-1deg)}
- 75%{transform:translate(4px,5px) rotate(1deg)}
- 100%{transform:translate(-4px,-5px) rotate(-1deg)}
-}
-#cubeLayer{
- display:none;position:absolute;
- grid-template-columns:repeat(20,1fr);
- grid-template-rows:repeat(15,1fr);
- pointer-events:none;overflow:visible
-}
-.final-cube{
- min-width:0;min-height:0;
- background-repeat:no-repeat;
- opacity:1;
- transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease
-}
-#lizaPhoto{
- position:absolute;max-width:94vw;max-height:92vh;
- width:auto;height:auto;object-fit:contain;
- opacity:0;transition:opacity 4s ease;
- transform:none
-}
-#lizaPhoto.visible{opacity:1}
-#finalMessage{
- position:absolute;bottom:7%;left:0;width:100%;
- padding:15px;text-align:center;color:#ffb3df;
- font-size:23px;font-weight:bold;
- text-shadow:0 0 15px #ff1493;
- opacity:0;transform:translateY(15px);
- transition:opacity 2s ease,transform 2s ease
-}
+@keyframes pubgShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(5px,-4px) rotate(1deg)}50%{transform:translate(-5px,4px) rotate(-1deg)}75%{transform:translate(4px,5px) rotate(1deg)}100%{transform:translate(-4px,-5px) rotate(-1deg)}}
+#cubeLayer{display:none;position:absolute;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(15,1fr);pointer-events:none;overflow:visible}
+.final-cube{min-width:0;min-height:0;background-repeat:no-repeat;opacity:1;transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease}
+#lizaScene{display:none;position:relative;z-index:3;width:100%;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 8px}
+#lizaPuzzle{display:grid;overflow:hidden;flex-shrink:0;max-width:92vw;max-height:65vh}
+.liza-piece{min-width:0;min-height:0;background-repeat:no-repeat;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s ease,transform .45s ease}
+.liza-piece.assembled{opacity:1;transform:translateY(0) scale(1)}
+#finalMessage{width:100%;padding:10px 5px;text-align:center;color:#ffb3df;font-size:23px;font-weight:bold;text-shadow:0 0 15px #ff1493;opacity:0;transform:translateY(15px);transition:opacity 1.5s ease,transform 1.5s ease}
 #finalMessage.visible{opacity:1;transform:translateY(0)}
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
+#proposalQuestion{display:none;width:100%;text-align:center;color:#ffe0f3;font-size:21px;font-weight:bold;line-height:1.5;text-shadow:0 0 12px #ff1493;animation:finalAppear .8s ease}
+#proposalButtons{display:none;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;padding:8px}
+.proposal-button{min-width:125px;padding:14px 22px;border:1px solid #ff8bd5;border-radius:15px;color:white;font-size:18px;font-weight:bold;box-shadow:0 0 18px #ff1493}
+#proposalYes{background:linear-gradient(135deg,#ff1493,#c000ff)}
+#proposalNo{background:linear-gradient(135deg,#4b1648,#26002c)}
+#proposalResult{display:none;color:#ffe0f3;font-size:24px;font-weight:bold;text-align:center;line-height:1.5;text-shadow:0 0 15px #ff00aa;animation:finalAppear .8s ease}
+#finalKiss{display:none;font-size:70px;animation:finalAppear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){
  .reasons-grid{grid-template-columns:repeat(3,1fr);gap:8px}
  .reason-card{min-height:70px}
@@ -279,10 +108,10 @@ button{cursor:pointer;font-family:inherit}
  #finalNotice{font-size:25px}
  #finalMessage{font-size:20px}
  #surpriseText{font-size:19px;padding:18px}
+ #proposalQuestion{font-size:19px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="hearts">
@@ -299,20 +128,14 @@ button{cursor:pointer;font-family:inherit}
 </div>
 
 <main class="container">
-
 <section class="card">
 <h1>Для тебе, моя Киця ❤️</h1>
 <p class="hint">Тут на тебе чекає маленький лист.<br>Введи пароль, щоб відкрити його ✨</p>
-
 <form id="passwordForm">
-<input id="password" type="password"
-placeholder="Як ти мене ніжно називаєш?"
-autocomplete="off" required>
+<input id="password" type="password" placeholder="Як ти мене ніжно називаєш?" autocomplete="off" required>
 <button class="main-button" type="submit">Відкрити лист ❤️</button>
 </form>
-
 <div class="message" id="message"></div>
-
 <section id="letter">
 <h2>Лізо, це для тебе ❤️</h2>
 <p>Я хочу, щоб ти знала дещо дуже важливе...</p>
@@ -325,22 +148,17 @@ autocomplete="off" required>
 
 <section id="reasons" class="card">
 <h2>100 причин, чому я тебе люблю ❤️</h2>
-<p class="section-description">
-Кожне сердечко приховує одну причину.<br>
-Натискай і відкривай їх по черзі, моя Киця ❤️
-</p>
+<p class="section-description">Кожне сердечко приховує одну причину.<br>Натискай і відкривай їх по черзі, моя Киця ❤️</p>
 <div class="progress" id="progress">Прочитано: 0 із 100 ❤️</div>
 <div class="reasons-grid" id="reasonsGrid"></div>
 </section>
 
 <section id="surprise" class="card surprise-section">
 <h2>Сюрприз для тебе, киць ❤️</h2>
-<button type="button" class="surprise-main" onclick="openSurprise()">
-Сюрприз для тебе, киць 💗
-</button>
+<button type="button" class="surprise-main" onclick="openSurprise()">Сюрприз для тебе, киць 💗</button>
 <div id="surpriseOptions" class="surprise-options" hidden>
 <button type="button" onclick="showDessert()">Губки 🥵</button>
-<button type="button" onclick="showDessert()">Ротік 💋</button>
+<button type="button" onclick="showDessert()">Ротик 💋</button>
 <button type="button" onclick="showDessert()">Попка 😍</button>
 </div>
 </section>
@@ -351,14 +169,13 @@ autocomplete="off" required>
 <h3 id="reasonTitle"></h3>
 <p id="reasonText"></p>
 </div>
-
 <div id="catGame">
 <div class="cat-speech">«Зафіксував прекрасну посмішку і наймиліше личко, Кицюня ❤️»</div>
 <div class="cat-character">
 <div class="cat-hat">👮</div>
 <div class="cat-face">🐱</div>
-<div class="cat-toy">🔫</div>
-<div class="cat-cuffs">⛓️</div>
+<div class="cat-toy">🧸</div>
+<div class="cat-cuffs">✨</div>
 <div class="cat-badge">⭐</div>
 </div>
 <div class="cat-caption">Поліцейський котик проводить перевірку 😼</div>
@@ -373,14 +190,23 @@ autocomplete="off" required>
 
 <div class="kiss" id="kiss">💋</div>
 
-<!-- ФІНАЛЬНИЙ ЕКРАН -->
 <div id="finalStage">
 <div id="surpriseText">Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘</div>
 <div id="finalNotice">Зажди❤️</div>
-<img id="pubgPhoto" src="pubg-final.jpeg" alt="Наш спільний момент у PUBG">
+<img id="pubgPhoto" src="IMG_1029.jpeg" alt="Наш спільний момент у PUBG">
 <div id="cubeLayer"></div>
-<img id="lizaPhoto" src="liza-final.jpeg" alt="Ліза ❤️">
+
+<div id="lizaScene">
+<div id="lizaPuzzle"></div>
 <div id="finalMessage">Моє найпрекрасніше диво — це ти. ❤️</div>
+<div id="proposalQuestion">Чи хочеш ти бути зі мною? ❤️</div>
+<div id="proposalButtons">
+<button type="button" class="proposal-button" id="proposalYes">ТАК ❤️</button>
+<button type="button" class="proposal-button" id="proposalNo">НІ 🙈</button>
+</div>
+<div id="finalKiss">💋</div>
+<div id="proposalResult">Кохаю тебе маленьке Чудо❤️</div>
+</div>
 </div>
 
 <script>
@@ -400,7 +226,6 @@ function returnToTop(){
 form.addEventListener("submit",function(event){
  event.preventDefault();
  const password=passwordInput.value.trim().toLowerCase();
-
  if(password==="котік"||password==="коть"){
   passwordInput.blur();
   message.textContent="Правильно, моя Киця ❤️";
@@ -408,11 +233,9 @@ form.addEventListener("submit",function(event){
   letter.style.display="block";
   reasonsSection.style.display="block";
   surpriseSection.style.display="block";
-
   letter.classList.add("show");
   reasonsSection.classList.add("show");
   surpriseSection.classList.add("show");
-
   requestAnimationFrame(()=>{
    returnToTop();
    requestAnimationFrame(returnToTop);
@@ -526,9 +349,7 @@ const reasons=[
 "Тому що це ти, Кицю. І я шалено тебе люблю. ❤️"
 ];
 
-if(reasons.length!==100){
- console.error("У списку має бути 100 причин. Зараз:",reasons.length);
-}
+if(reasons.length!==100)console.error("У списку має бути 100 причин. Зараз:",reasons.length);
 
 const grid=document.getElementById("reasonsGrid");
 const progress=document.getElementById("progress");
@@ -550,7 +371,6 @@ reasons.forEach((reason,index)=>{
  button.type="button";
  button.className="reason-card";
  button.dataset.number=String(number);
-
  if(number===11){
   button.classList.add("secret-envelope");
   button.innerHTML='<span class="reason-number">11 · Секрет</span><span class="reason-heart">💌</span>';
@@ -558,7 +378,6 @@ reasons.forEach((reason,index)=>{
  }else{
   button.innerHTML='<span class="reason-number">'+number+'</span><span class="reason-heart">♡</span>';
  }
-
  button.addEventListener("click",function(){
   if(number===11)openSecretCat(button);
   else openNormalReason(number,button);
@@ -577,17 +396,14 @@ function prepareReasonWindow(button,number){
  currentNumber=number;
  specialAccepted=false;
  currentScrollPosition=window.scrollY;
-
  document.body.style.position="fixed";
  document.body.style.top="-"+currentScrollPosition+"px";
  document.body.style.width="100%";
-
  normalReason.style.display="none";
  catGame.style.display="none";
  catFinal.style.display="none";
  catActions.style.display="none";
  closeReason.style.display="none";
-
  noButton.style.display="block";
  yesButton.style.display="block";
  noButton.style.position="relative";
@@ -613,7 +429,6 @@ function openSecretCat(button){
 
 function moveNoButton(){
  if(specialAccepted||display.style.display!=="flex")return;
-
  const area=catActions;
  const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
  const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
@@ -624,10 +439,12 @@ function moveNoButton(){
 
 noButton.addEventListener("pointerenter",moveNoButton);
 noButton.addEventListener("pointerdown",function(event){
- event.preventDefault();moveNoButton();
+ event.preventDefault();
+ moveNoButton();
 });
 noButton.addEventListener("click",function(event){
- event.preventDefault();moveNoButton();
+ event.preventDefault();
+ moveNoButton();
 });
 
 yesButton.addEventListener("click",function(){
@@ -635,11 +452,9 @@ yesButton.addEventListener("click",function(){
  specialAccepted=true;
  noButton.style.display="none";
  yesButton.style.display="none";
-
  kiss.classList.remove("fly");
  void kiss.offsetWidth;
  kiss.classList.add("fly");
-
  for(let i=0;i<22;i++){
   const heart=document.createElement("span");
   heart.className="kiss-heart";
@@ -651,7 +466,6 @@ yesButton.addEventListener("click",function(){
   display.appendChild(heart);
   setTimeout(()=>heart.remove(),1600);
  }
-
  setTimeout(()=>{
   catFinal.style.display="block";
   closeReason.style.display="block";
@@ -667,13 +481,11 @@ function closeCurrentReason(){
    progress.textContent="Прочитано: "+opened.size+" із 100 ❤️";
   }
  }
-
  display.style.display="none";
  document.body.style.position="";
  document.body.style.top="";
  document.body.style.width="";
  window.scrollTo(0,currentScrollPosition);
-
  currentCard=null;
  currentNumber=null;
  specialAccepted=false;
@@ -682,22 +494,18 @@ function closeCurrentReason(){
 
 closeReason.addEventListener("click",closeCurrentReason);
 document.addEventListener("keydown",function(event){
- if(event.key==="Escape"&&display.style.display==="flex"){
-  closeCurrentReason();
- }
+ if(event.key==="Escape"&&display.style.display==="flex")closeCurrentReason();
 });
 
-/* ВІДКРИТТЯ ВАРІАНТІВ СЮРПРИЗУ */
 function openSurprise(){
  document.getElementById("surpriseOptions").hidden=false;
  document.querySelector(".surprise-main").hidden=true;
- document.getElementById("surpriseOptions").scrollIntoView({
-  behavior:"smooth",block:"center"
- });
+ document.getElementById("surpriseOptions").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 /* ФІНАЛЬНА АНІМАЦІЯ */
 let finalStarted=false;
+let noMoves=0;
 
 function showDessert(){
  if(finalStarted)return;
@@ -708,61 +516,50 @@ function showDessert(){
  const notice=document.getElementById("finalNotice");
  const pubg=document.getElementById("pubgPhoto");
  const cubes=document.getElementById("cubeLayer");
- const liza=document.getElementById("lizaPhoto");
+ const lizaScene=document.getElementById("lizaScene");
+ const puzzle=document.getElementById("lizaPuzzle");
  const finalMessage=document.getElementById("finalMessage");
+ const question=document.getElementById("proposalQuestion");
+ const buttons=document.getElementById("proposalButtons");
 
  document.getElementById("surpriseOptions").hidden=true;
-
  stage.style.display="flex";
-
  surpriseText.classList.remove("visible");
  notice.classList.remove("show");
  pubg.classList.remove("shaking");
  pubg.style.display="none";
  cubes.style.display="none";
  cubes.innerHTML="";
- liza.classList.remove("visible");
+ lizaScene.style.display="none";
+ puzzle.innerHTML="";
  finalMessage.classList.remove("visible");
+ question.style.display="none";
+ buttons.style.display="none";
 
- /* 1. ПЕРШЕ ПОВІДОМЛЕННЯ — ВІДРАЗУ */
- surpriseText.textContent=
- "Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
+ surpriseText.textContent="Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
+ requestAnimationFrame(()=>surpriseText.classList.add("visible"));
 
- requestAnimationFrame(()=>{
-  surpriseText.classList.add("visible");
- });
+ setTimeout(()=>surpriseText.classList.remove("visible"),2000);
 
- /* 2. Через 2 секунди прибираємо повідомлення */
- setTimeout(()=>{
-  surpriseText.classList.remove("visible");
- },2000);
-
- /* 3. Показуємо «Зажди❤️» */
  setTimeout(()=>{
   notice.textContent="Зажди❤️";
   notice.classList.add("show");
  },2600);
 
- /* 4. Показуємо PUBG */
  setTimeout(()=>{
   notice.classList.remove("show");
-
-  if(pubg.complete && pubg.naturalWidth>0){
+  if(pubg.complete&&pubg.naturalWidth>0){
    pubg.style.display="block";
    pubg.classList.add("shaking");
   }
  },3900);
 
- /* 5. Розпад PUBG-фото на 300 кубиків */
+ /* PUBG розпадається на 300 кубиків */
  setTimeout(()=>{
   pubg.classList.remove("shaking");
-
-  if(pubg.complete && pubg.naturalWidth>0){
+  if(pubg.complete&&pubg.naturalWidth>0){
    const rect=pubg.getBoundingClientRect();
-
-   const rows=15;
-   const cols=20;
-
+   const rows=15,cols=20;
    cubes.innerHTML="";
    cubes.style.width=rect.width+"px";
    cubes.style.height=rect.height+"px";
@@ -776,70 +573,138 @@ function showDessert(){
     for(let col=0;col<cols;col++){
      const cube=document.createElement("div");
      cube.className="final-cube";
-
-     cube.style.backgroundImage="url('pubg-final.jpeg')";
+     cube.style.backgroundImage="url('IMG_1029.jpeg')";
      cube.style.backgroundSize=`${cols*100}% ${rows*100}%`;
-     cube.style.backgroundPosition=
-      `${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
-
+     cube.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
      cubes.appendChild(cube);
     }
    }
-
    pubg.style.display="none";
-
-   requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-     cubes.querySelectorAll(".final-cube").forEach(cube=>{
-      const x=(Math.random()-.5)*window.innerWidth*2;
-      const y=(Math.random()-.5)*window.innerHeight*2;
-      const rotation=Math.random()*1000-500;
-
-      cube.style.transform=
-       `translate(${x}px,${y}px) rotate(${rotation}deg) scale(.15)`;
-      cube.style.opacity="0";
-     });
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    cubes.querySelectorAll(".final-cube").forEach(cube=>{
+     const x=(Math.random()-.5)*window.innerWidth*2;
+     const y=(Math.random()-.5)*window.innerHeight*2;
+     const rotation=Math.random()*1000-500;
+     cube.style.transform=`translate(${x}px,${y}px) rotate(${rotation}deg) scale(.15)`;
+     cube.style.opacity="0";
     });
-   });
+   }));
   }else{
-   console.warn("PUBG-фото не завантажилося. Анімація продовжується.");
+   console.warn("PUBG-фото не завантажилося. Перевір IMG_1029.jpeg");
   }
  },5100);
 
- /* 6. Повністю чорний екран */
+ /* Чорний екран */
  setTimeout(()=>{
   cubes.style.display="none";
   cubes.innerHTML="";
   pubg.style.display="none";
  },6800);
 
- /* 7. Через 2 секунди темряви проявляється фото Лізи */
+ /* Рівно дві секунди темряви — потім пазл Лізи */
  setTimeout(()=>{
-  if(liza.complete){
-   if(liza.naturalWidth>0){
-    liza.classList.add("visible");
-   }else{
-    console.error("Не вдалося завантажити liza-final.jpeg");
-   }
-  }else{
-   liza.onload=()=>{
-    liza.onload=null;
-    liza.classList.add("visible");
-   };
-
-   liza.onerror=()=>{
-    liza.onerror=null;
-    console.error("Не вдалося завантажити liza-final.jpeg");
-   };
-  }
+  lizaScene.style.display="flex";
+  createLizaPuzzle();
  },8800);
 
- /* 8. Фінальний напис після проявлення фото */
- setTimeout(()=>{
-  finalMessage.classList.add("visible");
- },13200);
+ function createLizaPuzzle(){
+  const photo=new Image();
+  photo.onload=function(){
+   const cols=10,rows=14;
+   const maxWidth=Math.min(window.innerWidth*.88,520);
+   const maxHeight=window.innerHeight*.57;
+   const ratio=photo.naturalWidth/photo.naturalHeight;
+   let width=maxWidth;
+   let height=width/ratio;
+   if(height>maxHeight){
+    height=maxHeight;
+    width=height*ratio;
+   }
+
+   puzzle.style.width=width+"px";
+   puzzle.style.height=height+"px";
+   puzzle.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+   puzzle.style.gridTemplateRows=`repeat(${rows},1fr)`;
+   puzzle.style.aspectRatio=`${photo.naturalWidth}/${photo.naturalHeight}`;
+   puzzle.innerHTML="";
+
+   const pieces=[];
+   for(let row=0;row<rows;row++){
+    for(let col=0;col<cols;col++){
+     const piece=document.createElement("div");
+     piece.className="liza-piece";
+     piece.style.backgroundImage="url('IMG_1023.jpeg')";
+     piece.style.backgroundSize=`${cols*100}% ${rows*100}%`;
+     piece.style.backgroundPosition=`${col/(cols-1)*100}% ${row/(rows-1)*100}%`;
+     puzzle.appendChild(piece);
+     pieces.push({piece,row,col});
+    }
+   }
+
+   /* Складання знизу догори */
+   pieces.sort((a,b)=>b.row-a.row||a.col-b.col);
+   pieces.forEach((item,index)=>{
+    setTimeout(()=>item.piece.classList.add("assembled"),index*18);
+   });
+
+   const finishTime=pieces.length*18+600;
+   setTimeout(()=>{
+    finalMessage.classList.add("visible");
+   },finishTime);
+
+   setTimeout(()=>{
+    question.style.display="block";
+    buttons.style.display="flex";
+   },finishTime+1300);
+  };
+  photo.onerror=function(){
+   puzzle.innerHTML='<p style="color:#ffb3df;text-align:center">Не вдалося завантажити фото. Перевір назву IMG_1023.jpeg ❤️</p>';
+  };
+  photo.src="IMG_1023.jpeg";
+ }
+
+ /* Відповідь ТАК */
+ document.getElementById("proposalYes").addEventListener("click",function(){
+  question.style.display="none";
+  buttons.style.display="none";
+  finalMessage.style.display="none";
+  document.getElementById("finalKiss").style.display="block";
+  document.getElementById("proposalResult").style.display="block";
+  createFinalHearts();
+ });
+
+ /* Кнопка НІ може трохи пожартувати, але залишається доступною */
+ const no=document.getElementById("proposalNo");
+ noMoves=0;
+ no.onpointerenter=function(){
+  if(noMoves<3){
+   noMoves++;
+   const dx=Math.random()*90-45;
+   const dy=Math.random()*35-17;
+   no.style.transform=`translate(${dx}px,${dy}px)`;
+  }
+ };
+ no.onclick=function(){
+  buttons.style.display="none";
+  question.textContent="Я поважаю твою відповідь ❤️";
+  question.style.display="block";
+ };
+}
+
+function createFinalHearts(){
+ const stage=document.getElementById("finalStage");
+ for(let i=0;i<28;i++){
+  const heart=document.createElement("span");
+  heart.className="kiss-heart";
+  heart.textContent=["❤️","💕","💗","💖","💘"][i%5];
+  heart.style.left="50%";
+  heart.style.top="50%";
+  heart.style.setProperty("--dx",(Math.random()*window.innerWidth-window.innerWidth/2)+"px");
+  heart.style.setProperty("--dy",(Math.random()*window.innerHeight-window.innerHeight/2)+"px");
+  stage.appendChild(heart);
+  setTimeout(()=>heart.remove(),1700);
+ }
 }
 </script>
-
 </body>
 </html>
