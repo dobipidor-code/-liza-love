@@ -144,11 +144,12 @@ button{cursor:pointer;font-family:inherit}
 .cat-badge{position:absolute;top:83px;left:27px;z-index:3;font-size:25px}
 .cat-caption{margin:8px 0 20px;color:#ffc1e2;font-size:15px}
 
-/* КАРТКА №11 — ВТЕЧА КНОПКИ */
+/* КАРТКА №11 */
 .cat-actions{
  position:relative;display:flex;align-items:center;justify-content:center;
  gap:14px;width:100%;min-height:170px;max-width:360px;margin-top:5px;
- overflow:hidden;isolation:isolate
+ overflow:hidden;isolation:isolate;
+ touch-action:pan-y
 }
 .cat-choice{
  min-width:135px;padding:15px 18px;border:1px solid #ff8bd5;
@@ -173,6 +174,7 @@ button{cursor:pointer;font-family:inherit}
  -webkit-user-select:none;
  -webkit-touch-callout:none;
  -webkit-tap-highlight-color:transparent;
+ pointer-events:none;
  transition:left .12s ease,top .12s ease
 }
 #catFinal{
@@ -665,6 +667,7 @@ function prepareReasonWindow(button,number){
  noButton.style.left="0px";
  noButton.style.top="0px";
  noButton.style.transform="none";
+ noButton.style.pointerEvents="none";
 }
 
 function openNormalReason(number,button){
@@ -682,15 +685,14 @@ function openSecretCat(button){
  catActions.style.display="flex";
  display.style.display="flex";
 
- /* Даємо браузеру розрахувати розміри, потім ставимо кнопку */
  requestAnimationFrame(()=>{
   placeNoButtonAtStart();
  });
 }
 
-/* Початкове положення кнопки «НІ» */
+/* Початкове положення кнопки */
 function placeNoButtonAtStart(){
- if(!noButton.isConnected||catActions.style.display==="none")return;
+ if(!noButton.isConnected || catActions.style.display==="none")return;
 
  const area=catActions.getBoundingClientRect();
  const btnWidth=noButton.offsetWidth;
@@ -698,71 +700,75 @@ function placeNoButtonAtStart(){
 
  noButton.style.left=Math.max(0,area.width-btnWidth-5)+"px";
  noButton.style.top=Math.max(0,(area.height-btnHeight)/2)+"px";
+ noButton.style.pointerEvents="none";
 }
 
 /*
-  ГОЛОВНЕ ВИПРАВЛЕННЯ:
-  Координати рахуються від самого блоку catActions,
-  а не від усього екрана.
+  КНОПКА ВТІКАЄ ВІД ПАЛЬЦЯ.
+  Події слухає весь контейнер, а не сама кнопка.
+  Тому на iPhone дотик не губиться після переміщення кнопки.
 */
-function escapeNoButton(event){
- if(specialAccepted||noButton.style.display==="none")return;
+let lastEscapeTime=0;
 
- if(event){
-  if(event.cancelable)event.preventDefault();
-  event.stopPropagation();
- }
+function escapeNoButton(event){
+ if(specialAccepted || noButton.style.display==="none")return;
+
+ const now=Date.now();
+ if(now-lastEscapeTime<100)return;
+ lastEscapeTime=now;
+
+ if(event && event.cancelable)event.preventDefault();
 
  const area=catActions.getBoundingClientRect();
  const btnWidth=noButton.offsetWidth;
  const btnHeight=noButton.offsetHeight;
  const yesRect=yesButton.getBoundingClientRect();
 
- const padding=5;
- const maxX=Math.max(padding,area.width-btnWidth-padding);
- const maxY=Math.max(padding,area.height-btnHeight-padding);
+ const maxX=Math.max(0,area.width-btnWidth);
+ const maxY=Math.max(0,area.height-btnHeight);
 
- let bestX=padding;
- let bestY=padding;
+ const pointerX=event?.clientX ??
+  (area.left+area.width/2);
+ const pointerY=event?.clientY ??
+  (area.top+area.height/2);
+
+ let bestX=0;
+ let bestY=0;
  let bestDistance=-1;
 
- const pointerX=event?.clientX ?? (area.left+area.width/2);
- const pointerY=event?.clientY ?? (area.top+area.height/2);
+ for(let i=0;i<150;i++){
+  const x=Math.random()*maxX;
+  const y=Math.random()*maxY;
 
- /* Шукаємо вільне місце, подалі від пальця та кнопки «ТАК» */
- for(let i=0;i<100;i++){
-  const x=padding+Math.random()*Math.max(1,maxX-padding);
-  const y=padding+Math.random()*Math.max(1,maxY-padding);
-
-  const candidate={
-   left:area.left+x,
-   right:area.left+x+btnWidth,
-   top:area.top+y,
-   bottom:area.top+y+btnHeight
-  };
+  const left=area.left+x;
+  const right=left+btnWidth;
+  const top=area.top+y;
+  const bottom=top+btnHeight;
 
   const overlapsYes=!(
-   candidate.right<yesRect.left-12 ||
-   candidate.left>yesRect.right+12 ||
-   candidate.bottom<yesRect.top-12 ||
-   candidate.top>yesRect.bottom+12
+   right<yesRect.left-12 ||
+   left>yesRect.right+12 ||
+   bottom<yesRect.top-12 ||
+   top>yesRect.bottom+12
   );
 
-  const centerX=candidate.left+btnWidth/2;
-  const centerY=candidate.top+btnHeight/2;
-  const distance=Math.hypot(centerX-pointerX,centerY-pointerY);
+  if(overlapsYes)continue;
 
-  if(!overlapsYes&&distance>bestDistance){
+  const distance=Math.hypot(
+   left+btnWidth/2-pointerX,
+   top+btnHeight/2-pointerY
+  );
+
+  if(distance>bestDistance){
    bestDistance=distance;
    bestX=x;
    bestY=y;
   }
  }
 
- /* Якщо вільного місця мало — беремо найдальшу доступну точку */
  if(bestDistance<0){
-  bestX=Math.random()*Math.max(1,maxX);
-  bestY=Math.random()*Math.max(1,maxY);
+  bestX=Math.random()*maxX;
+  bestY=Math.random()*maxY;
  }
 
  noButton.style.left=bestX+"px";
@@ -770,24 +776,47 @@ function escapeNoButton(event){
  noButton.style.transform="none";
 }
 
-/* iPhone: справжній сенсорний дотик */
-noButton.addEventListener("touchstart",escapeNoButton,{passive:false});
+/* Перевіряємо, чи палець або курсор наблизився до кнопки */
+function checkNoButtonProximity(event){
+ if(specialAccepted || noButton.style.display==="none")return;
 
-/* Сучасні браузери */
-noButton.addEventListener("pointerdown",escapeNoButton,{passive:false});
+ const rect=noButton.getBoundingClientRect();
+ const x=event.clientX;
+ const y=event.clientY;
 
-/* Миша */
-noButton.addEventListener("mouseenter",function(event){
- escapeNoButton(event);
-});
+ if(x>=rect.left-65 && x<=rect.right+65 &&
+    y>=rect.top-65 && y<=rect.bottom+65){
+  escapeNoButton(event);
+ }
+}
 
-/* Додатковий захист від натискання */
-noButton.addEventListener("click",function(event){
- escapeNoButton(event);
-});
+/* Дотик на iPhone */
+catActions.addEventListener("touchstart",function(event){
+ const touch=event.touches[0];
+ if(!touch)return;
+ checkNoButtonProximity({
+  clientX:touch.clientX,
+  clientY:touch.clientY,
+  cancelable:event.cancelable,
+  preventDefault:()=>event.preventDefault()
+ });
+},{passive:false});
 
-/* Якщо палець торкається кнопки через затримку або прокрутку */
-noButton.addEventListener("touchmove",escapeNoButton,{passive:false});
+/* Рух пальця на iPhone */
+catActions.addEventListener("touchmove",function(event){
+ const touch=event.touches[0];
+ if(!touch)return;
+ checkNoButtonProximity({
+  clientX:touch.clientX,
+  clientY:touch.clientY,
+  cancelable:event.cancelable,
+  preventDefault:()=>event.preventDefault()
+ });
+},{passive:false});
+
+/* Миша та pointer-події */
+catActions.addEventListener("pointermove",checkNoButtonProximity);
+catActions.addEventListener("pointerdown",checkNoButtonProximity);
 
 function yesCatAnswer(){
  if(specialAccepted)return;
@@ -856,7 +885,7 @@ function openSurprise(){
  });
 }
 
-/* ФІНАЛЬЬНА АНІМАЦІЯ */
+/* ФІНАЛЬНА АНІМАЦІЯ */
 let finalStarted=false;
 let noOrbitFrame=null;
 let noOrbitAngle=0;
