@@ -16,7 +16,6 @@ body{
  background:radial-gradient(circle at center,#30001e,#10000c 55%,#000);
  overflow-x:hidden;overflow-anchor:none
 }
-
 .hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .heart-bg{
  position:absolute;color:#ff39b8;opacity:.55;
@@ -27,9 +26,7 @@ body{
  0%,100%{transform:translateY(0) scale(1)}
  50%{transform:translateY(-35px) scale(1.2)}
 }
-
 .container{position:relative;z-index:1;width:92%;max-width:700px;margin:0 auto}
-
 .card{
  padding:30px 22px;text-align:center;
  border:1px solid #ff45b8;border-radius:25px;
@@ -37,10 +34,8 @@ body{
  box-shadow:0 0 20px #ff00aa,0 0 55px rgba(255,0,170,.25);
  margin-bottom:25px
 }
-
 h1{color:#ff8bd5;font-size:29px;text-shadow:0 0 15px #ff00aa}
 .hint{color:#ffd5ee;line-height:1.7;margin:20px 0}
-
 input{
  width:100%;padding:15px;border:1px solid #ff45b8;
  border-radius:12px;outline:none;background:#16000f;
@@ -48,29 +43,24 @@ input{
 }
 input::placeholder{color:#d99abd}
 button{cursor:pointer;font-family:inherit}
-
 .main-button{
  width:100%;margin-top:18px;padding:15px;border:none;
  border-radius:12px;color:white;font-size:17px;font-weight:bold;
  background:linear-gradient(90deg,#ff1493,#c000ff);
  box-shadow:0 0 20px #ff00aa
 }
-
 .message{color:#ff9bd8;margin-top:18px}
 #letter,#reasons,#surprise{display:none;overflow-anchor:none}
 #letter.show,#reasons.show,#surprise.show{animation:appear 1s ease}
-
 #letter{
  margin-top:25px;padding-top:20px;border-top:1px solid #ff45b8;
  color:#ffe0f3;line-height:1.8
 }
 #letter h2,#reasons h2{color:#ff8bd5;text-shadow:0 0 12px #ff00aa}
 #letter p{margin-bottom:20px;font-size:16px}
-
 #reasons{margin-top:25px}
 .section-description{color:#ffd5ee;line-height:1.6;text-align:center;margin-bottom:22px}
 .progress{color:#ffb3df;text-align:center;margin-bottom:20px;font-size:14px}
-
 .reasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .reason-card{
  min-height:76px;padding:10px 5px;border:1px solid #ff45b8;
@@ -80,7 +70,6 @@ button{cursor:pointer;font-family:inherit}
 .reason-card.opened{background:linear-gradient(145deg,#8d075c,#430052);color:white}
 .reason-number{display:block;font-size:18px;font-weight:bold}
 .reason-heart{display:block;margin-top:5px;font-size:17px}
-
 .reason-card.secret-envelope{
  background:linear-gradient(145deg,#690044,#31002f);
  border:1px solid #ff9bd8;box-shadow:0 0 15px #ff1493;
@@ -92,10 +81,9 @@ button{cursor:pointer;font-family:inherit}
  0%,100%{box-shadow:0 0 10px #ff1493}
  50%{box-shadow:0 0 25px #ff69b4,0 0 35px #ff1493}
 }
-
 #reasonDisplay{
  display:none;position:fixed;inset:0;z-index:99999;
- width:100%;height:100%;height:100dvh;margin:0;padding:30px 22px;
+ width:100%;height:100dvh;margin:0;padding:30px 22px;
  padding-top:max(30px,env(safe-area-inset-top));
  padding-bottom:max(30px,env(safe-area-inset-bottom));
  border:none;border-radius:0;
@@ -106,7 +94,6 @@ button{cursor:pointer;font-family:inherit}
 }
 #reasonDisplay h3{color:#ff8bd5;font-size:25px;text-shadow:0 0 12px #ff00aa}
 #reasonText{color:#ffe0f3;line-height:1.8;font-size:19px;max-width:600px}
-
 .close-button{
  width:75px;height:75px;flex-shrink:0;margin-top:35px;
  border:1px solid #ff69b4;border-radius:50%;
@@ -115,7 +102,6 @@ button{cursor:pointer;font-family:inherit}
  transition:.2s ease
 }
 .close-button:active{transform:scale(.9)}
-
 #catGame{
  width:100%;max-width:450px;display:none;
  flex-direction:column;align-items:center;justify-content:center;
@@ -125,7 +111,6 @@ button{cursor:pointer;font-family:inherit}
  from{opacity:0;transform:scale(.2) translateY(100px)}
  to{opacity:1;transform:scale(1) translateY(0)}
 }
-
 .cat-speech{
  position:relative;max-width:340px;padding:17px 20px;margin-bottom:20px;
  border:2px solid #ff8bd5;border-radius:22px;
@@ -143,7 +128,6 @@ button{cursor:pointer;font-family:inherit}
  0%,100%{transform:translateY(0)}
  50%{transform:translateY(-5px)}
 }
-
 .cat-character{
  position:relative;width:210px;height:190px;display:flex;
  align-items:center;justify-content:center;
@@ -160,7 +144,6 @@ button{cursor:pointer;font-family:inherit}
 .cat-cuffs{position:absolute;left:0;bottom:17px;z-index:3;font-size:38px;transform:rotate(-15deg)}
 .cat-badge{position:absolute;top:83px;left:27px;z-index:3;font-size:25px}
 .cat-caption{margin:8px 0 20px;color:#ffc1e2;font-size:15px}
-
 .cat-actions{
  position:relative;display:flex;align-items:center;justify-content:center;
  gap:14px;width:100%;min-height:110px;max-width:360px;margin-top:5px
@@ -173,7 +156,6 @@ button{cursor:pointer;font-family:inherit}
 .cat-choice:active{transform:scale(.94)}
 #yesButton{background:linear-gradient(135deg,#ff1493,#c000ff);z-index:2}
 #noButton{background:linear-gradient(135deg,#4b1648,#26002c);z-index:3}
-
 #catFinal{
  display:none;color:#ffe0f3;font-size:23px;font-weight:bold;
  line-height:1.6;text-shadow:0 0 15px #ff00aa;
@@ -183,7 +165,6 @@ button{cursor:pointer;font-family:inherit}
  from{opacity:0;transform:scale(.5)}
  to{opacity:1;transform:scale(1)}
 }
-
 .kiss{
  position:fixed;left:50%;top:50%;z-index:100001;
  pointer-events:none;font-size:100px;opacity:0;
@@ -220,13 +201,12 @@ button{cursor:pointer;font-family:inherit}
 }
 .surprise-options button:active,.surprise-main:active{transform:scale(.97)}
 
-/* ФІНАЛЬНА АНІМАЦІЯ */
+/* ФІНАЛ */
 #finalStage{
  display:none;position:fixed;inset:0;z-index:200000;
  background:#000;align-items:center;justify-content:center;
  overflow:hidden
 }
-
 #finalNotice{
  position:absolute;z-index:5;padding:20px 35px;
  border:1px solid #ff69b4;border-radius:20px;
@@ -235,14 +215,11 @@ button{cursor:pointer;font-family:inherit}
  transition:opacity .5s,transform .5s
 }
 #finalNotice.show{opacity:1;transform:scale(1)}
-
 #pubgPhoto{
  display:none;width:88vw;max-width:850px;
- max-height:75vh;object-fit:contain;border-radius:8px
+ max-height:80vh;object-fit:contain;border-radius:8px
 }
-#pubgPhoto.shaking{
- display:block;animation:pubgShake .09s infinite
-}
+#pubgPhoto.shaking{display:block;animation:pubgShake .09s infinite}
 @keyframes pubgShake{
  0%{transform:translate(0,0) rotate(0)}
  25%{transform:translate(5px,-4px) rotate(1deg)}
@@ -250,39 +227,46 @@ button{cursor:pointer;font-family:inherit}
  75%{transform:translate(4px,5px) rotate(1deg)}
  100%{transform:translate(-4px,-5px) rotate(-1deg)}
 }
-
 #cubeLayer{
  display:none;position:absolute;
- width:min(88vw,850px);aspect-ratio:901 / 506;
  grid-template-columns:repeat(12,1fr);
  grid-template-rows:repeat(8,1fr);
  pointer-events:none
 }
 .final-cube{
+ min-width:0;min-height:0;
  background-image:url('pubg-final.jpeg');
- background-size:1200% 800%;
+ background-repeat:no-repeat;
  opacity:1;
  transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease
 }
-
 #lizaPhoto{
  position:absolute;max-width:94vw;max-height:92vh;
  width:auto;height:auto;object-fit:contain;
  opacity:0;transition:opacity 4s ease
 }
 #lizaPhoto.visible{opacity:1}
-
+#finalMessage{
+ position:absolute;bottom:7%;left:0;width:100%;
+ padding:15px;text-align:center;color:#ffb3df;
+ font-size:23px;font-weight:bold;
+ text-shadow:0 0 15px #ff1493;
+ opacity:0;transform:translateY(15px);
+ transition:opacity 2s ease,transform 2s ease
+}
+#finalMessage.visible{opacity:1;transform:translateY(0)}
 @keyframes appear{
  from{opacity:0;transform:translateY(20px)}
  to{opacity:1;transform:translateY(0)}
 }
-
 @media(max-width:420px){
  .reasons-grid{grid-template-columns:repeat(3,1fr);gap:8px}
  .reason-card{min-height:70px}
  h1{font-size:25px}
  .cat-choice{min-width:120px;padding:14px 12px}
  .cat-character{transform:scale(.9)}
+ #finalNotice{font-size:25px}
+ #finalMessage{font-size:20px}
 }
 </style>
 </head>
@@ -342,18 +326,15 @@ autocomplete="off" required>
 <button type="button" class="surprise-main" onclick="openSurprise()">
 Сюрприз для тебе, киць 💗
 </button>
-
 <div id="surpriseOptions" class="surprise-options" hidden>
 <button type="button" onclick="showDessert()">Губки 💋</button>
 <button type="button" onclick="showDessert()">Ротик 🥰</button>
 <button type="button" onclick="showDessert()">попка 😍</button>
 </div>
 </section>
-
 </main>
 
 <div id="reasonDisplay">
-
 <div id="normalReason">
 <h3 id="reasonTitle"></h3>
 <p id="reasonText"></p>
@@ -375,7 +356,6 @@ autocomplete="off" required>
 </div>
 <div id="catFinal">Так і знав! Спіймав свою Кицюню ❤️</div>
 </div>
-
 <button class="close-button" id="closeReason">❤️</button>
 </div>
 
@@ -384,16 +364,10 @@ autocomplete="off" required>
 <!-- ФІНАЛЬНИЙ ЕКРАН -->
 <div id="finalStage">
 <div id="finalNotice">Зажди❤️</div>
-
-<img id="pubgPhoto"
-src="pubg-final.jpeg"
-alt="Наш спільний момент у PUBG">
-
+<img id="pubgPhoto" src="pubg-final.jpeg" alt="Наш спільний момент у PUBG">
 <div id="cubeLayer"></div>
-
-<img id="lizaPhoto"
-src="liza-final.jpeg"
-alt="Ліза ❤️">
+<img id="lizaPhoto" src="liza-final.jpeg" alt="Ліза ❤️">
+<div id="finalMessage">Моє найпрекрасніше диво — це ти. ❤️</div>
 </div>
 
 <script>
@@ -430,9 +404,7 @@ form.addEventListener("submit",function(event){
    returnToTop();
    requestAnimationFrame(returnToTop);
   });
-
   [100,300,600,1000,1500].forEach(delay=>setTimeout(returnToTop,delay));
-
  }else{
   message.textContent="Спробуй ще раз, моя Киця ❤️";
  }
@@ -541,6 +513,10 @@ const reasons=[
 "Тому що це ти, Кицю. І я шалено тебе люблю. ❤️"
 ];
 
+if(reasons.length!==100){
+ console.error("У списку має бути 100 причин. Зараз:",reasons.length);
+}
+
 const grid=document.getElementById("reasonsGrid");
 const progress=document.getElementById("progress");
 const display=document.getElementById("reasonDisplay");
@@ -555,14 +531,9 @@ const catFinal=document.getElementById("catFinal");
 const catActions=document.getElementById("catActions");
 const kiss=document.getElementById("kiss");
 
-if(reasons.length!==100){
- console.error("Увага: у списку має бути 100 причин. Зараз:",reasons.length);
-}
-
 reasons.forEach((reason,index)=>{
  const number=index+1;
  const button=document.createElement("button");
-
  button.type="button";
  button.className="reason-card";
  button.dataset.number=String(number);
@@ -576,13 +547,9 @@ reasons.forEach((reason,index)=>{
  }
 
  button.addEventListener("click",function(){
-  if(number===11){
-   openSecretCat(button);
-  }else{
-   openNormalReason(number,button);
-  }
+  if(number===11)openSecretCat(button);
+  else openNormalReason(number,button);
  });
-
  grid.appendChild(button);
 });
 
@@ -617,10 +584,8 @@ function prepareReasonWindow(button,number){
 
 function openNormalReason(number,button){
  prepareReasonWindow(button,number);
-
  reasonTitle.textContent="Причина №"+number+" ❤️";
  reasonText.textContent=reasons[number-1];
-
  normalReason.style.display="block";
  closeReason.style.display="block";
  display.style.display="flex";
@@ -628,11 +593,6 @@ function openNormalReason(number,button){
 
 function openSecretCat(button){
  prepareReasonWindow(button,11);
-
- reasonTitle.textContent="";
- reasonText.textContent="";
-
- normalReason.style.display="none";
  catGame.style.display="flex";
  catActions.style.display="flex";
  display.style.display="flex";
@@ -644,29 +604,22 @@ function moveNoButton(){
  const area=catActions;
  const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
  const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
-
- const x=Math.random()*maxX;
- const y=Math.random()*maxY;
-
  noButton.style.position="absolute";
- noButton.style.left=x+"px";
- noButton.style.top=y+"px";
+ noButton.style.left=Math.random()*maxX+"px";
+ noButton.style.top=Math.random()*maxY+"px";
 }
 
 noButton.addEventListener("pointerenter",moveNoButton);
 noButton.addEventListener("pointerdown",function(event){
- event.preventDefault();
- moveNoButton();
+ event.preventDefault();moveNoButton();
 });
 noButton.addEventListener("click",function(event){
- event.preventDefault();
- moveNoButton();
+ event.preventDefault();moveNoButton();
 });
 
 yesButton.addEventListener("click",function(){
  if(specialAccepted)return;
  specialAccepted=true;
-
  noButton.style.display="none";
  yesButton.style.display="none";
 
@@ -686,7 +639,7 @@ yesButton.addEventListener("click",function(){
   setTimeout(()=>heart.remove(),1600);
  }
 
- setTimeout(function(){
+ setTimeout(()=>{
   catFinal.style.display="block";
   closeReason.style.display="block";
  },850);
@@ -703,22 +656,18 @@ function closeCurrentReason(){
  }
 
  display.style.display="none";
-
  document.body.style.position="";
  document.body.style.top="";
  document.body.style.width="";
-
  window.scrollTo(0,currentScrollPosition);
 
  currentCard=null;
  currentNumber=null;
  specialAccepted=false;
-
  kiss.classList.remove("fly");
 }
 
 closeReason.addEventListener("click",closeCurrentReason);
-
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape"&&display.style.display==="flex"){
   closeCurrentReason();
@@ -739,72 +688,120 @@ let finalStarted=false;
 
 function showDessert(){
  if(finalStarted)return;
- finalStarted=true;
 
- document.getElementById("surpriseOptions").hidden=true;
+ finalStarted=true;
 
  const stage=document.getElementById("finalStage");
  const notice=document.getElementById("finalNotice");
  const pubg=document.getElementById("pubgPhoto");
  const cubes=document.getElementById("cubeLayer");
  const liza=document.getElementById("lizaPhoto");
+ const finalMessage=document.getElementById("finalMessage");
 
+ document.getElementById("surpriseOptions").hidden=true;
  stage.style.display="flex";
 
- // Через 2 секунди — повідомлення
- setTimeout(()=>{
+ notice.classList.remove("show");
+ pubg.classList.remove("shaking");
+ pubg.style.display="none";
+ cubes.style.display="none";
+ cubes.innerHTML="";
+ liza.classList.remove("visible");
+ finalMessage.classList.remove("visible");
+
+ // Перевіряємо, чи завантажилися фотографії
+ if(!pubg.complete||!pubg.naturalWidth){
+  pubg.onload=()=>startAnimation();
+  pubg.onerror=()=>showPhotoError();
+ }else{
+  startAnimation();
+ }
+
+ function showPhotoError(){
+  notice.textContent="Не вдалося завантажити фото PUBG 💗";
   notice.classList.add("show");
- },2000);
+ }
 
- // Показуємо PUBG-фото
- setTimeout(()=>{
-  notice.classList.remove("show");
-  pubg.classList.add("shaking");
- },2800);
+ function startAnimation(){
+  // Через 2 секунди напис «Зажди»
+  setTimeout(()=>{
+   notice.classList.add("show");
+  },2000);
 
- // Фото трясеться, потім розпадається на кубики
- setTimeout(()=>{
-  pubg.classList.remove("shaking");
-  pubg.style.display="none";
+  // Показуємо PUBG-фото
+  setTimeout(()=>{
+   notice.classList.remove("show");
+   pubg.style.display="block";
+   pubg.classList.add("shaking");
+  },3200);
 
-  cubes.style.display="grid";
+  // Створюємо кубики точно за розміром фотографії
+  setTimeout(()=>{
+   pubg.classList.remove("shaking");
 
-  for(let row=0;row<8;row++){
-   for(let col=0;col<12;col++){
-    const cube=document.createElement("div");
-    cube.className="final-cube";
+   const rect=pubg.getBoundingClientRect();
+   const rows=8;
+   const cols=12;
 
-    cube.style.backgroundPosition=
-     `${col*100/11}% ${row*100/7}%`;
+   cubes.style.width=rect.width+"px";
+   cubes.style.height=rect.height+"px";
+   cubes.style.left=rect.left+"px";
+   cubes.style.top=rect.top+"px";
+   cubes.style.display="grid";
 
-    cubes.appendChild(cube);
+   for(let row=0;row<rows;row++){
+    for(let col=0;col<cols;col++){
+     const cube=document.createElement("div");
+     cube.className="final-cube";
+     cube.style.backgroundSize=(cols*100)+"% "+(rows*100)+"%";
+     cube.style.backgroundPosition=
+      (col/(cols-1)*100)+"% "+(row/(rows-1)*100)+"%";
+     cubes.appendChild(cube);
+    }
    }
-  }
 
-  requestAnimationFrame(()=>{
-   document.querySelectorAll(".final-cube").forEach(cube=>{
-    const x=(Math.random()-.5)*window.innerWidth*1.8;
-    const y=(Math.random()-.5)*window.innerHeight*1.8;
-    const rotation=Math.random()*900-450;
+   pubg.style.display="none";
 
-    cube.style.transform=
-     `translate(${x}px,${y}px) rotate(${rotation}deg) scale(.2)`;
-    cube.style.opacity="0";
+   requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+     cubes.querySelectorAll(".final-cube").forEach(cube=>{
+      const x=(Math.random()-.5)*window.innerWidth*2;
+      const y=(Math.random()-.5)*window.innerHeight*2;
+      const rotation=Math.random()*1000-500;
+
+      cube.style.transform=
+       "translate("+x+"px,"+y+"px) rotate("+rotation+"deg) scale(.15)";
+      cube.style.opacity="0";
+     });
+    });
    });
-  });
+  },4400);
 
- },4100);
+  // Повна темрява після розпаду
+  setTimeout(()=>{
+   cubes.style.display="none";
+   cubes.innerHTML="";
+   pubg.style.display="none";
+  },6100);
 
- // Темрява
- setTimeout(()=>{
-  cubes.style.display="none";
-  cubes.innerHTML="";
- },5700);
+  // Рівно 2 секунди темряви — проявляється фото Лізи
+  setTimeout(()=>{
+   if(!liza.complete||!liza.naturalWidth){
+    liza.onload=()=>liza.classList.add("visible");
+    liza.onerror=()=>{
+     notice.textContent="Фото Лізи не завантажилося ❤️";
+     notice.classList.add("show");
+    };
+   }else{
+    liza.classList.add("visible");
+   }
+  },8100);
 
- // Через 2 секунди темряви — проявлення фото Лізи
- setTimeout(()=>{
-  liza.classList.add("visible");
- },7700);
+  // Завершальний напис
+  setTimeout(()=>{
+   finalMessage.classList.add("visible");
+  },11500);
+ }
 }
 </script>
 
