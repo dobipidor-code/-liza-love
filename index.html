@@ -69,7 +69,7 @@ button{cursor:pointer;font-family:inherit}
 .kiss-heart{position:fixed;z-index:100000;pointer-events:none;font-size:25px;animation:heartBurst 1.5s ease-out forwards}
 @keyframes heartBurst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
 
-/* НОВИЙ РОЗДІЛ ЗАБІЖИШ */
+/* РОЗДІЛ ЗАБІЖИШ */
 #playfulSection{margin-top:25px}
 #playfulSection h2{color:#ff8bd5;text-shadow:0 0 12px #ff00aa}
 .playful-question{color:#ffe0f3;font-size:22px;font-weight:bold;line-height:1.5;margin:20px 0}
@@ -77,7 +77,7 @@ button{cursor:pointer;font-family:inherit}
 .playful-button{min-width:125px;padding:14px 18px;border:1px solid #ff8bd5;border-radius:15px;color:white;font-size:18px;font-weight:bold;box-shadow:0 0 18px #ff1493}
 #playfulYes{background:linear-gradient(135deg,#ff1493,#c000ff)}
 #playfulNo{background:linear-gradient(135deg,#4b1648,#26002c);position:absolute;left:calc(50% + 65px);top:50%;transform:translate(-50%,-50%);transition:left .18s ease,top .18s ease}
-#playfulVideoBox,#playfulRomance{margin-top:22px;animation:appear .7s ease}
+#playfulVideoBox{margin-top:22px;animation:appear .7s ease}
 #playfulVideo{display:block;width:100%;max-height:65vh;border:1px solid #ff69b4;border-radius:16px;background:#000;box-shadow:0 0 20px #ff1493}
 #playfulContinue{display:block;width:100%;max-width:320px;margin:20px auto 0;padding:15px;border:1px solid #ff69b4;border-radius:15px;color:white;font-size:17px;font-weight:bold;background:linear-gradient(90deg,#ff1493,#c000ff);box-shadow:0 0 18px #ff1493}
 #playfulMessage{color:#ffd5ee;line-height:1.6;margin:15px 0}
@@ -174,7 +174,7 @@ button{cursor:pointer;font-family:inherit}
   <button type="button" class="main-button" id="playfulStart">Забіжиш? 🤭</button>
 
   <div id="playfulQuestionBox" hidden>
-   <p class="playful-question">Ти в мене хороша дівчинка? 🤭❤️</p>
+   <p class="playful-question">Ти в мене наймиліша? 🤭❤️</p>
    <div class="playful-buttons" id="playfulButtons">
     <button type="button" class="playful-button" id="playfulYes">Да ❤️</button>
     <button type="button" class="playful-button" id="playfulNo">Ні 🙈</button>
@@ -187,12 +187,7 @@ button{cursor:pointer;font-family:inherit}
     <source src="./IMG_1055.mov" type="video/quicktime">
     Твій браузер не підтримує відтворення цього відео.
    </video>
-   <button type="button" id="playfulContinue" hidden>Повернутись до романтики з мокрими трусиками? 🤭❤️</button>
-  </div>
-
-  <div id="playfulRomance" hidden>
-   <p class="playful-question">Повернутись до романтики з мокрими трусиками? 🤭❤️</p>
-   <button type="button" class="main-button" id="playfulBack">Так ❤️</button>
+   <button type="button" id="playfulContinue" hidden>Перейти до сюрпризу ❤️</button>
   </div>
  </section>
 
@@ -200,9 +195,9 @@ button{cursor:pointer;font-family:inherit}
   <h2>Сюрприз для тебе, киць ❤️</h2>
   <button type="button" class="surprise-main" onclick="openSurprise()">Сюрприз для тебе, киць 💗</button>
   <div id="surpriseOptions" class="surprise-options" hidden>
-   <button type="button" onclick="showDessert()">Губки 🥵</button>
-   <button type="button" onclick="showDessert()">Ротик 🤤</button>
-   <button type="button" onclick="showDessert()">Попка 😍</button>
+   <button type="button" onclick="showDessert()">Обійми ❤️</button>
+   <button type="button" onclick="showDessert()">Поцілунок 💋</button>
+   <button type="button" onclick="showDessert()">Ще один сюрприз 💗</button>
   </div>
  </section>
 </main>
@@ -299,8 +294,6 @@ const playfulVideoBox=document.getElementById("playfulVideoBox");
 const playfulVideo=document.getElementById("playfulVideo");
 const playfulContinue=document.getElementById("playfulContinue");
 const playfulMessage=document.getElementById("playfulMessage");
-const playfulRomance=document.getElementById("playfulRomance");
-const playfulBack=document.getElementById("playfulBack");
 
 playfulContinue.hidden=true;
 
@@ -352,16 +345,14 @@ playfulVideo.addEventListener("error",function(){
  playfulMessage.textContent="Не вдалося відкрити відео. Перевір файл IMG_1055.mov у GitHub ❤️";
 });
 
+/* ПІСЛЯ ВІДЕО — ОДРАЗУ ДО СЮРПРИЗУ */
 playfulContinue.addEventListener("click",function(){
  playfulVideo.pause();
  playfulVideoBox.hidden=true;
- playfulRomance.hidden=false;
- playfulRomance.scrollIntoView({behavior:"smooth",block:"center"});
-});
-
-playfulBack.addEventListener("click",function(){
- playfulRomance.hidden=true;
- document.getElementById("surprise").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("surprise").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 });
 
 /* 100 ПРИЧИН */
