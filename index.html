@@ -49,8 +49,8 @@ button{cursor:pointer;font-family:inherit}
  box-shadow:0 0 20px #ff00aa
 }
 .message{color:#ff9bd8;margin-top:18px}
-#letter,#reasons,#surprise{display:none;overflow-anchor:none}
-#letter.show,#reasons.show,#surprise.show{animation:appear 1s ease}
+#letter,#reasons,#playfulSection,#surprise{display:none;overflow-anchor:none}
+#letter.show,#reasons.show,#playfulSection.show,#surprise.show{animation:appear 1s ease}
 #letter{
  margin-top:25px;padding-top:20px;border-top:1px solid #ff45b8;
  color:#ffe0f3;line-height:1.8
@@ -143,13 +143,10 @@ button{cursor:pointer;font-family:inherit}
 .cat-cuffs{position:absolute;left:0;bottom:17px;z-index:3;font-size:38px;transform:rotate(-15deg)}
 .cat-badge{position:absolute;top:83px;left:27px;z-index:3;font-size:25px}
 .cat-caption{margin:8px 0 20px;color:#ffc1e2;font-size:15px}
-
-/* КАРТКА №11 */
 .cat-actions{
  position:relative;display:flex;align-items:center;justify-content:center;
  gap:14px;width:100%;min-height:170px;max-width:360px;margin-top:5px;
- overflow:hidden;isolation:isolate;
- touch-action:pan-y
+ overflow:hidden;isolation:isolate;touch-action:pan-y
 }
 .cat-choice{
  min-width:135px;padding:15px 18px;border:1px solid #ff8bd5;
@@ -158,24 +155,13 @@ button{cursor:pointer;font-family:inherit}
  -webkit-tap-highlight-color:transparent
 }
 .cat-choice:active{transform:scale(.94)}
-#yesButton{
- position:relative;
- background:linear-gradient(135deg,#ff1493,#c000ff);
- z-index:2
-}
+#yesButton{position:relative;background:linear-gradient(135deg,#ff1493,#c000ff);z-index:2}
 #noButton{
- position:absolute;
- left:0;top:0;
- transform:none;
+ position:absolute;left:0;top:0;transform:none;
  background:linear-gradient(135deg,#4b1648,#26002c);
- z-index:5;
- touch-action:none;
- user-select:none;
- -webkit-user-select:none;
- -webkit-touch-callout:none;
- -webkit-tap-highlight-color:transparent;
- pointer-events:none;
- transition:left .12s ease,top .12s ease
+ z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+ pointer-events:none;transition:left .12s ease,top .12s ease
 }
 #catFinal{
  display:none;color:#ffe0f3;font-size:23px;font-weight:bold;
@@ -206,6 +192,45 @@ button{cursor:pointer;font-family:inherit}
  0%{opacity:1;transform:translate(0,0) scale(.4)}
  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}
 }
+
+/* НОВИЙ БЛОК */
+#playfulSection{margin-top:25px}
+#playfulSection h2{color:#ff8bd5;text-shadow:0 0 12px #ff00aa}
+.playful-question{
+ color:#ffe0f3;font-size:22px;font-weight:bold;
+ line-height:1.5;margin:20px 0
+}
+.playful-buttons{
+ position:relative;display:flex;justify-content:center;
+ align-items:center;gap:15px;min-height:100px;
+ max-width:360px;margin:0 auto;overflow:hidden
+}
+.playful-button{
+ min-width:125px;padding:14px 18px;border:1px solid #ff8bd5;
+ border-radius:15px;color:white;font-size:18px;font-weight:bold;
+ box-shadow:0 0 18px #ff1493
+}
+#playfulYes{background:linear-gradient(135deg,#ff1493,#c000ff)}
+#playfulNo{
+ background:linear-gradient(135deg,#4b1648,#26002c);
+ position:absolute;left:calc(50% + 65px);top:50%;
+ transform:translate(-50%,-50%);
+ transition:left .18s ease,top .18s ease
+}
+#playfulVideoBox{margin-top:22px;animation:appear .7s ease}
+#playfulVideo{
+ display:block;width:100%;max-height:65vh;
+ border:1px solid #ff69b4;border-radius:16px;
+ background:#000;box-shadow:0 0 20px #ff1493
+}
+#playfulContinue{
+ display:block;width:100%;max-width:320px;margin:20px auto 0;
+ padding:15px;border:1px solid #ff69b4;border-radius:15px;
+ color:white;font-size:17px;font-weight:bold;
+ background:linear-gradient(90deg,#ff1493,#c000ff);
+ box-shadow:0 0 18px #ff1493
+}
+#playfulMessage{color:#ffd5ee;line-height:1.6;margin:15px 0}
 #surprise{margin-top:25px}
 .surprise-section h2{color:#ff80c8;text-shadow:0 0 12px #ff1493}
 .surprise-main,.surprise-options button{
@@ -214,10 +239,7 @@ button{cursor:pointer;font-family:inherit}
  background:#210d20;color:white;font-size:17px;
  box-shadow:0 0 15px #ff1493
 }
-.surprise-main{
- background:linear-gradient(90deg,#ff1493,#c000ff);
- font-weight:bold
-}
+.surprise-main{background:linear-gradient(90deg,#ff1493,#c000ff);font-weight:bold}
 .surprise-options button:active,.surprise-main:active{transform:scale(.97)}
 
 /* ФІНАЛЬНА АНІМАЦІЯ */
@@ -255,10 +277,8 @@ button{cursor:pointer;font-family:inherit}
  100%{transform:translate(-4px,-5px) rotate(-1deg)}
 }
 #cubeLayer{
- display:none;position:absolute;
- grid-template-columns:repeat(20,1fr);
- grid-template-rows:repeat(15,1fr);
- pointer-events:none;overflow:visible
+ display:none;position:absolute;grid-template-columns:repeat(20,1fr);
+ grid-template-rows:repeat(15,1fr);pointer-events:none;overflow:visible
 }
 .final-cube{
  min-width:0;min-height:0;background-repeat:no-repeat;opacity:1;
@@ -283,8 +303,7 @@ button{cursor:pointer;font-family:inherit}
  width:100%;padding:10px 5px;text-align:center;
  color:#ffb3df;font-size:23px;font-weight:bold;
  text-shadow:0 0 15px #ff1493;opacity:0;
- transform:translateY(15px);
- transition:opacity 1.5s ease,transform 1.5s ease
+ transform:translateY(15px);transition:opacity 1.5s ease,transform 1.5s ease
 }
 #finalMessage.visible{opacity:1;transform:translateY(0)}
 #proposalQuestion{
@@ -297,18 +316,13 @@ button{cursor:pointer;font-family:inherit}
  min-height:165px;flex-shrink:0;margin:0 auto
 }
 .proposal-button{
- position:absolute;top:50%;left:50%;
- min-width:125px;padding:14px 18px;
- border:1px solid #ff8bd5;border-radius:15px;
+ position:absolute;top:50%;left:50%;min-width:125px;
+ padding:14px 18px;border:1px solid #ff8bd5;border-radius:15px;
  color:white;font-size:18px;font-weight:bold;
- box-shadow:0 0 18px #ff1493;
- transform:translate(-50%,-50%);
+ box-shadow:0 0 18px #ff1493;transform:translate(-50%,-50%);
  white-space:nowrap
 }
-#proposalYes{
- background:linear-gradient(135deg,#ff1493,#c000ff);
- z-index:2
-}
+#proposalYes{background:linear-gradient(135deg,#ff1493,#c000ff);z-index:2}
 #proposalNo{
  background:linear-gradient(135deg,#4b1648,#26002c);
  z-index:3;pointer-events:auto;touch-action:none;
@@ -323,8 +337,7 @@ button{cursor:pointer;font-family:inherit}
 #loadingError{
  display:none;position:absolute;z-index:20;max-width:90%;
  padding:22px;text-align:center;color:#ffe0f3;font-size:18px;
- line-height:1.6;background:#210018;
- border:1px solid #ff69b4;border-radius:18px
+ line-height:1.6;background:#210018;border:1px solid #ff69b4;border-radius:18px
 }
 @keyframes appear{
  from{opacity:0;transform:translateY(20px)}
@@ -340,6 +353,8 @@ button{cursor:pointer;font-family:inherit}
  #finalMessage{font-size:20px}
  #surpriseText{font-size:19px;padding:18px}
  #proposalQuestion{font-size:19px}
+ .playful-question{font-size:20px}
+ .playful-button{min-width:115px;padding:13px 12px}
 }
 </style>
 </head>
@@ -390,6 +405,28 @@ button{cursor:pointer;font-family:inherit}
   </p>
   <div class="progress" id="progress">Прочитано: 0 із 100 ❤️</div>
   <div class="reasons-grid" id="reasonsGrid"></div>
+ </section>
+
+ <!-- НОВИЙ БЛОК ПІСЛЯ 100 ПРИЧИН -->
+ <section id="playfulSection" class="card">
+  <h2>А тепер маленьке питання… 🤭</h2>
+  <p class="playful-question">Ти в мене хороша дівчинка? 🤭❤️</p>
+
+  <div class="playful-buttons" id="playfulButtons">
+   <button type="button" class="playful-button" id="playfulYes">ТАК ❤️</button>
+   <button type="button" class="playful-button" id="playfulNo">НІ 🙈</button>
+  </div>
+
+  <div id="playfulVideoBox" hidden>
+   <p id="playfulMessage">Я так і знав! ❤️</p>
+   <video id="playfulVideo" controls playsinline preload="metadata">
+    <source src="./IMG_1055.mov" type="video/quicktime">
+    Твій браузер не підтримує відтворення цього відео.
+   </video>
+   <button type="button" id="playfulContinue">
+    Перейти до сюрпризу ❤️
+   </button>
+  </div>
  </section>
 
  <section id="surprise" class="card surprise-section">
@@ -462,6 +499,7 @@ const passwordInput=document.getElementById("password");
 const message=document.getElementById("message");
 const letter=document.getElementById("letter");
 const reasonsSection=document.getElementById("reasons");
+const playfulSection=document.getElementById("playfulSection");
 const surpriseSection=document.getElementById("surprise");
 
 function returnToTop(){
@@ -480,10 +518,12 @@ form.addEventListener("submit",function(event){
   form.style.display="none";
   letter.style.display="block";
   reasonsSection.style.display="block";
+  playfulSection.style.display="block";
   surpriseSection.style.display="block";
 
   letter.classList.add("show");
   reasonsSection.classList.add("show");
+  playfulSection.classList.add("show");
   surpriseSection.classList.add("show");
 
   requestAnimationFrame(()=>{
@@ -496,6 +536,61 @@ form.addEventListener("submit",function(event){
  }
 });
 
+/* НОВИЙ БЛОК: КНОПКИ ТА ВІДЕО */
+const playfulButtons=document.getElementById("playfulButtons");
+const playfulYes=document.getElementById("playfulYes");
+const playfulNo=document.getElementById("playfulNo");
+const playfulVideoBox=document.getElementById("playfulVideoBox");
+const playfulVideo=document.getElementById("playfulVideo");
+const playfulContinue=document.getElementById("playfulContinue");
+
+function movePlayfulNo(){
+ const area=playfulButtons.getBoundingClientRect();
+ const button=playfulNo.getBoundingClientRect();
+
+ const maxX=Math.max(0,area.width-button.width);
+ const maxY=Math.max(0,area.height-button.height);
+
+ let x=Math.random()*maxX;
+ let y=Math.random()*maxY;
+
+ playfulNo.style.left=x+"px";
+ playfulNo.style.top=y+"px";
+ playfulNo.style.transform="none";
+}
+
+playfulNo.addEventListener("pointerenter",movePlayfulNo);
+playfulNo.addEventListener("touchstart",function(event){
+ event.preventDefault();
+ movePlayfulNo();
+},{passive:false});
+playfulNo.addEventListener("click",function(event){
+ event.preventDefault();
+ movePlayfulNo();
+});
+
+playfulYes.addEventListener("click",async function(){
+ playfulButtons.hidden=true;
+ playfulVideoBox.hidden=false;
+
+ playfulVideo.currentTime=0;
+ try{
+  await playfulVideo.play();
+ }catch(error){
+  playfulMessage.textContent="Натисни відтворення на відео ❤️";
+ }
+
+ playfulVideoBox.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+playfulContinue.addEventListener("click",function(){
+ playfulVideo.pause();
+ document.getElementById("surprise").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+});
+
+/* 100 ПРИЧИН */
 const reasons=[
 "Тому що поруч із тобою я знову відчуваю, що живу.",
 "Ти запалила в мені іскру, яка згасла дуже давно.",
@@ -684,20 +779,14 @@ function openSecretCat(button){
  catGame.style.display="flex";
  catActions.style.display="flex";
  display.style.display="flex";
-
- requestAnimationFrame(()=>{
-  placeNoButtonAtStart();
- });
+ requestAnimationFrame(placeNoButtonAtStart);
 }
 
-/* Початкове положення кнопки */
 function placeNoButtonAtStart(){
  if(!noButton.isConnected || catActions.style.display==="none")return;
-
  const area=catActions.getBoundingClientRect();
  const btnWidth=noButton.offsetWidth;
  const btnHeight=noButton.offsetHeight;
-
  noButton.style.left=Math.max(0,area.width-btnWidth-5)+"px";
  noButton.style.top=Math.max(0,(area.height-btnHeight)/2)+"px";
  noButton.style.pointerEvents="none";
@@ -707,65 +796,42 @@ let lastEscapeTime=0;
 
 function escapeNoButton(event){
  if(specialAccepted || noButton.style.display==="none")return;
-
  const now=Date.now();
  if(now-lastEscapeTime<100)return;
  lastEscapeTime=now;
-
  if(event && event.cancelable)event.preventDefault();
 
  const area=catActions.getBoundingClientRect();
  const btnWidth=noButton.offsetWidth;
  const btnHeight=noButton.offsetHeight;
  const yesRect=yesButton.getBoundingClientRect();
-
  const maxX=Math.max(0,area.width-btnWidth);
  const maxY=Math.max(0,area.height-btnHeight);
-
- const pointerX=event?.clientX ??
-  (area.left+area.width/2);
- const pointerY=event?.clientY ??
-  (area.top+area.height/2);
-
- let bestX=0;
- let bestY=0;
- let bestDistance=-1;
+ const pointerX=event?.clientX ?? (area.left+area.width/2);
+ const pointerY=event?.clientY ?? (area.top+area.height/2);
+ let bestX=0,bestY=0,bestDistance=-1;
 
  for(let i=0;i<150;i++){
   const x=Math.random()*maxX;
   const y=Math.random()*maxY;
-
-  const left=area.left+x;
-  const right=left+btnWidth;
-  const top=area.top+y;
-  const bottom=top+btnHeight;
-
+  const left=area.left+x,right=left+btnWidth;
+  const top=area.top+y,bottom=top+btnHeight;
   const overlapsYes=!(
-   right<yesRect.left-12 ||
-   left>yesRect.right+12 ||
-   bottom<yesRect.top-12 ||
-   top>yesRect.bottom+12
+   right<yesRect.left-12 || left>yesRect.right+12 ||
+   bottom<yesRect.top-12 || top>yesRect.bottom+12
   );
-
   if(overlapsYes)continue;
-
   const distance=Math.hypot(
-   left+btnWidth/2-pointerX,
-   top+btnHeight/2-pointerY
+   left+btnWidth/2-pointerX,top+btnHeight/2-pointerY
   );
-
   if(distance>bestDistance){
-   bestDistance=distance;
-   bestX=x;
-   bestY=y;
+   bestDistance=distance;bestX=x;bestY=y;
   }
  }
-
  if(bestDistance<0){
   bestX=Math.random()*maxX;
   bestY=Math.random()*maxY;
  }
-
  noButton.style.left=bestX+"px";
  noButton.style.top=bestY+"px";
  noButton.style.transform="none";
@@ -773,11 +839,8 @@ function escapeNoButton(event){
 
 function checkNoButtonProximity(event){
  if(specialAccepted || noButton.style.display==="none")return;
-
  const rect=noButton.getBoundingClientRect();
- const x=event.clientX;
- const y=event.clientY;
-
+ const x=event.clientX,y=event.clientY;
  if(x>=rect.left-65 && x<=rect.right+65 &&
     y>=rect.top-65 && y<=rect.bottom+65){
   escapeNoButton(event);
@@ -788,10 +851,8 @@ catActions.addEventListener("touchstart",function(event){
  const touch=event.touches[0];
  if(!touch)return;
  checkNoButtonProximity({
-  clientX:touch.clientX,
-  clientY:touch.clientY,
-  cancelable:event.cancelable,
-  preventDefault:()=>event.preventDefault()
+  clientX:touch.clientX,clientY:touch.clientY,
+  cancelable:event.cancelable,preventDefault:()=>event.preventDefault()
  });
 },{passive:false});
 
@@ -799,10 +860,8 @@ catActions.addEventListener("touchmove",function(event){
  const touch=event.touches[0];
  if(!touch)return;
  checkNoButtonProximity({
-  clientX:touch.clientX,
-  clientY:touch.clientY,
-  cancelable:event.cancelable,
-  preventDefault:()=>event.preventDefault()
+  clientX:touch.clientX,clientY:touch.clientY,
+  cancelable:event.cancelable,preventDefault:()=>event.preventDefault()
  });
 },{passive:false});
 
@@ -814,7 +873,6 @@ function yesCatAnswer(){
  specialAccepted=true;
  noButton.style.display="none";
  yesButton.style.display="none";
-
  kiss.classList.remove("fly");
  void kiss.offsetWidth;
  kiss.classList.add("fly");
@@ -848,7 +906,6 @@ function closeCurrentReason(){
    progress.textContent="Прочитано: "+opened.size+" із 100 ❤️";
   }
  }
-
  display.style.display="none";
  document.body.style.position="";
  document.body.style.top="";
@@ -876,7 +933,7 @@ function openSurprise(){
  });
 }
 
-/* ФІНАЛЬНА АНІМАЦІЯ */
+/* ФІНАЛЬЬНА АНІМАЦІЯ */
 let finalStarted=false;
 let noOrbitFrame=null;
 let noOrbitAngle=0;
@@ -905,13 +962,10 @@ function moveNoButton(){
  const areaHeight=proposalArea.clientHeight;
  const buttonWidth=proposalNo.offsetWidth;
  const buttonHeight=proposalNo.offsetHeight;
-
  const radiusX=Math.max(65,(areaWidth-buttonWidth)/2-5);
  const radiusY=Math.max(45,(areaHeight-buttonHeight)/2-5);
-
  const x=Math.cos(noOrbitAngle)*radiusX;
  const y=Math.sin(noOrbitAngle)*radiusY;
-
  proposalNo.style.left="calc(50% + "+x+"px)";
  proposalNo.style.top="calc(50% + "+y+"px)";
 }
@@ -920,19 +974,15 @@ function startNoOrbit(){
  stopNoOrbit();
  noOrbitAngle=0;
  moveNoButton();
-
  function animate(){
   if(proposalArea.style.display==="none"||
      proposalNo.style.display==="none"){
-   stopNoOrbit();
-   return;
+   stopNoOrbit();return;
   }
-
   noOrbitAngle+=0.035;
   moveNoButton();
   noOrbitFrame=requestAnimationFrame(animate);
  }
-
  noOrbitFrame=requestAnimationFrame(animate);
 }
 
@@ -945,8 +995,7 @@ function dodgeNoButton(event){
 proposalNo.addEventListener("pointerdown",dodgeNoButton,{passive:false});
 proposalNo.addEventListener("touchstart",dodgeNoButton,{passive:false});
 proposalNo.addEventListener("click",function(event){
- event.preventDefault();
- dodgeNoButton(event);
+ event.preventDefault();dodgeNoButton(event);
 });
 
 async function showDessert(){
@@ -988,7 +1037,6 @@ async function showDessert(){
  stopNoOrbit();
 
  let pubgImage,lizaImage;
-
  try{
   [pubgImage,lizaImage]=await Promise.all([
    loadPhoto("./IMG_1029.jpeg"),
@@ -1004,7 +1052,6 @@ async function showDessert(){
  pubg.src=pubgImage.src;
  surpriseText.textContent="Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
  requestAnimationFrame(()=>surpriseText.classList.add("visible"));
-
  setTimeout(()=>surpriseText.classList.remove("visible"),2000);
 
  setTimeout(()=>{
@@ -1020,10 +1067,8 @@ async function showDessert(){
 
  setTimeout(()=>{
   pubg.classList.remove("shaking");
-
   const rect=pubg.getBoundingClientRect();
   const rows=15,cols=20;
-
   cubes.innerHTML="";
   cubes.style.width=rect.width+"px";
   cubes.style.height=rect.height+"px";
@@ -1045,7 +1090,6 @@ async function showDessert(){
   }
 
   pubg.style.display="none";
-
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    cubes.querySelectorAll(".final-cube").forEach(cube=>{
     const x=(Math.random()-.5)*window.innerWidth*2;
@@ -1073,14 +1117,8 @@ async function showDessert(){
   const maxWidth=Math.min(window.innerWidth*.88,520);
   const maxHeight=window.innerHeight*.57;
   const ratio=photo.naturalWidth/photo.naturalHeight;
-
-  let width=maxWidth;
-  let height=width/ratio;
-
-  if(height>maxHeight){
-   height=maxHeight;
-   width=height*ratio;
-  }
+  let width=maxWidth,height=width/ratio;
+  if(height>maxHeight){height=maxHeight;width=height*ratio;}
 
   puzzle.style.width=width+"px";
   puzzle.style.height=height+"px";
@@ -1088,7 +1126,6 @@ async function showDessert(){
   puzzle.style.gridTemplateRows=`repeat(${rows},1fr)`;
   puzzle.style.aspectRatio=`${photo.naturalWidth}/${photo.naturalHeight}`;
   puzzle.innerHTML="";
-
   const pieces=[];
 
   for(let row=0;row<rows;row++){
@@ -1104,17 +1141,12 @@ async function showDessert(){
   }
 
   pieces.sort((a,b)=>b.row-a.row||a.col-b.col);
-
   pieces.forEach((item,index)=>{
    setTimeout(()=>item.piece.classList.add("assembled"),index*18);
   });
 
   const finishTime=pieces.length*18+600;
-
-  setTimeout(()=>{
-   finalMessage.classList.add("visible");
-  },finishTime);
-
+  setTimeout(()=>finalMessage.classList.add("visible"),finishTime);
   setTimeout(()=>{
    question.style.display="block";
    buttons.style.display="flex";
@@ -1136,21 +1168,14 @@ async function showDessert(){
 
 function createFinalHearts(){
  const stage=document.getElementById("finalStage");
-
  for(let i=0;i<28;i++){
   const heart=document.createElement("span");
   heart.className="kiss-heart";
   heart.textContent=["❤️","💕","💗","💖","💘"][i%5];
   heart.style.left="50%";
   heart.style.top="50%";
-  heart.style.setProperty(
-   "--dx",
-   (Math.random()*window.innerWidth-window.innerWidth/2)+"px"
-  );
-  heart.style.setProperty(
-   "--dy",
-   (Math.random()*window.innerHeight-window.innerHeight/2)+"px"
-  );
+  heart.style.setProperty("--dx",(Math.random()*window.innerWidth-window.innerWidth/2)+"px");
+  heart.style.setProperty("--dy",(Math.random()*window.innerHeight-window.innerHeight/2)+"px");
   stage.appendChild(heart);
   setTimeout(()=>heart.remove(),1700);
  }
