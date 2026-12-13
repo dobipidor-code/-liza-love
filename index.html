@@ -291,7 +291,8 @@ button{cursor:pointer;font-family:inherit}
 }
 #proposalNo{
  background:linear-gradient(135deg,#4b1648,#26002c);
- z-index:3;pointer-events:auto
+ z-index:3;pointer-events:auto;touch-action:none;
+ transition:left .12s ease,top .12s ease
 }
 #proposalResult{
  display:none;color:#ffe0f3;font-size:24px;font-weight:bold;
@@ -412,7 +413,6 @@ button{cursor:pointer;font-family:inherit}
 
 <div class="kiss" id="kiss">💋</div>
 
-<!-- ФІНАЛЬНИЙ ЕКРАН -->
 <div id="finalStage">
  <div id="surpriseText">Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘</div>
  <div id="finalNotice">Зажди❤️</div>
@@ -753,7 +753,10 @@ function loadPhoto(src){
  });
 }
 
-/* Кнопка НІ кружляє навколо кнопки ТАК */
+/* ВТЕЧА ТА РУХ КНОПКИ НІ */
+const proposalNo=document.getElementById("proposalNo");
+const proposalArea=document.getElementById("proposalButtons");
+
 function stopNoOrbit(){
  if(noOrbitFrame!==null){
   cancelAnimationFrame(noOrbitFrame);
@@ -761,49 +764,56 @@ function stopNoOrbit(){
  }
 }
 
+function moveNoButton(){
+ const areaWidth=proposalArea.clientWidth;
+ const areaHeight=proposalArea.clientHeight;
+ const buttonWidth=proposalNo.offsetWidth;
+ const buttonHeight=proposalNo.offsetHeight;
+
+ const radiusX=Math.max(65,(areaWidth-buttonWidth)/2-5);
+ const radiusY=Math.max(45,(areaHeight-buttonHeight)/2-5);
+
+ const x=Math.cos(noOrbitAngle)*radiusX;
+ const y=Math.sin(noOrbitAngle)*radiusY;
+
+ proposalNo.style.left="calc(50% + "+x+"px)";
+ proposalNo.style.top="calc(50% + "+y+"px)";
+}
+
 function startNoOrbit(){
  stopNoOrbit();
-
- const area=document.getElementById("proposalButtons");
- const no=document.getElementById("proposalNo");
-
  noOrbitAngle=0;
+ moveNoButton();
 
- function moveNo(){
-  if(area.style.display==="none"||!area.isConnected)return;
+ function animate(){
+  if(proposalArea.style.display==="none"||
+     proposalNo.style.display==="none"){
+   stopNoOrbit();
+   return;
+  }
 
-  const radiusX=Math.max(
-   70,
-   Math.min(110,(area.clientWidth-no.offsetWidth)/2-4)
-  );
-  const radiusY=62;
-
-  const x=Math.cos(noOrbitAngle)*radiusX;
-  const y=Math.sin(noOrbitAngle)*radiusY;
-
-  no.style.left="calc(50% + "+x+"px)";
-  no.style.top="calc(50% + "+y+"px)";
-
-  noOrbitAngle+=0.025;
-  noOrbitFrame=requestAnimationFrame(moveNo);
+  noOrbitAngle+=0.035;
+  moveNoButton();
+  noOrbitFrame=requestAnimationFrame(animate);
  }
 
- moveNo();
+ noOrbitFrame=requestAnimationFrame(animate);
 }
-
-/* Відводимо кнопку від курсора та дотику */
-const proposalNo=document.getElementById("proposalNo");
 
 function dodgeNoButton(event){
- if(event){
-  event.preventDefault();
- }
- noOrbitAngle+=1.25;
+ if(event)event.preventDefault();
+
+ // Перестрибує на протилежний бік відразу після дотику
+ noOrbitAngle+=Math.PI;
+ moveNoButton();
 }
 
-proposalNo.addEventListener("pointerenter",dodgeNoButton);
+// На телефоні реагує саме на дотик, на комп'ютері — на натискання
 proposalNo.addEventListener("pointerdown",dodgeNoButton);
-proposalNo.addEventListener("touchstart",dodgeNoButton,{passive:false});
+proposalNo.addEventListener("click",function(event){
+ event.preventDefault();
+ dodgeNoButton(event);
+});
 
 async function showDessert(){
  if(finalStarted)return;
