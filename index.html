@@ -143,9 +143,12 @@ button{cursor:pointer;font-family:inherit}
 .cat-cuffs{position:absolute;left:0;bottom:17px;z-index:3;font-size:38px;transform:rotate(-15deg)}
 .cat-badge{position:absolute;top:83px;left:27px;z-index:3;font-size:25px}
 .cat-caption{margin:8px 0 20px;color:#ffc1e2;font-size:15px}
+
+/* ВИПРАВЛЕНА КАРТКА №11 */
 .cat-actions{
  position:relative;display:flex;align-items:center;justify-content:center;
- gap:14px;width:100%;min-height:110px;max-width:360px;margin-top:5px
+ gap:14px;width:100%;min-height:150px;max-width:360px;margin-top:5px;
+ overflow:hidden
 }
 .cat-choice{
  min-width:135px;padding:15px 18px;border:1px solid #ff8bd5;
@@ -153,8 +156,24 @@ button{cursor:pointer;font-family:inherit}
  box-shadow:0 0 18px #ff1493;transition:transform .15s ease
 }
 .cat-choice:active{transform:scale(.94)}
-#yesButton{background:linear-gradient(135deg,#ff1493,#c000ff);z-index:2}
-#noButton{background:linear-gradient(135deg,#4b1648,#26002c);z-index:3}
+#yesButton{
+ position:relative;
+ background:linear-gradient(135deg,#ff1493,#c000ff);
+ z-index:2
+}
+#noButton{
+ position:absolute;
+ left:calc(50% + 75px);
+ top:50%;
+ transform:translate(-50%,-50%);
+ background:linear-gradient(135deg,#4b1648,#26002c);
+ z-index:3;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-touch-callout:none;
+ transition:left .13s ease,top .13s ease,transform .13s ease
+}
 #catFinal{
  display:none;color:#ffe0f3;font-size:23px;font-weight:bold;
  line-height:1.6;text-shadow:0 0 15px #ff00aa;
@@ -270,8 +289,6 @@ button{cursor:pointer;font-family:inherit}
  font-size:21px;font-weight:bold;line-height:1.5;
  text-shadow:0 0 12px #ff1493;animation:finalAppear .8s ease
 }
-
-/* Кнопки ТАК і НІ */
 #proposalButtons{
  display:none;position:relative;width:100%;max-width:360px;
  min-height:165px;flex-shrink:0;margin:0 auto
@@ -642,9 +659,12 @@ function prepareReasonWindow(button,number){
  closeReason.style.display="none";
  noButton.style.display="block";
  yesButton.style.display="block";
- noButton.style.position="relative";
- noButton.style.left="0";
- noButton.style.top="0";
+
+ /* Початкове положення кнопки НІ */
+ noButton.style.position="absolute";
+ noButton.style.left="calc(50% + 75px)";
+ noButton.style.top="50%";
+ noButton.style.transform="translate(-50%,-50%)";
 }
 
 function openNormalReason(number,button){
@@ -693,14 +713,66 @@ function yesCatAnswer(){
 
 yesButton.addEventListener("click",yesCatAnswer);
 
-noButton.addEventListener("click",function(){
- specialAccepted=true;
- noButton.style.display="none";
- yesButton.style.display="none";
- catFinal.textContent="Добре, залишимо це секретом ❤️";
- catFinal.style.display="block";
- closeReason.style.display="block";
+/* КНОПКА «ЦЕ НЕ Я» — ТІКАЄ ВІД ПАЛЬЦЯ І КУРСОРА */
+function escapeNoButton(event){
+ if(specialAccepted)return;
+
+ if(event){
+  event.preventDefault();
+  event.stopPropagation();
+ }
+
+ const area=catActions.getBoundingClientRect();
+ const btn=noButton.getBoundingClientRect();
+ const yes=yesButton.getBoundingClientRect();
+
+ const maxX=Math.max(0,area.width-btn.width-12);
+ const maxY=Math.max(0,area.height-btn.height-12);
+
+ let x=6;
+ let y=6;
+ let attempts=0;
+
+ do{
+  x=6+Math.random()*maxX;
+  y=6+Math.random()*maxY;
+  attempts++;
+
+  const candidate={
+   left:area.left+x,
+   right:area.left+x+btn.width,
+   top:area.top+y,
+   bottom:area.top+y+btn.height
+  };
+
+  const overlapsYes=!(
+   candidate.right<yes.left-12 ||
+   candidate.left>yes.right+12 ||
+   candidate.bottom<yes.top-12 ||
+   candidate.top>yes.bottom+12
+  );
+
+  if(!overlapsYes)break;
+
+ }while(attempts<40);
+
+ noButton.style.left=x+"px";
+ noButton.style.top=y+"px";
+ noButton.style.transform="none";
+}
+
+/* Спрацьовує одразу при дотику на iPhone */
+noButton.addEventListener("pointerdown",escapeNoButton);
+
+/* Спрацьовує при наведенні миші */
+noButton.addEventListener("pointerenter",function(event){
+ if(event.pointerType==="mouse"){
+  escapeNoButton(event);
+ }
 });
+
+/* Додатковий захист від звичайного натискання */
+noButton.addEventListener("click",escapeNoButton);
 
 function closeCurrentReason(){
  if(currentCard&&currentNumber!==null){
@@ -753,7 +825,7 @@ function loadPhoto(src){
  });
 }
 
-/* ВТЕЧА ТА РУХ КНОПКИ НІ */
+/* ВТЕЧА ТА РУХ КНОПКИ НІ У ФІНАЛІ */
 const proposalNo=document.getElementById("proposalNo");
 const proposalArea=document.getElementById("proposalButtons");
 
@@ -802,13 +874,10 @@ function startNoOrbit(){
 
 function dodgeNoButton(event){
  if(event)event.preventDefault();
-
- // Перестрибує на протилежний бік відразу після дотику
  noOrbitAngle+=Math.PI;
  moveNoButton();
 }
 
-// На телефоні реагує саме на дотик, на комп'ютері — на натискання
 proposalNo.addEventListener("pointerdown",dodgeNoButton);
 proposalNo.addEventListener("click",function(event){
  event.preventDefault();
