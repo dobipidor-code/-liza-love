@@ -84,6 +84,7 @@ button{cursor:pointer;font-family:inherit}
 .surprise-main,.surprise-options button{display:block;width:100%;max-width:320px;margin:15px auto;padding:15px;border:1px solid #ff69b4;border-radius:18px;background:#210d20;color:white;font-size:17px;box-shadow:0 0 15px #ff1493}
 .surprise-main{background:linear-gradient(90deg,#ff1493,#c000ff);font-weight:bold}
 .surprise-options button:active,.surprise-main:active{transform:scale(.97)}
+#surpriseMessage{color:#ffd5ee;line-height:1.7;margin:20px auto;padding:15px;border:1px solid #ff69b4;border-radius:15px;background:rgba(255,20,147,.12);max-width:350px}
 #finalStage{display:none;position:fixed;inset:0;z-index:200000;background:#000;align-items:center;justify-content:center;overflow:hidden;padding:22px 12px}
 #surpriseText{position:absolute;z-index:10;width:90%;max-width:650px;padding:22px;text-align:center;color:#ffe0f3;font-size:22px;line-height:1.6;text-shadow:0 0 15px #ff1493;opacity:0;transform:scale(.9);transition:opacity .6s ease,transform .6s ease}
 #surpriseText.visible{opacity:1;transform:scale(1)}
@@ -108,27 +109,7 @@ button{cursor:pointer;font-family:inherit}
 #proposalResult{display:none;color:#ffe0f3;font-size:24px;font-weight:bold;text-align:center;line-height:1.5;text-shadow:0 0 15px #ff00aa;animation:finalAppear .8s ease}
 #finalKiss{display:none;font-size:70px;animation:finalAppear .7s ease}
 #loadingError{display:none;position:absolute;z-index:20;max-width:90%;padding:22px;text-align:center;color:#ffe0f3;font-size:18px;line-height:1.6;background:#210018;border:1px solid #ff69b4;border-radius:18px}
-
-#marriageContract{
- display:none;
- position:fixed;
- z-index:300000;
- top:12px;
- left:12px;
- right:12px;
- width:auto;
- max-width:560px;
- max-height:calc(100dvh - 24px);
- overflow-y:auto;
- overscroll-behavior:contain;
- margin:0 auto;
- padding:22px 17px;
- border:1px solid #ff69b4;
- border-radius:22px;
- background:linear-gradient(145deg,rgba(65,0,43,.99),rgba(20,0,20,.99));
- box-shadow:0 0 22px #ff1493,0 0 60px rgba(255,20,147,.35);
- animation:finalAppear .8s ease;
-}
+#marriageContract{display:none;position:fixed;z-index:300000;top:12px;left:12px;right:12px;width:auto;max-width:560px;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;margin:0 auto;padding:22px 17px;border:1px solid #ff69b4;border-radius:22px;background:linear-gradient(145deg,rgba(65,0,43,.99),rgba(20,0,20,.99));box-shadow:0 0 22px #ff1493,0 0 60px rgba(255,20,147,.35);animation:finalAppear .8s ease}
 #marriageContract h2{color:#ff9bd8;font-size:23px;text-align:center;text-shadow:0 0 12px #ff1493}
 .contract-intro{color:#ffd5ee;line-height:1.6;text-align:center}
 .contract-part{margin:17px 0;padding:15px;border:1px solid rgba(255,105,180,.55);border-radius:15px;background:rgba(20,0,20,.65);text-align:left;line-height:1.7}
@@ -221,7 +202,10 @@ button{cursor:pointer;font-family:inherit}
   <h2>Сюрприз для тебе, Кицю ❤️</h2>
   <button type="button" class="surprise-main" onclick="openSurprise()">Відкрити сюрприз 💗</button>
   <div id="surpriseOptions" class="surprise-options" hidden>
-   <button type="button" onclick="showDessert()">Відкрити фінал ❤️</button>
+   <button type="button" onclick="showSurpriseMessage('Обійми 🤗')">Обійми 🤗</button>
+   <button type="button" onclick="showSurpriseMessage('Поцілунок 😘')">Поцілунок 😘</button>
+   <button type="button" onclick="showDessert()">Справжній сюрприз 🎁</button>
+   <p id="surpriseMessage" hidden></p>
   </div>
  </section>
 </main>
@@ -272,50 +256,27 @@ button{cursor:pointer;font-family:inherit}
 
 <div id="marriageContract">
  <h2>Наш шлюбний договір ❤️</h2>
-
- <p class="contract-intro">
-  Особливий символічний договір двох людей,
-  яким небайдужі одне до одного.
- </p>
+ <p class="contract-intro">Особливий символічний договір двох людей, яким небайдужі одне до одного.</p>
 
  <div class="contract-part">
   <strong>СТОРОНА №1 — ЧОЛОВІК</strong><br>
-  Підтверджую свою згоду бути частиною цієї
-  особливої історії, поважати, підтримувати,
-  чути та цінувати свою обраницю.
+  Підтверджую свою згоду бути частиною цієї особливої історії, поважати, підтримувати, чути та цінувати свою обраницю.
   <div class="contract-signature">Згоден ❤</div>
  </div>
 
  <div class="contract-part">
   <strong>СТОРОНА №2 — ДРУЖИНА</strong><br>
-  Твоя відповідь буде записана саме так,
-  як ти її обереш. Тобі не потрібно нічого підписувати.
+  Твоя відповідь буде записана саме так, як ти її обереш. Тобі не потрібно нічого підписувати.
   <div class="contract-date" id="contractDate"></div>
   <div class="contract-date">Місце: онлайн ❤️</div>
  </div>
 
- <p class="contract-intro">
-  Кицю, ти згодна з цим символічним договором?
- </p>
-
- <button type="button" class="contract-choice" id="contractAgree">
-  Я згодна ❤️
- </button>
-
- <button type="button" class="contract-choice reject" id="contractReject">
-  Я не згодна 💔
- </button>
-
+ <p class="contract-intro">Кицю, ти згодна з цим символічним договором?</p>
+ <button type="button" class="contract-choice" id="contractAgree">Я згодна ❤️</button>
+ <button type="button" class="contract-choice reject" id="contractReject">Я не згодна 💔</button>
  <div id="contractAnswer"></div>
-
- <button type="button" id="contractShare">
-  Поділитися з чоловіком ❤️
- </button>
-
- <p class="contract-note">
-  Це символічний романтичний договір, а не юридичний документ.
-  Будь-яка відповідь є добровільною.
- </p>
+ <button type="button" id="contractShare">Поділитися з чоловіком ❤️</button>
+ <p class="contract-note">Це символічний романтичний договір, а не юридичний документ. Будь-яка відповідь є добровільною.</p>
 </div>
 
 <script>
@@ -422,10 +383,7 @@ playfulVideo.addEventListener("error",function(){
 playfulContinue.addEventListener("click",function(){
  playfulVideo.pause();
  playfulVideoBox.hidden=true;
- document.getElementById("surprise").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
+ document.getElementById("surprise").scrollIntoView({behavior:"smooth",block:"center"});
 });
 
 /* 100 ПРИЧИН */
@@ -723,10 +681,18 @@ document.addEventListener("keydown",function(event){
  if(event.key==="Escape"&&display.style.display==="flex")closeCurrentReason();
 });
 
+/* СЮРПРИЗ */
 function openSurprise(){
  document.getElementById("surpriseOptions").hidden=false;
  document.querySelector(".surprise-main").hidden=true;
  document.getElementById("surpriseOptions").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function showSurpriseMessage(type){
+ const surpriseMessage=document.getElementById("surpriseMessage");
+ surpriseMessage.textContent=type+" — я уже чекаю на тебе в ЛС з приємним сюрпризом 😋❤️";
+ surpriseMessage.hidden=false;
+ surpriseMessage.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 /* ФІНАЛЬНА АНІМАЦІЯ */
@@ -941,19 +907,14 @@ async function showDessert(){
 
  proposalYes.onclick=function(){
   stopNoOrbit();
-
   question.style.display="none";
   buttons.style.display="none";
   finalMessage.style.display="none";
-
   finalKiss.style.display="block";
   proposalResult.textContent="Кохаю тебе моє маленьке чудо❤️";
   proposalResult.style.display="block";
-
   createFinalHearts();
-
   marriageContract.style.display="none";
-
   setTimeout(function(){
    showMarriageContract();
   },2000);
@@ -988,9 +949,7 @@ let chosenContractAnswer="";
 
 function showMarriageContract(){
  const now=new Date();
-
  contractDate.textContent="Дата відповіді: "+now.toLocaleDateString("uk-UA");
-
  contractAnswer.style.display="none";
  contractShare.style.display="none";
  contractAgree.disabled=false;
@@ -998,27 +957,22 @@ function showMarriageContract(){
  contractAgree.style.opacity="1";
  contractReject.style.opacity="1";
  chosenContractAnswer="";
-
  marriageContract.style.display="block";
  marriageContract.scrollTop=0;
-
  createFinalHearts();
 }
 
 function chooseContractAnswer(answer){
  if(chosenContractAnswer)return;
-
  chosenContractAnswer=answer;
  contractDate.textContent="Дата відповіді: "+new Date().toLocaleDateString("uk-UA");
  contractAnswer.textContent="Твоя відповідь: "+answer;
  contractAnswer.style.display="block";
  contractShare.style.display="block";
-
  contractAgree.disabled=true;
  contractReject.disabled=true;
  contractAgree.style.opacity=".55";
  contractReject.style.opacity=".55";
-
  createFinalHearts();
 }
 
@@ -1032,9 +986,7 @@ contractReject.addEventListener("click",()=>{
 
 contractShare.addEventListener("click",async()=>{
  if(!chosenContractAnswer)return;
-
  const date=new Date().toLocaleDateString("uk-UA");
-
  const contractText=
 `НАШ СИМВОЛІЧНИЙ ШЛЮБНИЙ ДОГОВІР ❤️
 
