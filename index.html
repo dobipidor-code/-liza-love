@@ -98,7 +98,7 @@ button{cursor:pointer;font-family:inherit}
 @keyframes pubgShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(5px,-4px) rotate(1deg)}50%{transform:translate(-5px,4px) rotate(-1deg)}75%{transform:translate(4px,5px) rotate(1deg)}100%{transform:translate(-4px,-5px) rotate(-1deg)}}
 #cubeLayer{display:none;position:absolute;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(15,1fr);pointer-events:none;overflow:visible}
 .final-cube{min-width:0;min-height:0;background-repeat:no-repeat;opacity:1;transition:transform 1.5s cubic-bezier(.15,.65,.25,1),opacity 1.3s ease}
-#lizaScene{display:none;position:relative;z-index:3;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 8px;overflow-y:auto}
+#lizaScene{display:none;position:relative;z-index:3;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:20px 8px;overflow-y:auto}
 #lizaPuzzle{display:grid;overflow:hidden;flex-shrink:0;max-width:92vw;max-height:65vh}
 .liza-piece{min-width:0;min-height:0;background-repeat:no-repeat;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s ease,transform .45s ease}
 .liza-piece.assembled{opacity:1;transform:translateY(0) scale(1)}
@@ -112,6 +112,89 @@ button{cursor:pointer;font-family:inherit}
 #proposalResult{display:none;color:#ffe0f3;font-size:24px;font-weight:bold;text-align:center;line-height:1.5;text-shadow:0 0 15px #ff00aa;animation:finalAppear .8s ease}
 #finalKiss{display:none;font-size:70px;animation:finalAppear .7s ease}
 #loadingError{display:none;position:absolute;z-index:20;max-width:90%;padding:22px;text-align:center;color:#ffe0f3;font-size:18px;line-height:1.6;background:#210018;border:1px solid #ff69b4;border-radius:18px}
+
+/* ШЛЮБНИЙ ДОГОВІР */
+#marriageContract{
+ display:none;
+ width:100%;
+ max-width:560px;
+ margin:22px auto 35px;
+ padding:22px 17px;
+ border:1px solid #ff69b4;
+ border-radius:22px;
+ background:linear-gradient(145deg,rgba(65,0,43,.96),rgba(20,0,20,.98));
+ box-shadow:0 0 22px #ff1493;
+ animation:finalAppear .8s ease;
+}
+#marriageContract h2{
+ color:#ff9bd8;
+ font-size:23px;
+ text-align:center;
+ text-shadow:0 0 12px #ff1493;
+}
+.contract-intro{color:#ffd5ee;line-height:1.6;text-align:center}
+.contract-part{
+ margin:17px 0;
+ padding:15px;
+ border:1px solid rgba(255,105,180,.55);
+ border-radius:15px;
+ background:rgba(20,0,20,.65);
+ text-align:left;
+ line-height:1.7;
+}
+.contract-signature{
+ color:#ff9bd8;
+ font-size:23px;
+ font-weight:bold;
+ text-align:center;
+ margin-top:10px;
+ text-shadow:0 0 12px #ff1493;
+}
+.contract-date{
+ color:#ffc1e2;
+ text-align:center;
+ font-size:14px;
+ margin:12px 0;
+}
+.contract-choice{
+ display:block;
+ width:100%;
+ margin:12px 0;
+ padding:15px;
+ border:1px solid #ff8bd5;
+ border-radius:14px;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ background:linear-gradient(135deg,#ff1493,#c000ff);
+ box-shadow:0 0 14px rgba(255,20,147,.45);
+}
+.contract-choice.reject{background:linear-gradient(135deg,#54153d,#280020)}
+.contract-choice:disabled{cursor:default}
+#contractShare{
+ display:none;
+ width:100%;
+ margin-top:18px;
+ padding:16px;
+ border:1px solid #ff8bd5;
+ border-radius:14px;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ background:linear-gradient(90deg,#ff1493,#c000ff);
+ box-shadow:0 0 20px #ff1493;
+}
+#contractAnswer{
+ display:none;
+ margin:18px 0;
+ padding:15px;
+ border:1px solid #ff69b4;
+ border-radius:14px;
+ color:#ffe0f3;
+ line-height:1.6;
+ text-align:center;
+}
+.contract-note{color:#d9a9c7;font-size:12px;line-height:1.5;text-align:center;margin-top:17px}
 @keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){
  .reasons-grid{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -172,32 +255,28 @@ button{cursor:pointer;font-family:inherit}
  <section id="playfulSection" class="card">
   <h2>Забіжиш? 🤭</h2>
   <button type="button" class="main-button" id="playfulStart">Забіжиш? 🤭</button>
-
   <div id="playfulQuestionBox" hidden>
    <p class="playful-question">Ти в мене хороша дівчинка? 🤭❤️</p>
    <div class="playful-buttons" id="playfulButtons">
-    <button type="button" class="playful-button" id="playfulYes">Да ❤️</button>
+    <button type="button" class="playful-button" id="playfulYes">Так ❤️</button>
     <button type="button" class="playful-button" id="playfulNo">Ні 🙈</button>
    </div>
   </div>
-
   <div id="playfulVideoBox" hidden>
    <p id="playfulMessage">Я так і знав! ❤️</p>
    <video id="playfulVideo" controls playsinline preload="metadata">
     <source src="./IMG_1055.mov" type="video/quicktime">
     Твій браузер не підтримує відтворення цього відео.
    </video>
-   <button type="button" id="playfulContinue" hidden>Перейти до романтики з мокрими трусиками? ❤️</button>
+   <button type="button" id="playfulContinue" hidden>Перейти до сюрпризу ❤️</button>
   </div>
  </section>
 
  <section id="surprise" class="card surprise-section">
-  <h2>Сюрприз для тебе, киць ❤️</h2>
-  <button type="button" class="surprise-main" onclick="openSurprise()">Сюрприз для тебе, киць 💗</button>
+  <h2>Сюрприз для тебе, Кицю ❤️</h2>
+  <button type="button" class="surprise-main" onclick="openSurprise()">Відкрити сюрприз 💗</button>
   <div id="surpriseOptions" class="surprise-options" hidden>
-   <button type="button" onclick="showDessert()">Губки 🥵</button>
-   <button type="button" onclick="showDessert()">Ротик 🤤</button>
-   <button type="button" onclick="showDessert()">Попка 😍</button>
+   <button type="button" onclick="showDessert()">Відкрити фінал ❤️</button>
   </div>
  </section>
 </main>
@@ -226,10 +305,11 @@ button{cursor:pointer;font-family:inherit}
 <div class="kiss" id="kiss">💋</div>
 
 <div id="finalStage">
- <div id="surpriseText">Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘</div>
+ <div id="surpriseText">На тебе чекає ще один особливий сюрприз ❤️</div>
  <div id="finalNotice">Зажди❤️</div>
  <img id="pubgPhoto" alt="Наш спільний момент у PUBG">
  <div id="cubeLayer"></div>
+
  <div id="lizaScene">
   <div id="lizaPuzzle"></div>
   <div id="finalMessage">Моє найпрекрасніше диво — це ти. ❤️</div>
@@ -240,7 +320,57 @@ button{cursor:pointer;font-family:inherit}
   </div>
   <div id="finalKiss">💋</div>
   <div id="proposalResult">Кохаю тебе моє маленьке чудо❤️</div>
+
+  <!-- НАШ ДОГОВІР -->
+  <div id="marriageContract">
+   <h2>Наш шлюбний договір ❤️</h2>
+
+   <p class="contract-intro">
+    Особливий символічний договір двох людей,
+    яким небайдужі одне до одного.
+   </p>
+
+   <div class="contract-part">
+    <strong>СТОРОНА №1 — ЧОЛОВІК</strong><br>
+    Підтверджую свою згоду бути частиною цієї
+    особливої історії, поважати, підтримувати,
+    чути та цінувати свою обраницю.
+    <div class="contract-signature">Згоден ❤</div>
+   </div>
+
+   <div class="contract-part">
+    <strong>СТОРОНА №2 — ДРУЖИНА</strong><br>
+    Твоя відповідь буде записана саме так,
+    як ти її обереш. Тобі не потрібно нічого підписувати.
+    <div class="contract-date" id="contractDate"></div>
+    <div class="contract-date">Місце: онлайн ❤️</div>
+   </div>
+
+   <p class="contract-intro">
+    Кицю, ти згодна з цим символічним договором?
+   </p>
+
+   <button type="button" class="contract-choice" id="contractAgree">
+    Я згодна ❤️
+   </button>
+
+   <button type="button" class="contract-choice reject" id="contractReject">
+    Я не згодна 💔
+   </button>
+
+   <div id="contractAnswer"></div>
+
+   <button type="button" id="contractShare">
+    Поділитися з чоловіком ❤️
+   </button>
+
+   <p class="contract-note">
+    Це символічний романтичний договір, а не юридичний документ.
+    Будь-яка відповідь є добровільною.
+   </p>
+  </div>
  </div>
+
  <div id="loadingError"></div>
 </div>
 
@@ -284,7 +414,7 @@ form.addEventListener("submit",function(event){
  }
 });
 
-/* ЗАБІЖИШ? — ПИТАННЯ ТА ВІДЕО */
+/* ЗАБІЖИШ? */
 const playfulStart=document.getElementById("playfulStart");
 const playfulQuestionBox=document.getElementById("playfulQuestionBox");
 const playfulButtons=document.getElementById("playfulButtons");
@@ -345,7 +475,6 @@ playfulVideo.addEventListener("error",function(){
  playfulMessage.textContent="Не вдалося відкрити відео. Перевір файл IMG_1055.mov у GitHub ❤️";
 });
 
-/* ПІСЛЯ ВІДЕО — ОДРАЗУ ДО СЮРПРИЗУ */
 playfulContinue.addEventListener("click",function(){
  playfulVideo.pause();
  playfulVideoBox.hidden=true;
@@ -452,10 +581,10 @@ const reasons=[
 "Тому що навіть якби мені довелося прожити наше знайомство ще раз, я б знову шукав саме тебе серед мільйонів людей.",
 "Тому що я не просто хочу бути частиною твого сьогодні — я мрію бути поруч у всіх твоїх завтрашніх днях.",
 "Тому що якби ти хоча б на мить побачила себе моїми очима, то зрозуміла б, наскільки неймовірною ти є для мене.",
-"Тому що я хочу бути тим, хто триматиме тебе за руку не лише тоді, коли все добре, а й тоді, коли весь світ здаватиметься непростим.",
+"Тому що я хочу бути тим, хто підтримає тебе не лише тоді, коли все добре, а й тоді, коли день видасться непростим.",
 "Тому що серед усіх випадковостей мого життя знайомство з тобою стало тією, за яку я вдячний найбільше.",
-"Тому що я не мрію про ідеальне життя. Я мрію про наше життя — зі сміхом, обіймами, маленькими сварками, примиреннями та тисячами спільних спогадів.",
-"Тому що якби мені дали можливість загадати лише одне бажання, я б не просив нічого для себе. Я б попросив, щоб у тебе завжди були причини посміхатися, щоб твої очі світилися від щастя і щоб ти ніколи не сумнівалася в тому, наскільки сильно ти кохана.",
+"Тому що я не мрію про ідеальне життя. Я мрію про наше життя — зі сміхом, маленькими непорозуміннями, примиреннями та тисячами спільних спогадів.",
+"Тому що якби мені дали можливість загадати лише одне бажання, я б попросив, щоб у тебе завжди були причини посміхатися, щоб твої очі світилися від щастя і щоб ти ніколи не сумнівалася в тому, наскільки ти цінна.",
 "Тому що це ти, Кицю. І я шалено тебе люблю. ❤️"
 ];
 
@@ -725,7 +854,6 @@ async function showDessert(){
  const loadingError=document.getElementById("loadingError");
  const finalKiss=document.getElementById("finalKiss");
  const proposalResult=document.getElementById("proposalResult");
- const proposalYes=document.getElementById("proposalYes");
 
  document.getElementById("surpriseOptions").hidden=true;
  stage.style.display="flex";
@@ -744,11 +872,15 @@ async function showDessert(){
  buttons.style.display="none";
  finalKiss.style.display="none";
  proposalResult.style.display="none";
+ document.getElementById("marriageContract").style.display="none";
  stopNoOrbit();
 
  let pubgImage,lizaImage;
  try{
-  [pubgImage,lizaImage]=await Promise.all([loadPhoto("./IMG_1029.jpeg"),loadPhoto("./IMG_1023.jpeg")]);
+  [pubgImage,lizaImage]=await Promise.all([
+   loadPhoto("./IMG_1029.jpeg"),
+   loadPhoto("./IMG_1023.jpeg")
+  ]);
  }catch(error){
   loadingError.textContent="Не вдалося завантажити одне з фото. Перевір, чи файли IMG_1029.jpeg та IMG_1023.jpeg лежать поруч із index.html. ❤️";
   loadingError.style.display="block";
@@ -757,12 +889,20 @@ async function showDessert(){
  }
 
  pubg.src=pubgImage.src;
- surpriseText.textContent="Я уже чекаю на тебе в ЛС з приємним сюрпризом 😋 Надішли цей смайлик, якщо хочеш його отримати 😘";
+ surpriseText.textContent="На тебе чекає ще один особливий сюрприз ❤️";
  requestAnimationFrame(()=>surpriseText.classList.add("visible"));
  setTimeout(()=>surpriseText.classList.remove("visible"),2000);
 
- setTimeout(()=>{notice.textContent="Зажди❤️";notice.classList.add("show");},2600);
- setTimeout(()=>{notice.classList.remove("show");pubg.style.display="block";pubg.classList.add("shaking");},3900);
+ setTimeout(()=>{
+  notice.textContent="Зажди❤️";
+  notice.classList.add("show");
+ },2600);
+
+ setTimeout(()=>{
+  notice.classList.remove("show");
+  pubg.style.display="block";
+  pubg.classList.add("shaking");
+ },3900);
 
  setTimeout(()=>{
   pubg.classList.remove("shaking");
@@ -776,6 +916,7 @@ async function showDessert(){
   cubes.style.gridTemplateColumns=`repeat(${cols},1fr)`;
   cubes.style.gridTemplateRows=`repeat(${rows},1fr)`;
   cubes.style.display="grid";
+
   for(let row=0;row<rows;row++){
    for(let col=0;col<cols;col++){
     const cube=document.createElement("div");
@@ -786,6 +927,7 @@ async function showDessert(){
     cubes.appendChild(cube);
    }
   }
+
   pubg.style.display="none";
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    cubes.querySelectorAll(".final-cube").forEach(cube=>{
@@ -798,8 +940,16 @@ async function showDessert(){
   }));
  },5100);
 
- setTimeout(()=>{cubes.style.display="none";cubes.innerHTML="";pubg.style.display="none";},6800);
- setTimeout(()=>{lizaScene.style.display="flex";createLizaPuzzle(lizaImage);},8800);
+ setTimeout(()=>{
+  cubes.style.display="none";
+  cubes.innerHTML="";
+  pubg.style.display="none";
+ },6800);
+
+ setTimeout(()=>{
+  lizaScene.style.display="flex";
+  createLizaPuzzle(lizaImage);
+ },8800);
 
  function createLizaPuzzle(photo){
   const cols=10,rows=14;
@@ -808,12 +958,14 @@ async function showDessert(){
   const ratio=photo.naturalWidth/photo.naturalHeight;
   let width=maxWidth,height=width/ratio;
   if(height>maxHeight){height=maxHeight;width=height*ratio;}
+
   puzzle.style.width=width+"px";
   puzzle.style.height=height+"px";
   puzzle.style.gridTemplateColumns=`repeat(${cols},1fr)`;
   puzzle.style.gridTemplateRows=`repeat(${rows},1fr)`;
   puzzle.style.aspectRatio=`${photo.naturalWidth}/${photo.naturalHeight}`;
   puzzle.innerHTML="";
+
   const pieces=[];
   for(let row=0;row<rows;row++){
    for(let col=0;col<cols;col++){
@@ -826,10 +978,15 @@ async function showDessert(){
     pieces.push({piece,row,col});
    }
   }
+
   pieces.sort((a,b)=>b.row-a.row||a.col-b.col);
-  pieces.forEach((item,index)=>setTimeout(()=>item.piece.classList.add("assembled"),index*18));
+  pieces.forEach((item,index)=>{
+   setTimeout(()=>item.piece.classList.add("assembled"),index*18);
+  });
+
   const finishTime=pieces.length*18+600;
   setTimeout(()=>finalMessage.classList.add("visible"),finishTime);
+
   setTimeout(()=>{
    question.style.display="block";
    buttons.style.display="flex";
@@ -846,9 +1003,14 @@ async function showDessert(){
   proposalResult.textContent="Кохаю тебе моє маленьке чудо❤️";
   proposalResult.style.display="block";
   createFinalHearts();
+
+  setTimeout(()=>{
+   showMarriageContract();
+  },2000);
  };
 }
 
+/* СЕРДЕЧКА У ФІНАЛІ */
 function createFinalHearts(){
  const stage=document.getElementById("finalStage");
  for(let i=0;i<28;i++){
@@ -863,6 +1025,96 @@ function createFinalHearts(){
   setTimeout(()=>heart.remove(),1700);
  }
 }
+
+/* НАШ СИМВОЛІЧНИЙ ДОГОВІР */
+const marriageContract=document.getElementById("marriageContract");
+const contractDate=document.getElementById("contractDate");
+const contractAnswer=document.getElementById("contractAnswer");
+const contractShare=document.getElementById("contractShare");
+const contractAgree=document.getElementById("contractAgree");
+const contractReject=document.getElementById("contractReject");
+
+let chosenContractAnswer="";
+
+function showMarriageContract(){
+ const now=new Date();
+ contractDate.textContent="Дата відповіді: "+now.toLocaleDateString("uk-UA");
+ marriageContract.style.display="block";
+
+ setTimeout(()=>{
+  marriageContract.scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+ },200);
+
+ createFinalHearts();
+}
+
+function chooseContractAnswer(answer){
+ if(chosenContractAnswer)return;
+
+ chosenContractAnswer=answer;
+ contractDate.textContent="Дата відповіді: "+new Date().toLocaleDateString("uk-UA");
+ contractAnswer.textContent="Твоя відповідь: "+answer;
+ contractAnswer.style.display="block";
+ contractShare.style.display="block";
+
+ contractAgree.disabled=true;
+ contractReject.disabled=true;
+ contractAgree.style.opacity=".55";
+ contractReject.style.opacity=".55";
+
+ createFinalHearts();
+}
+
+contractAgree.addEventListener("click",()=>{
+ chooseContractAnswer("Я згодна ❤️");
+});
+
+contractReject.addEventListener("click",()=>{
+ chooseContractAnswer("Я не згодна 💔");
+});
+
+contractShare.addEventListener("click",async()=>{
+ if(!chosenContractAnswer)return;
+
+ const date=new Date().toLocaleDateString("uk-UA");
+
+ const contractText=
+`НАШ СИМВОЛІЧНИЙ ШЛЮБНИЙ ДОГОВІР ❤️
+
+СТОРОНА №1 — ЧОЛОВІК
+Підпис: Згоден ❤
+
+СТОРОНА №2 — ДРУЖИНА
+Відповідь: ${chosenContractAnswer}
+
+Дата відповіді: ${date}
+Місце: онлайн ❤️
+
+Цей договір є символічним і не має юридичної сили.`;
+
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:"Наш символічний шлюбний договір ❤️",
+    text:contractText
+   });
+  }catch(error){
+   if(error.name!=="AbortError"){
+    alert("Не вдалося відкрити меню поширення. Спробуй ще раз.");
+   }
+  }
+ }else{
+  try{
+   await navigator.clipboard.writeText(contractText);
+   alert("Договір скопійовано. Тепер можеш надіслати його чоловікові ❤️");
+  }catch(error){
+   alert(contractText);
+  }
+ }
+});
 </script>
 </body>
 </html>
