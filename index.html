@@ -202,9 +202,9 @@ button{cursor:pointer;font-family:inherit}
   <h2>Сюрприз для тебе, Кицю ❤️</h2>
   <button type="button" class="surprise-main" onclick="openSurprise()">Відкрити сюрприз 💗</button>
   <div id="surpriseOptions" class="surprise-options" hidden>
-   <button type="button" onclick="showSurpriseMessage('Обійми 🤗')">Обійми 🤗</button>
-   <button type="button" onclick="showSurpriseMessage('Поцілунок 😘')">Поцілунок 😘</button>
-   <button type="button" onclick="showDessert()">Справжній сюрприз 🎁</button>
+   <button type="button" onclick="showSurpriseMessage('Обійми 🤗')">Губки 🥵</button>
+   <button type="button" onclick="showSurpriseMessage('Поцілунок 😘')">Ротик 🤤</button>
+   <button type="button" onclick="showSurpriseMessage('Справжній сюрприз 🎁')">Попка 😍</button>
    <p id="surpriseMessage" hidden></p>
   </div>
  </section>
@@ -681,7 +681,9 @@ document.addEventListener("keydown",function(event){
  if(event.key==="Escape"&&display.style.display==="flex")closeCurrentReason();
 });
 
-/* СЮРПРИЗ */
+/* СЮРПРИЗ — УСІ ТРИ КНОПКИ ВЕДУТЬ ДО ОДНОГО ПОВІДОМЛЕННЯ */
+let surpriseTriggered=false;
+
 function openSurprise(){
  document.getElementById("surpriseOptions").hidden=false;
  document.querySelector(".surprise-main").hidden=true;
@@ -689,10 +691,22 @@ function openSurprise(){
 }
 
 function showSurpriseMessage(type){
+ if(surpriseTriggered||finalStarted)return;
+
+ surpriseTriggered=true;
+
  const surpriseMessage=document.getElementById("surpriseMessage");
- surpriseMessage.textContent=type+" — я уже чекаю на тебе в ЛС з приємним сюрпризом 😋❤️";
+ surpriseMessage.textContent="Для такого сюрпризу жду в лс😋";
  surpriseMessage.hidden=false;
+
+ const surpriseButtons=document.querySelectorAll("#surpriseOptions button");
+ surpriseButtons.forEach(button=>button.disabled=true);
+
  surpriseMessage.scrollIntoView({behavior:"smooth",block:"center"});
+
+ setTimeout(()=>{
+  showDessert();
+ },2000);
 }
 
 /* ФІНАЛЬНА АНІМАЦІЯ */
@@ -752,6 +766,7 @@ proposalNo.addEventListener("click",function(event){event.preventDefault();dodge
 async function showDessert(){
  if(finalStarted)return;
  finalStarted=true;
+
  const stage=document.getElementById("finalStage");
  const surpriseText=document.getElementById("surpriseText");
  const notice=document.getElementById("finalNotice");
@@ -796,6 +811,7 @@ async function showDessert(){
   loadingError.textContent="Не вдалося завантажити одне з фото. Перевір, чи файли IMG_1029.jpeg та IMG_1023.jpeg лежать поруч із index.html. ❤️";
   loadingError.style.display="block";
   finalStarted=false;
+  surpriseTriggered=false;
   return;
  }
 
